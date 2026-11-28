@@ -26,13 +26,13 @@
   border: 1px solid var(--border);
   border-radius: var(--radius);
   color: var(--ink);
-  background: var(--surface-accent);
+  background: linear-gradient(to right, var(--surface-accent) 62%, var(--tile-end-colour, #626b70) 93%);
   text-decoration: none;
 }
 
 .tile:hover { border-color: var(--border-strong); }
 .tile:hover .name { text-decoration: underline; }
 .tile time { grid-column: 1 / -1; color: var(--muted); font-size: .85rem; font-weight: 600; }
-.name { font-size: clamp(1.35rem, 2.5vw, 1.75rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.15; }
-.arrow { color: var(--accent); font-size: 1.2rem; line-height: 1; }
+.name { max-inline-size: 70%; font-size: clamp(1.35rem, 2.5vw, 1.75rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.15; }
+.arrow { color: var(--surface); font-size: 1.2rem; line-height: 1; }
 .budgetLink { display: inline-block; margin-top: 1.5rem; font-size: .85rem; }
