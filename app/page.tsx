@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import comparison from '../data/victoria-2026.json';
+import { victorian2026Winner } from '../data/election-results';
 import styles from './page.module.css';
 
 const partyColours = {
@@ -15,7 +16,7 @@ const elections: { name: string; date: string; href: string; winner?: keyof type
     name: 'Victorian state election',
     date: comparison.electionDateSupplied,
     href: '/elections/victoria-2026/',
-    winner: 'LNP coalition',
+    winner: victorian2026Winner,
   },
 ];
 

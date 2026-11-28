@@ -1,4 +1,5 @@
 .context { margin-top: 1.5rem; }
+.result { margin: -.4rem 0 0; font-size: 1.1rem; }
 .sectionLinks { margin: 0; padding-inline-start: 1.5rem; }
 .sectionLinks > li::marker, .sectionLinks > li > a { font-weight: 700; color: var(--accent); }
 .sectionLinks li + li { margin-top: .45rem; }
