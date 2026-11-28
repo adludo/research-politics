@@ -1,13 +1,21 @@
 import Link from 'next/link';
+import type { CSSProperties } from 'react';
 import comparison from '../data/victoria-2026.json';
 import styles from './page.module.css';
 
-const elections = [
+const partyColours = {
+  Labor: '#c22430',
+  'Liberal–National Coalition': '#2364b3',
+  Greens: '#218039',
+  'One Nation': '#cc5b09',
+};
+
+const elections: { name: string; date: string; href: string; winner?: keyof typeof partyColours }[] = [
   {
     name: 'Victorian state election',
     date: comparison.electionDateSupplied,
     href: '/elections/victoria-2026/',
-    tileStyle: styles.coalitionTile,
+    winner: 'Liberal–National Coalition',
   },
 ];
 
@@ -23,9 +31,13 @@ export default function Home() {
     <main id="main" className={styles.home}>
       <h1>Elections</h1>
       <ul className={styles.elections}>
-        {elections.map(({ name, date, href, tileStyle }) => (
+        {elections.map(({ name, date, href, winner }) => (
           <li key={href}>
-            <Link className={`${styles.tile} ${tileStyle}`} href={href}>
+            <Link
+              className={styles.tile}
+              href={href}
+              style={winner ? { '--tile-end-colour': partyColours[winner] } as CSSProperties : undefined}
+            >
               <time dateTime={date}>{electionDate.format(new Date(date))}</time>
               <span className={styles.name}>{name}</span>
               <span className={styles.arrow} aria-hidden="true">→</span>
