@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import comparison from '../../../data/victoria-2026.json';
+import { victorian2026Winner } from '../../../data/election-results';
 import VictorianBudgetChart from '../../../components/budgets/VictorianBudgetChart';
 import PolicyComparison from '../../../components/policies/PolicyComparison';
 import SourceReference from '../../../components/policies/SourceReference';
@@ -141,6 +142,7 @@ export default function VictorianElection() {
     <main id="main" className="content-page" tabIndex={-1}>
       <Link href="/" className="back-link">Back to the wiki</Link>
       <h1>2026 Victorian state election</h1>
+      {victorian2026Winner && <p className={styles.result}><strong>Winner</strong> · {victorian2026Winner}</p>}
       <ScopeAndContext />
       <nav className="surface-card" aria-labelledby="contents-heading">
         <h2 id="contents-heading">Contents</h2>

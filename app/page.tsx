@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import comparison from '../data/victoria-2026.json';
+import { victorian2026Winner } from '../data/election-results';
 import styles from './page.module.css';
 
 const partyColours = {
   Labor: '#c22430',
-  'Liberal–National Coalition': '#2364b3',
+  'LNP coalition': '#2364b3',
   Greens: '#218039',
   'One Nation': '#cc5b09',
 };
@@ -15,7 +16,7 @@ const elections: { name: string; date: string; href: string; winner?: keyof type
     name: 'Victorian state election',
     date: comparison.electionDateSupplied,
     href: '/elections/victoria-2026/',
-    winner: 'Liberal–National Coalition',
+    winner: victorian2026Winner,
   },
 ];
 
@@ -38,7 +39,10 @@ export default function Home() {
               href={href}
               style={winner ? { '--tile-end-colour': partyColours[winner] } as CSSProperties : undefined}
             >
-              <time dateTime={date}>{electionDate.format(new Date(date))}</time>
+              <div className={styles.tileMeta}>
+                <time dateTime={date}>{electionDate.format(new Date(date))}</time>
+                {winner && <span className={styles.winner}>{winner}</span>}
+              </div>
               <span className={styles.name}>{name}</span>
               <span className={styles.arrow} aria-hidden="true">→</span>
             </Link>
