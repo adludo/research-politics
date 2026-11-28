@@ -1,1 +1,1 @@
-export const victorian2026Winner = 'LNP coalition';
+export const victorian2026Winner = 'Liberal—National Party Coalition';
