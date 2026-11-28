@@ -6,7 +6,7 @@ import styles from './page.module.css';
 
 const partyColours = {
   Labor: '#c22430',
-  'LNP coalition': '#2364b3',
+  'Liberal-National Party Coalition': '#2364b3',
   Greens: '#218039',
   'One Nation': '#cc5b09',
 };
@@ -41,7 +41,7 @@ export default function Home() {
             >
               <div className={styles.tileMeta}>
                 <time dateTime={date}>{electionDate.format(new Date(date))}</time>
-                {winner && <span className={styles.winner}>{winner}</span>}
+                {winner && <span className={styles.winner}>{winner === 'Liberal-National Party Coalition' ? 'LNP Coalition' : winner}</span>}
               </div>
               <span className={styles.name}>{name}</span>
               <span className={styles.arrow} aria-hidden="true">→</span>

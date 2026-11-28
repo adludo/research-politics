@@ -32,7 +32,7 @@ function ScopeAndContext() {
       <ExpandableSection id="scope-heading" title="Scope and context" variant="subtle">
         <p>
           The supplied summary gives an election date of 28 November 2026 and covers
-          Labor, the Liberal–National Coalition, the Greens and One Nation. It groups
+          Labor, the Liberal-National Party Coalition, the Greens and One Nation. It groups
           the Liberals and Nationals as a joint campaign platform. This selection
           and grouping are supplied by the contributor; neither a ranking of the
           leading groups nor current participation has been independently confirmed.
