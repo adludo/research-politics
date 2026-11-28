@@ -32,7 +32,9 @@
 
 .tile:hover { border-color: var(--border-strong); }
 .tile:hover .name { text-decoration: underline; }
-.tile time { grid-column: 1 / -1; color: var(--muted); font-size: .85rem; font-weight: 600; }
+.tileMeta { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; font-size: .85rem; font-weight: 600; }
+.tileMeta time { color: var(--muted); }
+.winner { padding: .125rem .4rem; border-radius: .3rem; background: var(--surface); color: var(--ink); text-align: end; overflow-wrap: anywhere; }
 .name { max-inline-size: 70%; font-size: clamp(1.35rem, 2.5vw, 1.75rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.15; }
 .arrow { color: var(--surface); font-size: 1.2rem; line-height: 1; }
 .budgetLink { display: inline-block; margin-top: 1.5rem; font-size: .85rem; }
