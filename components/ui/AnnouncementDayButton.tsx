@@ -4,7 +4,7 @@ import styles from './ElectionCalendar.module.css';
 const dateFormat = new Intl.DateTimeFormat('en-AU', { dateStyle: 'long', timeZone: 'UTC' });
 const calendarParties = [
   { name: 'Labor', label: 'Labor', marker: styles.labor },
-  { name: 'Liberal-National Party Coalition', label: 'LNP Coalition', marker: styles.coalition },
+  { name: 'Liberal—National Party Coalition', label: 'LNP Coalition', marker: styles.coalition },
   { name: 'Greens', label: 'Greens', marker: styles.greens },
   { name: 'One Nation', label: 'One Nation', marker: styles.oneNation },
 ];

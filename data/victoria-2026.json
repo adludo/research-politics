@@ -148,7 +148,7 @@
       "accessResult": "<urlopen error Tunnel connection failed: 403 Forbidden>"
     },
     "coalition-economy": {
-      "publisher": "Liberal-National Party Coalition campaign",
+      "publisher": "Liberal—National Party Coalition campaign",
       "url": "https://ourplan.au/economic-plan/",
       "title": "economic plan",
       "publicationDate": null,
@@ -158,7 +158,7 @@
       "accessResult": "<urlopen error Tunnel connection failed: 403 Forbidden>"
     },
     "coalition-costs": {
-      "publisher": "Liberal-National Party Coalition campaign",
+      "publisher": "Liberal—National Party Coalition campaign",
       "url": "https://ourplan.au/lower-costs/",
       "title": "lower costs",
       "publicationDate": null,
@@ -168,7 +168,7 @@
       "accessResult": "<urlopen error Tunnel connection failed: 403 Forbidden>"
     },
     "coalition-government": {
-      "publisher": "Liberal-National Party Coalition campaign",
+      "publisher": "Liberal—National Party Coalition campaign",
       "url": "https://ourplan.au/government-that-works/",
       "title": "government that works",
       "publicationDate": null,
@@ -178,7 +178,7 @@
       "accessResult": "<urlopen error Tunnel connection failed: 403 Forbidden>"
     },
     "coalition-plan": {
-      "publisher": "Liberal-National Party Coalition campaign",
+      "publisher": "Liberal—National Party Coalition campaign",
       "url": "https://ourplan.au/",
       "title": "ourplan.au",
       "publicationDate": null,
@@ -464,7 +464,7 @@
           ]
         },
         {
-          "name": "Liberal-National Party Coalition",
+          "name": "Liberal—National Party Coalition",
           "claims": [
             {
               "text": "Target a cash surplus by 2032; freeze recruitment to back-office positions, claiming $22 billion in savings; use windfall revenue to reduce debt.",
@@ -581,7 +581,7 @@
           ]
         },
         {
-          "name": "Liberal-National Party Coalition",
+          "name": "Liberal—National Party Coalition",
           "claims": [
             {
               "text": "Introduce a $50 weekly toll cap for two years from 1 July 2027, covering cars, light commercial vehicles and small-business fleets of up to five vehicles. Scrap the Emergency Services Tax.",
@@ -668,7 +668,7 @@
           ]
         },
         {
-          "name": "Liberal-National Party Coalition",
+          "name": "Liberal—National Party Coalition",
           "claims": [
             {
               "text": "Deliver 25,000 additional elective operations annually through private-hospital partnerships at no additional patient cost; upgrade regional hospitals including West Gippsland, Wonthaggi and Mildura; establish a $50 million mental-health workforce fund; provide $5 million for a Parkville youth mental-health facility masterplan.",
@@ -775,7 +775,7 @@
           ]
         },
         {
-          "name": "Liberal-National Party Coalition",
+          "name": "Liberal—National Party Coalition",
           "claims": [
             {
               "text": "Exempt first-home buyers from stamp duty on homes up to $1 million; scrap Labor’s suburban high-rise activity-centre plans and restore local planning control; expand the Capital City Zone into selected inner-city areas; accelerate growth-area land release.",
@@ -872,7 +872,7 @@
           ]
         },
         {
-          "name": "Liberal-National Party Coalition",
+          "name": "Liberal—National Party Coalition",
           "claims": [
             {
               "text": "Pause and review the Suburban Rail Loop.",
@@ -979,7 +979,7 @@
           ]
         },
         {
-          "name": "Liberal-National Party Coalition",
+          "name": "Liberal—National Party Coalition",
           "claims": [
             {
               "text": "Reverse restrictions on new gas connections and gas appliances; encourage gas exploration; establish commercial-rooftop Urban Solar Parks.",
@@ -1076,7 +1076,7 @@
           ]
         },
         {
-          "name": "Liberal-National Party Coalition",
+          "name": "Liberal—National Party Coalition",
           "claims": [
             {
               "text": "Establish 10 technical secondary colleges and subsidise half of eligible apprentices’ off-the-job training costs.",
@@ -1173,7 +1173,7 @@
           ]
         },
         {
-          "name": "Liberal-National Party Coalition",
+          "name": "Liberal—National Party Coalition",
           "claims": [
             {
               "text": "Increase police numbers by 3,000, comprising existing vacancies plus 1,500 additional funded positions; reopen more than 40 police stations; introduce “Break Bail, Face Jail” rules; expand adult sentencing for serious offences committed by young people.",
@@ -1280,7 +1280,7 @@
           ]
         },
         {
-          "name": "Liberal-National Party Coalition",
+          "name": "Liberal—National Party Coalition",
           "claims": [
             {
               "text": "Repeal Treaty within its first 100 days.",
