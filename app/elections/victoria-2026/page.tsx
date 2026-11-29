@@ -131,20 +131,32 @@ function Calendar() {
 
 function ElectoralDistrictMap() {
   return (
-    <figure className={styles.electoralMap}>
-      <img
-        src="/maps/victoria-electoral-districts.svg"
-        alt="Map of Victoria showing the boundaries of all 88 Legislative Assembly districts"
-        width={1000}
-        height={700}
-        loading="lazy"
-      />
-      <figcaption>
-        Boundaries adapted from the Victorian Electoral Commission’s{' '}
-        <a href="https://discover.data.vic.gov.au/dataset/vicmap-admin-state-assembly-polygon-2022">Vicmap Admin dataset</a>{' '}
-        (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
-      </figcaption>
-    </figure>
+    <>
+      <figure className={styles.electoralMap}>
+        <img
+          src="/maps/victoria-electoral-districts.svg"
+          alt="Map of Victoria showing the boundaries of all 88 Legislative Assembly districts"
+          width={1000}
+          height={700}
+          loading="lazy"
+        />
+      </figure>
+      <figure className={styles.electoralMap}>
+        <img
+          src="/maps/victoria-electoral-district-dots.svg"
+          alt="Dot map of Victoria with one dot for each of its 88 Legislative Assembly districts"
+          width={1000}
+          height={700}
+          loading="lazy"
+        />
+        <figcaption>
+          Each dot marks one district. Dots are spaced apart where districts are close together.
+          Both maps are adapted from the Victorian Electoral Commission’s{' '}
+          <a href="https://discover.data.vic.gov.au/dataset/vicmap-admin-state-assembly-polygon-2022">Vicmap Admin dataset</a>{' '}
+          (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
+        </figcaption>
+      </figure>
+    </>
   );
 }
 
