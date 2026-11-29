@@ -132,13 +132,28 @@ function Calendar() {
 function ElectoralDistrictMap() {
   return (
     <figure className={styles.electoralMap}>
-      <img
-        src="/maps/victoria-electoral-districts.svg"
-        alt="Map of Victoria showing the boundaries of all 88 Legislative Assembly districts"
-        width={1000}
-        height={700}
-        loading="lazy"
-      />
+      <div className={styles.electoralMapViews}>
+        <div>
+          <p>Victoria</p>
+          <img
+            src="/maps/victoria-electoral-districts.svg"
+            alt="Statewide map of all 88 Legislative Assembly district boundaries"
+            width={1000}
+            height={700}
+            loading="lazy"
+          />
+        </div>
+        <div>
+          <p>Melbourne detail</p>
+          <img
+            src="/maps/victoria-electoral-districts.svg#melbourne"
+            alt="Enlarged view of Legislative Assembly district boundaries in and around Melbourne"
+            width={136}
+            height={146}
+            loading="lazy"
+          />
+        </div>
+      </div>
       <figcaption>
         Boundaries adapted from the Victorian Electoral Commission’s{' '}
         <a href="https://discover.data.vic.gov.au/dataset/vicmap-admin-state-assembly-polygon-2022">Vicmap Admin dataset</a>{' '}
