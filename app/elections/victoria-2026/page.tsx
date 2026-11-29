@@ -129,8 +129,28 @@ function Calendar() {
   );
 }
 
+function ElectoralDistrictMap() {
+  return (
+    <figure className={styles.electoralMap}>
+      <img
+        src="/maps/victoria-electoral-districts.svg"
+        alt="Map of Victoria showing the boundaries of all 88 Legislative Assembly districts"
+        width={1000}
+        height={700}
+        loading="lazy"
+      />
+      <figcaption>
+        Boundaries adapted from the Victorian Electoral Commission’s{' '}
+        <a href="https://discover.data.vic.gov.au/dataset/vicmap-admin-state-assembly-polygon-2022">Vicmap Admin dataset</a>{' '}
+        (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
+      </figcaption>
+    </figure>
+  );
+}
+
 const sections = [
   { id: 'calendar', title: 'Calendar', Content: Calendar },
+  { id: 'electoral-districts', title: 'Electoral districts', Content: ElectoralDistrictMap },
   { id: 'policies', title: 'Policies', Content: ElectionPolicies, topics: comparison.sections },
   { id: 'state-budget', title: 'State budget', Content: StateBudget },
   { id: 'verification-heading', title: 'Verification and source review', Content: SourceReview, headingId: 'review-heading' },
