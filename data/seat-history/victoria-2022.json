@@ -1,0 +1,1485 @@
+{
+  "schemaVersion": 1,
+  "jurisdiction": "AU-VIC",
+  "parliamentNumber": 60,
+  "electionOn": "2022-11-26",
+  "parliamentExpiredOn": "2026-11-03",
+  "checkedOn": "2026-11-29",
+  "rosterCheckedThrough": {
+    "assembly": "2026-09-24",
+    "council": "2026-09-22"
+  },
+  "notes": [
+    "The baseline records the 2022 general election results. Narracan did not poll at that election and has no general election winner.",
+    "Poll dates index election outcomes. Other changes use the recorded date of resignation, death, affiliation change or parliamentary selection. Poll and selection dates may precede swearing-in.",
+    "Council seat keys use the order of election within each region for this parliament. Each replacement continues the outgoing member’s seat key. These keys do not imply continuity between Council seats across elections.",
+    "The September 2026 parliamentary rosters are the last dated cross-checks of the reconstructed holdings. The 2026 general election is a separate term."
+  ],
+  "parties": {
+    "labor": "Australian Labor Party",
+    "liberal": "Liberal Party of Australia",
+    "nationals": "The Nationals",
+    "greens": "Australian Greens",
+    "legalise-cannabis": "Legalise Cannabis Victoria",
+    "shooters-fishers-farmers": "Shooters, Fishers and Farmers Party Victoria",
+    "dlp": "Democratic Labour Party",
+    "animal-justice": "Animal Justice Party",
+    "one-nation-federal": "Pauline Hanson’s One Nation",
+    "liberal-democrats": "Liberal Democrats",
+    "libertarian": "Libertarian Party",
+    "independent": "Independent",
+    "independent-liberal": "Independent Liberal",
+    "one-nation-victoria": "One Nation Victoria",
+    "family-first-victoria": "Family First Victoria"
+  },
+  "sources": {
+    "district-results": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district",
+    "region-results": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region",
+    "by-election-index": "https://www.vec.vic.gov.au/results/state-election-results/state-by-elections-timeline",
+    "assembly-hansard": "https://www.parliament.vic.gov.au/4aa1a3/globalassets/hansard-daily-pdfs/hansard-2145855009-37599/hansard-2145855009-37599.pdf",
+    "council-hansard": "https://www.parliament.vic.gov.au/4aa1c3/globalassets/hansard-daily-pdfs/hansard-974425065-37098/hansard-974425065-37098.pdf",
+    "parliament-expiry": "https://www.parliament.vic.gov.au/drc",
+    "tim-read": "https://www.parliament.vic.gov.au/members/tim-read/",
+    "will-fowles": "https://www.parliament.vic.gov.au/members/will-fowles/",
+    "darren-cheeseman": "https://www.parliament.vic.gov.au/members/darren-cheeseman/",
+    "david-limbrick": "https://www.parliament.vic.gov.au/members/david-limbrick/",
+    "adem-somyurek": "https://www.parliament.vic.gov.au/members/adem-somyurek/",
+    "rikkie-lee-tyrrell": "https://www.parliament.vic.gov.au/members/rikkielee-tyrrell/",
+    "welch-appointment": "https://www.parliament.vic.gov.au/4a252d/globalassets/house-paper-documents/house-paper-6390/601js02_7february2024.pdf",
+    "gray-barberio-appointment": "https://www.parliament.vic.gov.au/4ae838/globalassets/house-paper-documents/house-paper-6739/601js03_13november24.pdf",
+    "vec-narracan": "https://www.vec.vic.gov.au/results/state-election-results/state-by-elections-timeline/narracan-district-supplementary-election-results",
+    "vec-warrandyte": "https://www.vec.vic.gov.au/results/state-election-results/state-by-elections-timeline/warrandyte-district-by-election-results/results-by-district/warrandyte-district-results",
+    "vec-mulgrave": "https://www.vec.vic.gov.au/results/state-election-results/state-by-elections-timeline/mulgrave-district-by-election-results/results-by-district/mulgrave-district-by-election-results",
+    "vec-prahran": "https://www.vec.vic.gov.au/results/state-election-results/state-by-elections-timeline/prahran-district-results/results-by-district/prahran-district-results",
+    "vec-werribee": "https://www.vec.vic.gov.au/results/state-election-results/state-by-elections-timeline/werribee-district-results/results-by-district/werribee-district-results",
+    "vec-nepean": "https://www.vec.vic.gov.au/results/state-election-results/state-by-elections-timeline/nepean-by-election-results/results-by-district/nepean-district-results"
+  },
+  "seats": {
+    "assembly:albert-park": {
+      "chamber": "assembly",
+      "electorate": "Albert Park",
+      "elected": {
+        "member": "Nina Taylor",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/albert-park-district-results"
+    },
+    "assembly:ashwood": {
+      "chamber": "assembly",
+      "electorate": "Ashwood",
+      "elected": {
+        "member": "Matt Fregon",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/ashwood-district-results"
+    },
+    "assembly:bass": {
+      "chamber": "assembly",
+      "electorate": "Bass",
+      "elected": {
+        "member": "Jordan Crugnale",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/bass-district-results"
+    },
+    "assembly:bayswater": {
+      "chamber": "assembly",
+      "electorate": "Bayswater",
+      "elected": {
+        "member": "Jackson Taylor",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/bayswater-district-results"
+    },
+    "assembly:bellarine": {
+      "chamber": "assembly",
+      "electorate": "Bellarine",
+      "elected": {
+        "member": "Alison Marchant",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/bellarine-district-results"
+    },
+    "assembly:benambra": {
+      "chamber": "assembly",
+      "electorate": "Benambra",
+      "elected": {
+        "member": "Bill Tilley",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/benambra-district-results"
+    },
+    "assembly:bendigo-east": {
+      "chamber": "assembly",
+      "electorate": "Bendigo East",
+      "elected": {
+        "member": "Jacinta Allan",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/bendigo-east-district-results"
+    },
+    "assembly:bendigo-west": {
+      "chamber": "assembly",
+      "electorate": "Bendigo West",
+      "elected": {
+        "member": "Maree Edwards",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/bendigo-west-district-results"
+    },
+    "assembly:bentleigh": {
+      "chamber": "assembly",
+      "electorate": "Bentleigh",
+      "elected": {
+        "member": "Nick Staikos",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/bentleigh-district-results"
+    },
+    "assembly:berwick": {
+      "chamber": "assembly",
+      "electorate": "Berwick",
+      "elected": {
+        "member": "Brad Battin",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/berwick-district-results"
+    },
+    "assembly:box-hill": {
+      "chamber": "assembly",
+      "electorate": "Box Hill",
+      "elected": {
+        "member": "Paul Hamer",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/box-hill-district-results"
+    },
+    "assembly:brighton": {
+      "chamber": "assembly",
+      "electorate": "Brighton",
+      "elected": {
+        "member": "James Newbury",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/brighton-district-results"
+    },
+    "assembly:broadmeadows": {
+      "chamber": "assembly",
+      "electorate": "Broadmeadows",
+      "elected": {
+        "member": "Kathleen Matthews-Ward",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/broadmeadows-district-results"
+    },
+    "assembly:brunswick": {
+      "chamber": "assembly",
+      "electorate": "Brunswick",
+      "elected": {
+        "member": "Tim Read",
+        "partyId": "greens"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/brunswick-district-results"
+    },
+    "assembly:bulleen": {
+      "chamber": "assembly",
+      "electorate": "Bulleen",
+      "elected": {
+        "member": "Matthew Guy",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/bulleen-district-results"
+    },
+    "assembly:bundoora": {
+      "chamber": "assembly",
+      "electorate": "Bundoora",
+      "elected": {
+        "member": "Colin Brooks",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/bundoora-district-results"
+    },
+    "assembly:carrum": {
+      "chamber": "assembly",
+      "electorate": "Carrum",
+      "elected": {
+        "member": "Sonya Kilkenny",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/carrum-district-results"
+    },
+    "assembly:caulfield": {
+      "chamber": "assembly",
+      "electorate": "Caulfield",
+      "elected": {
+        "member": "David Southwick",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/caulfield-district-results"
+    },
+    "assembly:clarinda": {
+      "chamber": "assembly",
+      "electorate": "Clarinda",
+      "elected": {
+        "member": "Meng Heang Tak",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/clarinda-district-results"
+    },
+    "assembly:cranbourne": {
+      "chamber": "assembly",
+      "electorate": "Cranbourne",
+      "elected": {
+        "member": "Pauline Richards",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/cranbourne-district-results"
+    },
+    "assembly:croydon": {
+      "chamber": "assembly",
+      "electorate": "Croydon",
+      "elected": {
+        "member": "David Hodgett",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/croydon-district-results"
+    },
+    "assembly:dandenong": {
+      "chamber": "assembly",
+      "electorate": "Dandenong",
+      "elected": {
+        "member": "Gabrielle Williams",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/dandenong-district-results"
+    },
+    "assembly:eildon": {
+      "chamber": "assembly",
+      "electorate": "Eildon",
+      "elected": {
+        "member": "Cindy McLEISH",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/eildon-district-results"
+    },
+    "assembly:eltham": {
+      "chamber": "assembly",
+      "electorate": "Eltham",
+      "elected": {
+        "member": "Vicki Ward",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/eltham-district-results"
+    },
+    "assembly:essendon": {
+      "chamber": "assembly",
+      "electorate": "Essendon",
+      "elected": {
+        "member": "Danny Pearson",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/essendon-district-results"
+    },
+    "assembly:eureka": {
+      "chamber": "assembly",
+      "electorate": "Eureka",
+      "elected": {
+        "member": "Michaela Settle",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/eureka-district-results"
+    },
+    "assembly:euroa": {
+      "chamber": "assembly",
+      "electorate": "Euroa",
+      "elected": {
+        "member": "Annabelle Cleeland",
+        "partyId": "nationals"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/euroa-district-results"
+    },
+    "assembly:evelyn": {
+      "chamber": "assembly",
+      "electorate": "Evelyn",
+      "elected": {
+        "member": "Bridget Vallence",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/evelyn-district-results"
+    },
+    "assembly:footscray": {
+      "chamber": "assembly",
+      "electorate": "Footscray",
+      "elected": {
+        "member": "Katie Hall",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/footscray-district-results"
+    },
+    "assembly:frankston": {
+      "chamber": "assembly",
+      "electorate": "Frankston",
+      "elected": {
+        "member": "Paul Edbrooke",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/frankston-district-results"
+    },
+    "assembly:geelong": {
+      "chamber": "assembly",
+      "electorate": "Geelong",
+      "elected": {
+        "member": "Christine Couzens",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/geelong-district-results"
+    },
+    "assembly:gippsland-east": {
+      "chamber": "assembly",
+      "electorate": "Gippsland East",
+      "elected": {
+        "member": "Tim Bull",
+        "partyId": "nationals"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/gippsland-east-district-results"
+    },
+    "assembly:gippsland-south": {
+      "chamber": "assembly",
+      "electorate": "Gippsland South",
+      "elected": {
+        "member": "Danny O'Brien",
+        "partyId": "nationals"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/gippsland-south-district-results"
+    },
+    "assembly:glen-waverley": {
+      "chamber": "assembly",
+      "electorate": "Glen Waverley",
+      "elected": {
+        "member": "John Mullahy",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/glen-waverley-district-results"
+    },
+    "assembly:greenvale": {
+      "chamber": "assembly",
+      "electorate": "Greenvale",
+      "elected": {
+        "member": "Iwan Walters",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/greenvale-district-results"
+    },
+    "assembly:hastings": {
+      "chamber": "assembly",
+      "electorate": "Hastings",
+      "elected": {
+        "member": "Paul Mercurio",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/hastings-district-results"
+    },
+    "assembly:hawthorn": {
+      "chamber": "assembly",
+      "electorate": "Hawthorn",
+      "elected": {
+        "member": "John Pesutto",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/hawthorn-district-results"
+    },
+    "assembly:ivanhoe": {
+      "chamber": "assembly",
+      "electorate": "Ivanhoe",
+      "elected": {
+        "member": "Anthony Carbines",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/ivanhoe-district-results"
+    },
+    "assembly:kalkallo": {
+      "chamber": "assembly",
+      "electorate": "Kalkallo",
+      "elected": {
+        "member": "Ros Spence",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/kalkallo-district-results"
+    },
+    "assembly:kew": {
+      "chamber": "assembly",
+      "electorate": "Kew",
+      "elected": {
+        "member": "Jess Wilson",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/kew-district-results"
+    },
+    "assembly:kororoit": {
+      "chamber": "assembly",
+      "electorate": "Kororoit",
+      "elected": {
+        "member": "Luba Grigorovitch",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/kororoit-district-results"
+    },
+    "assembly:lara": {
+      "chamber": "assembly",
+      "electorate": "Lara",
+      "elected": {
+        "member": "Ella George",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/lara-district-results"
+    },
+    "assembly:laverton": {
+      "chamber": "assembly",
+      "electorate": "Laverton",
+      "elected": {
+        "member": "Sarah Connolly",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/laverton-district-results"
+    },
+    "assembly:lowan": {
+      "chamber": "assembly",
+      "electorate": "Lowan",
+      "elected": {
+        "member": "Emma Kealy",
+        "partyId": "nationals"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/lowan-district-results"
+    },
+    "assembly:macedon": {
+      "chamber": "assembly",
+      "electorate": "Macedon",
+      "elected": {
+        "member": "Mary-Anne Thomas",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/macedon-district-results"
+    },
+    "assembly:malvern": {
+      "chamber": "assembly",
+      "electorate": "Malvern",
+      "elected": {
+        "member": "Michael O'Brien",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/malvern-district-results"
+    },
+    "assembly:melbourne": {
+      "chamber": "assembly",
+      "electorate": "Melbourne",
+      "elected": {
+        "member": "Ellen Sandell",
+        "partyId": "greens"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/melbourne-district-results"
+    },
+    "assembly:melton": {
+      "chamber": "assembly",
+      "electorate": "Melton",
+      "elected": {
+        "member": "Steve McGHIE",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/melton-district-results"
+    },
+    "assembly:mildura": {
+      "chamber": "assembly",
+      "electorate": "Mildura",
+      "elected": {
+        "member": "Jade Benham",
+        "partyId": "nationals"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/mildura-district-results"
+    },
+    "assembly:mill-park": {
+      "chamber": "assembly",
+      "electorate": "Mill Park",
+      "elected": {
+        "member": "Lily D'Ambrosio",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/mill-park-district-results"
+    },
+    "assembly:monbulk": {
+      "chamber": "assembly",
+      "electorate": "Monbulk",
+      "elected": {
+        "member": "Daniela De Martino",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/monbulk-district-results"
+    },
+    "assembly:mordialloc": {
+      "chamber": "assembly",
+      "electorate": "Mordialloc",
+      "elected": {
+        "member": "Tim Richardson",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/mordialloc-district-results"
+    },
+    "assembly:mornington": {
+      "chamber": "assembly",
+      "electorate": "Mornington",
+      "elected": {
+        "member": "Chris Crewther",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/mornington-district-results"
+    },
+    "assembly:morwell": {
+      "chamber": "assembly",
+      "electorate": "Morwell",
+      "elected": {
+        "member": "Martin Cameron",
+        "partyId": "nationals"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/morwell-district-results"
+    },
+    "assembly:mulgrave": {
+      "chamber": "assembly",
+      "electorate": "Mulgrave",
+      "elected": {
+        "member": "Daniel Andrews",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/mulgrave-district-results"
+    },
+    "assembly:murray-plains": {
+      "chamber": "assembly",
+      "electorate": "Murray Plains",
+      "elected": {
+        "member": "Peter Walsh",
+        "partyId": "nationals"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/murray-plains-district-results"
+    },
+    "assembly:narracan": {
+      "chamber": "assembly",
+      "electorate": "Narracan",
+      "elected": null
+    },
+    "assembly:narre-warren-north": {
+      "chamber": "assembly",
+      "electorate": "Narre Warren North",
+      "elected": {
+        "member": "Belinda Wilson",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/narre-warren-north-district-results"
+    },
+    "assembly:narre-warren-south": {
+      "chamber": "assembly",
+      "electorate": "Narre Warren South",
+      "elected": {
+        "member": "Gary Maas",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/narre-warren-south-district-results"
+    },
+    "assembly:nepean": {
+      "chamber": "assembly",
+      "electorate": "Nepean",
+      "elected": {
+        "member": "Sam Groth",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/nepean-district-results"
+    },
+    "assembly:niddrie": {
+      "chamber": "assembly",
+      "electorate": "Niddrie",
+      "elected": {
+        "member": "Ben Carroll",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/niddrie-district-results"
+    },
+    "assembly:northcote": {
+      "chamber": "assembly",
+      "electorate": "Northcote",
+      "elected": {
+        "member": "Kat Theophanous",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/northcote-district-results"
+    },
+    "assembly:oakleigh": {
+      "chamber": "assembly",
+      "electorate": "Oakleigh",
+      "elected": {
+        "member": "Steve Dimopoulos",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/oakleigh-district-results"
+    },
+    "assembly:ovens-valley": {
+      "chamber": "assembly",
+      "electorate": "Ovens Valley",
+      "elected": {
+        "member": "Tim McCURDY",
+        "partyId": "nationals"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/ovens-valley-district-results"
+    },
+    "assembly:pakenham": {
+      "chamber": "assembly",
+      "electorate": "Pakenham",
+      "elected": {
+        "member": "Emma Vulin",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/pakenham-district-results"
+    },
+    "assembly:pascoe-vale": {
+      "chamber": "assembly",
+      "electorate": "Pascoe Vale",
+      "elected": {
+        "member": "Anthony Cianflone",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/pascoe-vale-district-results"
+    },
+    "assembly:point-cook": {
+      "chamber": "assembly",
+      "electorate": "Point Cook",
+      "elected": {
+        "member": "Mathew Hilakari",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/point-cook-district-results"
+    },
+    "assembly:polwarth": {
+      "chamber": "assembly",
+      "electorate": "Polwarth",
+      "elected": {
+        "member": "Richard Riordan",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/polwarth-district-results"
+    },
+    "assembly:prahran": {
+      "chamber": "assembly",
+      "electorate": "Prahran",
+      "elected": {
+        "member": "Sam Hibbins",
+        "partyId": "greens"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/prahran-district-results"
+    },
+    "assembly:preston": {
+      "chamber": "assembly",
+      "electorate": "Preston",
+      "elected": {
+        "member": "Nathan Lambert",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/preston-district-results"
+    },
+    "assembly:richmond": {
+      "chamber": "assembly",
+      "electorate": "Richmond",
+      "elected": {
+        "member": "Gabrielle de Vietri",
+        "partyId": "greens"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/richmond-district-results"
+    },
+    "assembly:ringwood": {
+      "chamber": "assembly",
+      "electorate": "Ringwood",
+      "elected": {
+        "member": "Will Fowles",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/ringwood-district-results"
+    },
+    "assembly:ripon": {
+      "chamber": "assembly",
+      "electorate": "Ripon",
+      "elected": {
+        "member": "Martha Haylett",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/ripon-district-results"
+    },
+    "assembly:rowville": {
+      "chamber": "assembly",
+      "electorate": "Rowville",
+      "elected": {
+        "member": "Kim Wells",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/rowville-district-results"
+    },
+    "assembly:sandringham": {
+      "chamber": "assembly",
+      "electorate": "Sandringham",
+      "elected": {
+        "member": "Brad Rowswell",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/sandringham-district-results"
+    },
+    "assembly:shepparton": {
+      "chamber": "assembly",
+      "electorate": "Shepparton",
+      "elected": {
+        "member": "Kim O'Keeffe",
+        "partyId": "nationals"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/shepparton-district-results"
+    },
+    "assembly:south-barwon": {
+      "chamber": "assembly",
+      "electorate": "South Barwon",
+      "elected": {
+        "member": "Darren Cheeseman",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/south-barwon-district-results"
+    },
+    "assembly:south-west-coast": {
+      "chamber": "assembly",
+      "electorate": "South-West Coast",
+      "elected": {
+        "member": "Roma Britnell",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/south-west-coast-district-results"
+    },
+    "assembly:st-albans": {
+      "chamber": "assembly",
+      "electorate": "St Albans",
+      "elected": {
+        "member": "Natalie Suleyman",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/st-albans-district-results"
+    },
+    "assembly:sunbury": {
+      "chamber": "assembly",
+      "electorate": "Sunbury",
+      "elected": {
+        "member": "Josh Bull",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/sunbury-district-results"
+    },
+    "assembly:sydenham": {
+      "chamber": "assembly",
+      "electorate": "Sydenham",
+      "elected": {
+        "member": "Natalie Hutchins",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/sydenham-district-results"
+    },
+    "assembly:tarneit": {
+      "chamber": "assembly",
+      "electorate": "Tarneit",
+      "elected": {
+        "member": "Dylan Wight",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/tarneit-district-results"
+    },
+    "assembly:thomastown": {
+      "chamber": "assembly",
+      "electorate": "Thomastown",
+      "elected": {
+        "member": "Bronwyn Halfpenny",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/thomastown-district-results"
+    },
+    "assembly:warrandyte": {
+      "chamber": "assembly",
+      "electorate": "Warrandyte",
+      "elected": {
+        "member": "Ryan Smith",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/warrandyte-district-results"
+    },
+    "assembly:wendouree": {
+      "chamber": "assembly",
+      "electorate": "Wendouree",
+      "elected": {
+        "member": "Juliana Addison",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/wendouree-district-results"
+    },
+    "assembly:werribee": {
+      "chamber": "assembly",
+      "electorate": "Werribee",
+      "elected": {
+        "member": "Tim Pallas",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/werribee-district-results"
+    },
+    "assembly:williamstown": {
+      "chamber": "assembly",
+      "electorate": "Williamstown",
+      "elected": {
+        "member": "Melissa Horne",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/williamstown-district-results"
+    },
+    "assembly:yan-yean": {
+      "chamber": "assembly",
+      "electorate": "Yan Yean",
+      "elected": {
+        "member": "Lauren Kathage",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/yan-yean-district-results"
+    },
+    "council:eastern-victoria:1": {
+      "chamber": "council",
+      "electorate": "Eastern Victoria",
+      "electionOrder": 1,
+      "elected": {
+        "member": "Renee Heath",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/eastern-victoria-region-results"
+    },
+    "council:eastern-victoria:2": {
+      "chamber": "council",
+      "electorate": "Eastern Victoria",
+      "electionOrder": 2,
+      "elected": {
+        "member": "Tom McINTOSH",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/eastern-victoria-region-results"
+    },
+    "council:eastern-victoria:3": {
+      "chamber": "council",
+      "electorate": "Eastern Victoria",
+      "electionOrder": 3,
+      "elected": {
+        "member": "Melina Bath",
+        "partyId": "nationals"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/eastern-victoria-region-results"
+    },
+    "council:eastern-victoria:4": {
+      "chamber": "council",
+      "electorate": "Eastern Victoria",
+      "electionOrder": 4,
+      "elected": {
+        "member": "Harriet Shing",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/eastern-victoria-region-results"
+    },
+    "council:eastern-victoria:5": {
+      "chamber": "council",
+      "electorate": "Eastern Victoria",
+      "electionOrder": 5,
+      "elected": {
+        "member": "Jeff Bourman",
+        "partyId": "shooters-fishers-farmers"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/eastern-victoria-region-results"
+    },
+    "council:north-eastern-metropolitan:1": {
+      "chamber": "council",
+      "electorate": "North-Eastern Metropolitan",
+      "electionOrder": 1,
+      "elected": {
+        "member": "Shaun Leane",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/north-eastern-metropolitan-region-results"
+    },
+    "council:north-eastern-metropolitan:2": {
+      "chamber": "council",
+      "electorate": "North-Eastern Metropolitan",
+      "electionOrder": 2,
+      "elected": {
+        "member": "Matthew Bach",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/north-eastern-metropolitan-region-results"
+    },
+    "council:north-eastern-metropolitan:3": {
+      "chamber": "council",
+      "electorate": "North-Eastern Metropolitan",
+      "electionOrder": 3,
+      "elected": {
+        "member": "Sonja Terpstra",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/north-eastern-metropolitan-region-results"
+    },
+    "council:north-eastern-metropolitan:4": {
+      "chamber": "council",
+      "electorate": "North-Eastern Metropolitan",
+      "electionOrder": 4,
+      "elected": {
+        "member": "Nick McGOWAN",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/north-eastern-metropolitan-region-results"
+    },
+    "council:north-eastern-metropolitan:5": {
+      "chamber": "council",
+      "electorate": "North-Eastern Metropolitan",
+      "electionOrder": 5,
+      "elected": {
+        "member": "Aiv Puglielli",
+        "partyId": "greens"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/north-eastern-metropolitan-region-results"
+    },
+    "council:northern-metropolitan:1": {
+      "chamber": "council",
+      "electorate": "Northern Metropolitan",
+      "electionOrder": 1,
+      "elected": {
+        "member": "Sheena Watt",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/northern-metropolitan-region-results"
+    },
+    "council:northern-metropolitan:2": {
+      "chamber": "council",
+      "electorate": "Northern Metropolitan",
+      "electionOrder": 2,
+      "elected": {
+        "member": "Evan Mulholland",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/northern-metropolitan-region-results"
+    },
+    "council:northern-metropolitan:3": {
+      "chamber": "council",
+      "electorate": "Northern Metropolitan",
+      "electionOrder": 3,
+      "elected": {
+        "member": "Samantha Ratnam",
+        "partyId": "greens"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/northern-metropolitan-region-results"
+    },
+    "council:northern-metropolitan:4": {
+      "chamber": "council",
+      "electorate": "Northern Metropolitan",
+      "electionOrder": 4,
+      "elected": {
+        "member": "Enver Erdogan",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/northern-metropolitan-region-results"
+    },
+    "council:northern-metropolitan:5": {
+      "chamber": "council",
+      "electorate": "Northern Metropolitan",
+      "electionOrder": 5,
+      "elected": {
+        "member": "Adem Somyurek",
+        "partyId": "dlp"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/northern-metropolitan-region-results"
+    },
+    "council:northern-victoria:1": {
+      "chamber": "council",
+      "electorate": "Northern Victoria",
+      "electionOrder": 1,
+      "elected": {
+        "member": "Wendy Lovell",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/northern-victoria-region-results"
+    },
+    "council:northern-victoria:2": {
+      "chamber": "council",
+      "electorate": "Northern Victoria",
+      "electionOrder": 2,
+      "elected": {
+        "member": "Jaclyn Symes",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/northern-victoria-region-results"
+    },
+    "council:northern-victoria:3": {
+      "chamber": "council",
+      "electorate": "Northern Victoria",
+      "electionOrder": 3,
+      "elected": {
+        "member": "Gaelle Broad",
+        "partyId": "nationals"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/northern-victoria-region-results"
+    },
+    "council:northern-victoria:4": {
+      "chamber": "council",
+      "electorate": "Northern Victoria",
+      "electionOrder": 4,
+      "elected": {
+        "member": "Georgie Purcell",
+        "partyId": "animal-justice"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/northern-victoria-region-results"
+    },
+    "council:northern-victoria:5": {
+      "chamber": "council",
+      "electorate": "Northern Victoria",
+      "electionOrder": 5,
+      "elected": {
+        "member": "Rikkie-Lee Tyrrell",
+        "partyId": "one-nation-federal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/northern-victoria-region-results"
+    },
+    "council:south-eastern-metropolitan:1": {
+      "chamber": "council",
+      "electorate": "South-Eastern Metropolitan",
+      "electionOrder": 1,
+      "elected": {
+        "member": "Lee Tarlamis",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/south-eastern-metropolitan-region-results"
+    },
+    "council:south-eastern-metropolitan:2": {
+      "chamber": "council",
+      "electorate": "South-Eastern Metropolitan",
+      "electionOrder": 2,
+      "elected": {
+        "member": "Ann-Marie Hermans",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/south-eastern-metropolitan-region-results"
+    },
+    "council:south-eastern-metropolitan:3": {
+      "chamber": "council",
+      "electorate": "South-Eastern Metropolitan",
+      "electionOrder": 3,
+      "elected": {
+        "member": "Michael Galea",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/south-eastern-metropolitan-region-results"
+    },
+    "council:south-eastern-metropolitan:4": {
+      "chamber": "council",
+      "electorate": "South-Eastern Metropolitan",
+      "electionOrder": 4,
+      "elected": {
+        "member": "Rachel Payne",
+        "partyId": "legalise-cannabis"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/south-eastern-metropolitan-region-results"
+    },
+    "council:south-eastern-metropolitan:5": {
+      "chamber": "council",
+      "electorate": "South-Eastern Metropolitan",
+      "electionOrder": 5,
+      "elected": {
+        "member": "David Limbrick",
+        "partyId": "liberal-democrats"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/south-eastern-metropolitan-region-results"
+    },
+    "council:southern-metropolitan:1": {
+      "chamber": "council",
+      "electorate": "Southern Metropolitan",
+      "electionOrder": 1,
+      "elected": {
+        "member": "David Davis",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/southern-metropolitan-region-results"
+    },
+    "council:southern-metropolitan:2": {
+      "chamber": "council",
+      "electorate": "Southern Metropolitan",
+      "electionOrder": 2,
+      "elected": {
+        "member": "John Berger",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/southern-metropolitan-region-results"
+    },
+    "council:southern-metropolitan:3": {
+      "chamber": "council",
+      "electorate": "Southern Metropolitan",
+      "electionOrder": 3,
+      "elected": {
+        "member": "Georgie Crozier",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/southern-metropolitan-region-results"
+    },
+    "council:southern-metropolitan:4": {
+      "chamber": "council",
+      "electorate": "Southern Metropolitan",
+      "electionOrder": 4,
+      "elected": {
+        "member": "Katherine Copsey",
+        "partyId": "greens"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/southern-metropolitan-region-results"
+    },
+    "council:southern-metropolitan:5": {
+      "chamber": "council",
+      "electorate": "Southern Metropolitan",
+      "electionOrder": 5,
+      "elected": {
+        "member": "Ryan Batchelor",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/southern-metropolitan-region-results"
+    },
+    "council:western-metropolitan:1": {
+      "chamber": "council",
+      "electorate": "Western Metropolitan",
+      "electionOrder": 1,
+      "elected": {
+        "member": "Lizzie Blandthorn",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/western-metropolitan-region-results"
+    },
+    "council:western-metropolitan:2": {
+      "chamber": "council",
+      "electorate": "Western Metropolitan",
+      "electionOrder": 2,
+      "elected": {
+        "member": "Moira Deeming",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/western-metropolitan-region-results"
+    },
+    "council:western-metropolitan:3": {
+      "chamber": "council",
+      "electorate": "Western Metropolitan",
+      "electionOrder": 3,
+      "elected": {
+        "member": "Ingrid Stitt",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/western-metropolitan-region-results"
+    },
+    "council:western-metropolitan:4": {
+      "chamber": "council",
+      "electorate": "Western Metropolitan",
+      "electionOrder": 4,
+      "elected": {
+        "member": "David Ettershank",
+        "partyId": "legalise-cannabis"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/western-metropolitan-region-results"
+    },
+    "council:western-metropolitan:5": {
+      "chamber": "council",
+      "electorate": "Western Metropolitan",
+      "electionOrder": 5,
+      "elected": {
+        "member": "Trung Luu",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/western-metropolitan-region-results"
+    },
+    "council:western-victoria:1": {
+      "chamber": "council",
+      "electorate": "Western Victoria",
+      "electionOrder": 1,
+      "elected": {
+        "member": "Jacinta Ermacora",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/western-victoria-region-results"
+    },
+    "council:western-victoria:2": {
+      "chamber": "council",
+      "electorate": "Western Victoria",
+      "electionOrder": 2,
+      "elected": {
+        "member": "Bev McARTHUR",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/western-victoria-region-results"
+    },
+    "council:western-victoria:3": {
+      "chamber": "council",
+      "electorate": "Western Victoria",
+      "electionOrder": 3,
+      "elected": {
+        "member": "Gayle Tierney",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/western-victoria-region-results"
+    },
+    "council:western-victoria:4": {
+      "chamber": "council",
+      "electorate": "Western Victoria",
+      "electionOrder": 4,
+      "elected": {
+        "member": "Sarah Mansfield",
+        "partyId": "greens"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/western-victoria-region-results"
+    },
+    "council:western-victoria:5": {
+      "chamber": "council",
+      "electorate": "Western Victoria",
+      "electionOrder": 5,
+      "elected": {
+        "member": "Joe McCRACKEN",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-region/western-victoria-region-results"
+    }
+  },
+  "changes": [
+    {
+      "effectiveOn": "2023-01-28",
+      "seatId": "assembly:narracan",
+      "kind": "supplementary-election",
+      "holder": {
+        "member": "Wayne Farnham",
+        "partyId": "liberal"
+      },
+      "sourceId": "vec-narracan"
+    },
+    {
+      "effectiveOn": "2023-03-28",
+      "seatId": "council:western-metropolitan:2",
+      "kind": "affiliation-change",
+      "holder": {
+        "member": "Moira Deeming",
+        "partyId": "independent-liberal"
+      },
+      "sourceId": "council-hansard"
+    },
+    {
+      "effectiveOn": "2023-07-07",
+      "seatId": "assembly:warrandyte",
+      "kind": "resignation",
+      "holder": null,
+      "sourceId": "assembly-hansard"
+    },
+    {
+      "effectiveOn": "2023-07-27",
+      "seatId": "council:south-eastern-metropolitan:5",
+      "kind": "party-rename",
+      "holder": {
+        "member": "David Limbrick",
+        "partyId": "libertarian"
+      },
+      "sourceId": "david-limbrick"
+    },
+    {
+      "effectiveOn": "2023-08-05",
+      "seatId": "assembly:ringwood",
+      "kind": "affiliation-change",
+      "holder": {
+        "member": "Will Fowles",
+        "partyId": "independent"
+      },
+      "sourceId": "will-fowles"
+    },
+    {
+      "effectiveOn": "2023-08-26",
+      "seatId": "assembly:warrandyte",
+      "kind": "by-election",
+      "holder": {
+        "member": "Nicole Werner",
+        "partyId": "liberal"
+      },
+      "sourceId": "vec-warrandyte"
+    },
+    {
+      "effectiveOn": "2023-09-27",
+      "seatId": "assembly:mulgrave",
+      "kind": "resignation",
+      "holder": null,
+      "sourceId": "assembly-hansard"
+    },
+    {
+      "effectiveOn": "2023-11-18",
+      "seatId": "assembly:mulgrave",
+      "kind": "by-election",
+      "holder": {
+        "member": "Eden Foster",
+        "partyId": "labor"
+      },
+      "sourceId": "vec-mulgrave"
+    },
+    {
+      "effectiveOn": "2023-12-07",
+      "seatId": "council:north-eastern-metropolitan:2",
+      "kind": "resignation",
+      "holder": null,
+      "sourceId": "council-hansard"
+    },
+    {
+      "effectiveOn": "2024-02-07",
+      "seatId": "council:north-eastern-metropolitan:2",
+      "kind": "appointment",
+      "holder": {
+        "member": "Richard Welch",
+        "partyId": "liberal"
+      },
+      "sourceId": "welch-appointment"
+    },
+    {
+      "effectiveOn": "2024-03-26",
+      "seatId": "council:northern-metropolitan:5",
+      "kind": "affiliation-change",
+      "holder": {
+        "member": "Adem Somyurek",
+        "partyId": "independent"
+      },
+      "sourceId": "adem-somyurek"
+    },
+    {
+      "effectiveOn": "2024-04-29",
+      "seatId": "assembly:south-barwon",
+      "kind": "affiliation-change",
+      "holder": {
+        "member": "Darren Cheeseman",
+        "partyId": "independent"
+      },
+      "sourceId": "darren-cheeseman"
+    },
+    {
+      "effectiveOn": "2024-11-01",
+      "seatId": "assembly:prahran",
+      "kind": "affiliation-change",
+      "holder": {
+        "member": "Sam Hibbins",
+        "partyId": "independent"
+      },
+      "sourceId": "assembly-hansard"
+    },
+    {
+      "effectiveOn": "2024-11-08",
+      "seatId": "council:northern-metropolitan:3",
+      "kind": "resignation",
+      "holder": null,
+      "sourceId": "council-hansard"
+    },
+    {
+      "effectiveOn": "2024-11-13",
+      "seatId": "council:northern-metropolitan:3",
+      "kind": "appointment",
+      "holder": {
+        "member": "Anasina Gray-Barberio",
+        "partyId": "greens"
+      },
+      "sourceId": "gray-barberio-appointment"
+    },
+    {
+      "effectiveOn": "2024-11-23",
+      "seatId": "assembly:prahran",
+      "kind": "resignation",
+      "holder": null,
+      "sourceId": "assembly-hansard"
+    },
+    {
+      "effectiveOn": "2024-12-27",
+      "seatId": "council:western-metropolitan:2",
+      "kind": "affiliation-change",
+      "holder": {
+        "member": "Moira Deeming",
+        "partyId": "liberal"
+      },
+      "sourceId": "council-hansard"
+    },
+    {
+      "effectiveOn": "2025-01-06",
+      "seatId": "assembly:werribee",
+      "kind": "resignation",
+      "holder": null,
+      "sourceId": "assembly-hansard"
+    },
+    {
+      "effectiveOn": "2025-02-08",
+      "seatId": "assembly:prahran",
+      "kind": "by-election",
+      "holder": {
+        "member": "Rachel Westaway",
+        "partyId": "liberal"
+      },
+      "sourceId": "vec-prahran"
+    },
+    {
+      "effectiveOn": "2025-02-08",
+      "seatId": "assembly:werribee",
+      "kind": "by-election",
+      "holder": {
+        "member": "John Lister",
+        "partyId": "labor"
+      },
+      "sourceId": "vec-werribee"
+    },
+    {
+      "effectiveOn": "2026-02-13",
+      "seatId": "assembly:nepean",
+      "kind": "resignation",
+      "holder": null,
+      "sourceId": "assembly-hansard"
+    },
+    {
+      "effectiveOn": "2026-05-02",
+      "seatId": "assembly:nepean",
+      "kind": "by-election",
+      "holder": {
+        "member": "Anthony Marsh",
+        "partyId": "liberal"
+      },
+      "sourceId": "vec-nepean"
+    },
+    {
+      "effectiveOn": "2026-07-28",
+      "seatId": "council:western-metropolitan:2",
+      "kind": "affiliation-change",
+      "holder": {
+        "member": "Moira Deeming",
+        "partyId": "independent"
+      },
+      "sourceId": "council-hansard"
+    },
+    {
+      "effectiveOn": "2026-08-03",
+      "seatId": "council:northern-victoria:5",
+      "kind": "affiliation-change",
+      "holder": {
+        "member": "Rikkie-Lee Tyrrell",
+        "partyId": "one-nation-victoria"
+      },
+      "sourceId": "rikkie-lee-tyrrell"
+    },
+    {
+      "effectiveOn": "2026-09-06",
+      "seatId": "council:western-metropolitan:2",
+      "kind": "affiliation-change",
+      "holder": {
+        "member": "Moira Deeming",
+        "partyId": "family-first-victoria"
+      },
+      "sourceId": "council-hansard"
+    },
+    {
+      "effectiveOn": "2026-09-19",
+      "seatId": "assembly:brunswick",
+      "kind": "death",
+      "holder": null,
+      "sourceId": "tim-read"
+    }
+  ]
+}
