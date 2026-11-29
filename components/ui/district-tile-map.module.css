@@ -1,0 +1,28 @@
+.panels { display: grid; gap: 1rem; }
+.panel { min-width: 0; padding: clamp(.375rem, 1.5vw, 1rem); border: 1px solid var(--border); border-radius: var(--radius); }
+.panel h3 { margin: 0 0 .75rem; font-size: 1rem; }
+.grid { display: grid; gap: clamp(1px, .3vw, 4px); margin: 0; padding: 0; list-style: none; }
+.grid li {
+  display: flex;
+  align-items: end;
+  justify-content: end;
+  aspect-ratio: 1;
+  padding: clamp(1px, .35vw, 5px);
+  border-radius: clamp(2px, .45vw, 5px);
+  background: #dfe1e3;
+  color: #24282c;
+  font-size: clamp(.53125rem, 1.05vw, .875rem);
+  font-weight: 650;
+  line-height: 1;
+}
+.grid abbr { letter-spacing: -.035em; text-decoration: none; }
+.key { margin-block: .75rem; }
+.key summary { cursor: pointer; }
+.key dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .2rem 1rem; }
+.key dl > div { display: flex; gap: .5rem; }
+.key dt { min-width: 2.5rem; font-weight: 700; }
+.key dd { margin: 0; }
+
+@media (min-width: 800px) {
+  .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

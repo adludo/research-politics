@@ -7,6 +7,8 @@ import PolicyComparison from '../../../components/policies/PolicyComparison';
 import SourceReference from '../../../components/policies/SourceReference';
 import BackToTop from '../../../components/ui/BackToTop';
 import ElectionCalendar from '../../../components/ui/ElectionCalendar';
+import DistrictTileMap from '../../../components/ui/DistrictTileMap';
+import { victorianDistrictTilePanels } from '../../../data/victorian-district-tiles';
 import { CalendarPartyLegend } from '../../../components/ui/AnnouncementDayButton';
 import type { CalendarAnnouncement } from '../../../components/ui/CalendarAnnouncementPanel';
 import ExpandableSection from '../../../components/ui/ExpandableSection';
@@ -142,18 +144,13 @@ function ElectoralDistrictMap() {
         />
       </figure>
       <figure className={styles.electoralMap}>
-        <img
-          src="/maps/victoria-electoral-district-dots.svg"
-          alt="Square-grid dot map with one dot for each of Victoria’s 88 Legislative Assembly districts"
-          width={1000}
-          height={700}
-          loading="lazy"
-        />
+        <DistrictTileMap panels={victorianDistrictTilePanels} />
         <figcaption>
-          Each dot marks one district, placed on the grid to approximate its location.
-          Both maps are adapted from the Victorian Electoral Commission’s{' '}
+          Each square represents one Legislative Assembly district. Tile positions are approximate.
+          Both maps use the Victorian Electoral Commission’s{' '}
           <a href="https://discover.data.vic.gov.au/dataset/vicmap-admin-state-assembly-polygon-2022">Vicmap Admin dataset</a>{' '}
-          (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
+          (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), with tiles grouped by{' '}
+          <a href="https://www.vec.vic.gov.au/electoral-boundaries/state-regions">electoral region</a>.
         </figcaption>
       </figure>
     </>
