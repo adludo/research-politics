@@ -137,11 +137,12 @@ function ElectoralDistrictMap() {
           <p>Victoria</p>
           <img
             src="/maps/victoria-electoral-districts.svg"
-            alt="Statewide map of all 88 Legislative Assembly district boundaries"
+            alt="Statewide map of Victoria’s Legislative Assembly districts, with the Melbourne detail area outlined and its boundaries blurred"
             width={1000}
             height={700}
             loading="lazy"
           />
+          <small>See the Melbourne detail for districts inside the dashed outline.</small>
         </div>
         <div>
           <p>Melbourne detail</p>
