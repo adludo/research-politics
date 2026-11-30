@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { victorianDistrictTiles } from '../../../data/victorian-district-tiles';
 import comparison from '../../../data/victoria-2026.json';
 import { victorian2026Winner } from '../../../data/election-results';
 import VictorianBudgetChart from '../../../components/budgets/VictorianBudgetChart';
 import PolicyComparison from '../../../components/policies/PolicyComparison';
 import SourceReference from '../../../components/policies/SourceReference';
 import BackToTop from '../../../components/ui/BackToTop';
+import DistrictTileMap from '../../../components/ui/DistrictTileMap';
 import ElectionCalendar from '../../../components/ui/ElectionCalendar';
 import { CalendarPartyLegend } from '../../../components/ui/AnnouncementDayButton';
 import type { CalendarAnnouncement } from '../../../components/ui/CalendarAnnouncementPanel';
@@ -131,36 +133,44 @@ function Calendar() {
 
 function ElectoralDistrictMap() {
   return (
-    <figure className={styles.electoralMap}>
-      <div className={styles.electoralMapViews}>
-        <div>
-          <p>Victoria</p>
-          <img
-            src="/maps/victoria-electoral-districts.svg"
-            alt="Statewide map of Victoria’s Legislative Assembly districts, with the Melbourne detail area outlined and its boundaries blurred"
-            width={1000}
-            height={700}
-            loading="lazy"
-          />
-          <small>See the Melbourne detail for districts inside the dashed outline.</small>
+    <>
+      <figure className={styles.electoralMap}>
+        <div className={styles.electoralMapViews}>
+          <div>
+            <p>Victoria</p>
+            <img
+              src="/maps/victoria-electoral-districts.svg"
+              alt="Statewide map of Victoria’s Legislative Assembly districts, with the Melbourne detail area outlined and its boundaries blurred"
+              width={1000}
+              height={700}
+              loading="lazy"
+            />
+            <small>See the Melbourne detail for districts inside the dashed outline.</small>
+          </div>
+          <div>
+            <p>Melbourne detail</p>
+            <img
+              src="/maps/victoria-electoral-districts.svg#melbourne"
+              alt="Enlarged view of Legislative Assembly district boundaries in and around Melbourne"
+              width={136}
+              height={146}
+              loading="lazy"
+            />
+          </div>
         </div>
-        <div>
-          <p>Melbourne detail</p>
-          <img
-            src="/maps/victoria-electoral-districts.svg#melbourne"
-            alt="Enlarged view of Legislative Assembly district boundaries in and around Melbourne"
-            width={136}
-            height={146}
-            loading="lazy"
-          />
-        </div>
-      </div>
-      <figcaption>
-        Boundaries adapted from the Victorian Electoral Commission’s{' '}
-        <a href="https://discover.data.vic.gov.au/dataset/vicmap-admin-state-assembly-polygon-2022">Vicmap Admin dataset</a>{' '}
-        (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
-      </figcaption>
-    </figure>
+        <figcaption>
+          Boundaries adapted from the Victorian Electoral Commission’s{' '}
+          <a href="https://discover.data.vic.gov.au/dataset/vicmap-admin-state-assembly-polygon-2022">Vicmap Admin dataset</a>{' '}
+          (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
+        </figcaption>
+      </figure>
+      <figure className={styles.electoralMap}>
+        <DistrictTileMap districts={victorianDistrictTiles} />
+        <figcaption>
+          Each square represents one Legislative Assembly district. Tile positions are approximate.
+        </figcaption>
+      </figure>
+    </>
   );
 }
 
