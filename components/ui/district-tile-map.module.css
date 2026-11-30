@@ -21,6 +21,11 @@
 .key dd { margin: 0; }
 
 @media (max-width: 370px) {
-  .grid { margin-inline: -.5rem; }
+  .map { margin-inline: -.5rem; }
   .grid li { font-family: Arial, sans-serif; padding: 1px; }
 }
+
+.map { position: relative; }
+.outline { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.outline path { fill: none; stroke: #b4232b; stroke-width: 1.5px; stroke-linecap: square; }
+.legend { margin: .5rem 0 0; color: var(--muted); font-size: .85rem; }
