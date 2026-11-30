@@ -1,4 +1,5 @@
 import type { Ref } from 'react';
+import AnchoredDetailPanel from './AnchoredDetailPanel';
 import styles from './ElectionCalendar.module.css';
 
 export interface CalendarAnnouncement {
@@ -18,16 +19,14 @@ export default function CalendarAnnouncementPanel({ id, date, announcements, onC
   panelRef: Ref<HTMLElement>;
   headingRef: Ref<HTMLHeadingElement>;
 }) {
-  const headingId = `${id}-title`;
-
   return (
-    <section ref={panelRef} id={id} className={styles.announcementPanel} aria-labelledby={headingId}>
-      <header className={styles.panelHeader}>
-        <h3 ref={headingRef} id={headingId} tabIndex={-1}>
-          Announcements on {dateFormat.format(new Date(date))}
-        </h3>
-        <button type="button" className={styles.closePanel} onClick={onClose}>Close</button>
-      </header>
+    <AnchoredDetailPanel
+      id={id}
+      title={`Announcements on ${dateFormat.format(new Date(date))}`}
+      onClose={onClose}
+      panelRef={panelRef}
+      headingRef={headingRef}
+    >
       <ul className={styles.announcementList}>
         {announcements.map(({ party, area, text, sourceUrl }, index) => (
           <li key={index}>
@@ -37,6 +36,6 @@ export default function CalendarAnnouncementPanel({ id, date, announcements, onC
           </li>
         ))}
       </ul>
-    </section>
+    </AnchoredDetailPanel>
   );
 }
