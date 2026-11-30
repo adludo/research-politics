@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { victorianDistrictTiles } from '../../../data/victorian-district-tiles';
+import { parliamentExpirySource, preElectionDistrictSeats, preElectionSeatLegend, seatSnapshotDate } from '../../../data/victorian-pre-election-seats';
 import comparison from '../../../data/victoria-2026.json';
 import { victorian2026Winner } from '../../../data/election-results';
 import VictorianBudgetChart from '../../../components/budgets/VictorianBudgetChart';
@@ -134,10 +135,24 @@ function Calendar() {
 }
 
 function ElectoralDistrictMap() {
+  const snapshotDate = new Intl.DateTimeFormat('en-AU', { dateStyle: 'long', timeZone: 'UTC' })
+    .format(new Date(seatSnapshotDate));
   return (
     <DistrictMapSelectionProvider>
+      <p>
+        Colours show who held each district on <time dateTime={seatSnapshotDate}>{snapshotDate}</time>,
+        the day before the <a href={parliamentExpirySource}>60th Parliament expired</a>.
+      </p>
+      <ul className={styles.seatLegend} aria-label="District party colours">
+        {preElectionSeatLegend.map(({ label, colour }) => (
+          <li key={label}>
+            <span aria-hidden="true" style={{ background: `color-mix(in srgb, ${colour} 48%, white)` }} />
+            {label}
+          </li>
+        ))}
+      </ul>
       <figure className={styles.electoralMap}>
-        <ElectoralDistrictMaps />
+        <ElectoralDistrictMaps seats={preElectionDistrictSeats} />
         <figcaption>
           Boundaries adapted from the Victorian Electoral Commission’s{' '}
           <a href="https://discover.data.vic.gov.au/dataset/vicmap-admin-state-assembly-polygon-2022">Vicmap Admin dataset</a>{' '}
@@ -145,7 +160,7 @@ function ElectoralDistrictMap() {
         </figcaption>
       </figure>
       <figure className={styles.electoralMap}>
-        <DistrictTileMap districts={victorianDistrictTiles} />
+        <DistrictTileMap districts={victorianDistrictTiles} seats={preElectionDistrictSeats} />
         <figcaption>
           Each square represents one Legislative Assembly district. Tile positions are approximate.
         </figcaption>

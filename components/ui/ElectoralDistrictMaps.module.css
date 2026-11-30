@@ -5,8 +5,8 @@
 .map { position: relative; margin-block: auto; }
 .map img { display: block; width: 100%; height: auto; }
 .targets { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
-.target { fill: transparent; fill-rule: evenodd; pointer-events: fill; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.target:is(:hover, [data-selected]) { fill: rgb(40 83 63 / .3); }
+.target { fill: color-mix(in srgb, var(--seat-colour, #858b96) 48%, white); stroke: #66736d; stroke-width: .8px; fill-rule: evenodd; pointer-events: fill; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.target:is(:hover, [data-selected]) { fill: color-mix(in srgb, var(--seat-colour, #858b96) 72%, white); stroke: var(--ink); stroke-width: 2px; }
 .target:focus { outline: none; }
 .target:focus-visible { stroke: var(--accent); stroke-width: 2px; }
 .districtDescription { margin: .5rem 0 0; }
