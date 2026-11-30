@@ -1,0 +1,30 @@
+.panel {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 2;
+  padding: clamp(.85rem, 3vw, 1.5rem);
+  border: 1px solid var(--border-strong);
+  border-block-start: 3px solid var(--accent);
+  border-radius: .5rem;
+  background: var(--surface);
+  box-shadow: 0 .5rem 1.5rem rgb(34 58 49 / .15);
+}
+
+.header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: .75rem;
+}
+
+.header h3 { margin: 0; }
+.close {
+  padding: .25rem .65rem;
+  border: 1px solid var(--border-strong);
+  border-radius: .25rem;
+  background: var(--surface-soft);
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+.close:hover { background: var(--surface-accent); }
