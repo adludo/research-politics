@@ -1,7 +1,40 @@
+'use client';
+
+import { useId, useLayoutEffect, useRef, useState } from 'react';
 import type { DistrictTile } from '../../data/victorian-district-tiles';
+import AnchoredDetailPanel from './AnchoredDetailPanel';
 import styles from './district-tile-map.module.css';
 
 export default function DistrictTileMap({ districts }: { districts: readonly DistrictTile[] }) {
+  const [lastSelection, setLastSelection] = useState<{ name: string; tile: HTMLButtonElement; expanded: boolean } | null>(null);
+  const selection = lastSelection?.expanded ? lastSelection : null;
+  const panelId = useId();
+  const mapRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
+  function closePanel() {
+    if (!selection) return;
+    selection.tile.focus();
+    setLastSelection({ ...selection, expanded: false });
+  }
+
+  useLayoutEffect(() => {
+    const map = mapRef.current;
+    const panel = panelRef.current;
+    if (!map || !panel || !selection) return;
+
+    const positionPanel = () => {
+      panel.style.top = `${selection.tile.getBoundingClientRect().bottom - map.getBoundingClientRect().top}px`;
+    };
+
+    positionPanel();
+    headingRef.current?.focus();
+    const observer = new ResizeObserver(positionPanel);
+    observer.observe(map);
+    return () => observer.disconnect();
+  }, [selection]);
+
   const districtKey = [...districts].sort((a, b) => a.name.localeCompare(b.name));
   const columns = Math.max(...districts.map(district => district.column));
 
@@ -22,7 +55,9 @@ export default function DistrictTileMap({ districts }: { districts: readonly Dis
   }).join(' ');
 
   return (
-    <div className={styles.tileMap}>
+    <div ref={mapRef} className={styles.tileMap} onKeyDown={event => {
+      if (event.key === 'Escape' && selection) closePanel();
+    }}>
       <div className={styles.map}>
         <ul
           role="list"
@@ -30,11 +65,28 @@ export default function DistrictTileMap({ districts }: { districts: readonly Dis
           className={styles.grid}
           style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
         >
-          {districts.map(({ name, code, column, row, inMelbourneDetail }) => (
-            <li key={name} style={{ gridColumn: column, gridRow: row }} aria-label={inMelbourneDetail ? `${name}, Melbourne detail area` : name}>
-              <abbr title={name}>{code}</abbr>
-            </li>
-          ))}
+          {districts.map(({ name, code, column, row, inMelbourneDetail }) => {
+            const expanded = selection?.name === name;
+
+            return (
+              <li key={name} style={{ gridColumn: column, gridRow: row }}>
+                <button
+                  type="button"
+                  className={styles.tile}
+                  aria-label={inMelbourneDetail ? `${name} district, Melbourne detail area` : `${name} district`}
+                  aria-expanded={expanded}
+                  aria-controls={expanded ? panelId : undefined}
+                  data-selected={lastSelection?.name === name || undefined}
+                  onClick={event => {
+                    if (expanded) closePanel();
+                    else setLastSelection({ name, tile: event.currentTarget, expanded: true });
+                  }}
+                >
+                  <abbr title={name}>{code}</abbr>
+                </button>
+              </li>
+            );
+          })}
         </ul>
         {outline.trim() && (
           <svg className={styles.outline} viewBox={`0 0 ${columns} ${rows}`} preserveAspectRatio="none" aria-hidden="true">
@@ -59,6 +111,17 @@ export default function DistrictTileMap({ districts }: { districts: readonly Dis
           ))}
         </dl>
       </details>
+      {selection && (
+        <AnchoredDetailPanel
+          id={panelId}
+          title={`${selection.name} district`}
+          onClose={closePanel}
+          panelRef={panelRef}
+          headingRef={headingRef}
+        >
+          <p className={styles.districtDescription}>Victorian Legislative Assembly district</p>
+        </AnchoredDetailPanel>
+      )}
     </div>
   );
 }
