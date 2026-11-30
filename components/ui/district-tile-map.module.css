@@ -1,6 +1,10 @@
-.tileMap { --detail-outline: #b4232b; }
+.tileMap { position: relative; --detail-outline: #b4232b; }
 .grid { display: grid; margin: 0; padding: 0; list-style: none; }
-.grid li {
+.tile {
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   display: flex;
   align-items: end;
   justify-content: end;
@@ -9,10 +13,14 @@
   box-shadow: inset 0 0 0 .5px #aeb4b9;
   background: #dfe1e3;
   color: #24282c;
+  font-family: inherit;
   font-size: clamp(.5rem, 1.35vw, .875rem);
   font-weight: 650;
   line-height: 1;
 }
+.tile:is(:hover, [data-selected]) { background: #a8b7b2; }
+.tile:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.districtDescription { margin: .5rem 0 0; }
 .grid abbr { letter-spacing: -.045em; text-decoration: none; }
 .key { margin-block: .75rem; }
 .key summary { cursor: pointer; }
@@ -23,7 +31,7 @@
 
 @media (max-width: 370px) {
   .map { margin-inline: -.5rem; }
-  .grid li { font-family: Arial, sans-serif; padding: 1px; }
+  .tile { font-family: Arial, sans-serif; padding: 1px; }
 }
 
 .map { position: relative; }
