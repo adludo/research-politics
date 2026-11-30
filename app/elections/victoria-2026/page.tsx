@@ -8,7 +8,7 @@ import SourceReference from '../../../components/policies/SourceReference';
 import BackToTop from '../../../components/ui/BackToTop';
 import ElectionCalendar from '../../../components/ui/ElectionCalendar';
 import DistrictTileMap from '../../../components/ui/DistrictTileMap';
-import { victorianDistrictTilePanels } from '../../../data/victorian-district-tiles';
+import { victorianDistrictTiles } from '../../../data/victorian-district-tiles';
 import { CalendarPartyLegend } from '../../../components/ui/AnnouncementDayButton';
 import type { CalendarAnnouncement } from '../../../components/ui/CalendarAnnouncementPanel';
 import ExpandableSection from '../../../components/ui/ExpandableSection';
@@ -144,13 +144,12 @@ function ElectoralDistrictMap() {
         />
       </figure>
       <figure className={styles.electoralMap}>
-        <DistrictTileMap panels={victorianDistrictTilePanels} />
+        <DistrictTileMap districts={victorianDistrictTiles} />
         <figcaption>
           Each square represents one Legislative Assembly district. Tile positions are approximate.
           Both maps use the Victorian Electoral Commission’s{' '}
           <a href="https://discover.data.vic.gov.au/dataset/vicmap-admin-state-assembly-polygon-2022">Vicmap Admin dataset</a>{' '}
-          (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), with tiles grouped by{' '}
-          <a href="https://www.vec.vic.gov.au/electoral-boundaries/state-regions">electoral region</a>.
+          (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
         </figcaption>
       </figure>
     </>
