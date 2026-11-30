@@ -1,23 +1,18 @@
 'use client';
 
-import { useId, useLayoutEffect, useRef, useState } from 'react';
+import { useId, useLayoutEffect, useRef } from 'react';
 import type { DistrictTile } from '../../data/victorian-district-tiles';
 import AnchoredDetailPanel from './AnchoredDetailPanel';
+import { useDistrictMapSelection } from './DistrictMapSelection';
 import styles from './district-tile-map.module.css';
 
 export default function DistrictTileMap({ districts }: { districts: readonly DistrictTile[] }) {
-  const [lastSelection, setLastSelection] = useState<{ name: string; tile: HTMLButtonElement; expanded: boolean } | null>(null);
-  const selection = lastSelection?.expanded ? lastSelection : null;
+  const { highlightedDistrict, openSelection, selectDistrict, closePanel } = useDistrictMapSelection();
+  const selection = openSelection?.view === 'tile' ? openSelection : null;
   const panelId = useId();
   const mapRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
-
-  function closePanel() {
-    if (!selection) return;
-    selection.tile.focus();
-    setLastSelection({ ...selection, expanded: false });
-  }
 
   useLayoutEffect(() => {
     const map = mapRef.current;
@@ -25,7 +20,7 @@ export default function DistrictTileMap({ districts }: { districts: readonly Dis
     if (!map || !panel || !selection) return;
 
     const positionPanel = () => {
-      panel.style.top = `${selection.tile.getBoundingClientRect().bottom - map.getBoundingClientRect().top}px`;
+      panel.style.top = `${selection.target.getBoundingClientRect().bottom - map.getBoundingClientRect().top}px`;
     };
 
     positionPanel();
@@ -76,11 +71,8 @@ export default function DistrictTileMap({ districts }: { districts: readonly Dis
                   aria-label={inMelbourneDetail ? `${name} district, Melbourne detail area` : `${name} district`}
                   aria-expanded={expanded}
                   aria-controls={expanded ? panelId : undefined}
-                  data-selected={lastSelection?.name === name || undefined}
-                  onClick={event => {
-                    if (expanded) closePanel();
-                    else setLastSelection({ name, tile: event.currentTarget, expanded: true });
-                  }}
+                  data-selected={highlightedDistrict === name || undefined}
+                  onClick={event => selectDistrict({ name, view: 'tile', target: event.currentTarget })}
                 >
                   <abbr title={name}>{code}</abbr>
                 </button>
