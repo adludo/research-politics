@@ -7,6 +7,7 @@ import VictorianBudgetChart from '../../../components/budgets/VictorianBudgetCha
 import PolicyComparison from '../../../components/policies/PolicyComparison';
 import SourceReference from '../../../components/policies/SourceReference';
 import BackToTop from '../../../components/ui/BackToTop';
+import { DistrictMapSelectionProvider } from '../../../components/ui/DistrictMapSelection';
 import DistrictTileMap from '../../../components/ui/DistrictTileMap';
 import ElectoralDistrictMaps from '../../../components/ui/ElectoralDistrictMaps';
 import ElectionCalendar from '../../../components/ui/ElectionCalendar';
@@ -134,7 +135,7 @@ function Calendar() {
 
 function ElectoralDistrictMap() {
   return (
-    <>
+    <DistrictMapSelectionProvider>
       <figure className={styles.electoralMap}>
         <ElectoralDistrictMaps />
         <figcaption>
@@ -149,7 +150,7 @@ function ElectoralDistrictMap() {
           Each square represents one Legislative Assembly district. Tile positions are approximate.
         </figcaption>
       </figure>
-    </>
+    </DistrictMapSelectionProvider>
   );
 }
 

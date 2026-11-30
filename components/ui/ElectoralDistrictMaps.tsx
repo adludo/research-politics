@@ -1,8 +1,9 @@
 'use client';
 
-import { useId, useLayoutEffect, useRef, useState } from 'react';
+import { useId, useLayoutEffect, useRef } from 'react';
 import { boundaryAsset, districtTargets, melbourneView, victoriaView } from '../../data/victorian-district-map';
 import AnchoredDetailPanel from './AnchoredDetailPanel';
+import { useDistrictMapSelection } from './DistrictMapSelection';
 import styles from './ElectoralDistrictMaps.module.css';
 
 const views = [
@@ -22,38 +23,14 @@ const views = [
   },
 ] as const;
 
-type View = (typeof views)[number];
-
-interface DistrictSelection {
-  id: string;
-  name: string;
-  view: View;
-  bottom: number;
-  target: SVGUseElement;
-}
-
 export default function ElectoralDistrictMaps() {
-  const [lastSelection, setLastSelection] = useState<(DistrictSelection & { expanded: boolean }) | null>(null);
-  const selection = lastSelection?.expanded ? lastSelection : null;
+  const { highlightedDistrict, openSelection, selectDistrict, closePanel } = useDistrictMapSelection();
+  const selection = openSelection?.view === 'tile' ? null : openSelection;
   const panelId = useId();
   const statewideClipId = useId();
   const mapsRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
-
-  function closePanel() {
-    if (!selection) return;
-    selection.target.focus();
-    setLastSelection({ ...selection, expanded: false });
-  }
-
-  function selectDistrict(district: DistrictSelection) {
-    if (selection?.id === district.id && selection.view.id === district.view.id) {
-      closePanel();
-    } else {
-      setLastSelection({ ...district, expanded: true });
-    }
-  }
 
   useLayoutEffect(() => {
     const maps = mapsRef.current;
@@ -61,7 +38,7 @@ export default function ElectoralDistrictMaps() {
     const map = selection?.target.ownerSVGElement;
     if (!maps || !panel || !map || !selection) return;
 
-    const { y, height } = selection.view.bounds;
+    const { y, height } = selection.view === 'victoria' ? victoriaView : melbourneView;
     const positionPanel = () => {
       const rect = map.getBoundingClientRect();
       panel.style.top = `${rect.top - maps.getBoundingClientRect().top + (selection.bottom - y) / height * rect.height}px`;
@@ -112,9 +89,9 @@ export default function ElectoralDistrictMaps() {
                       const bottom = statewide ? statewideBottom : melbourneBottom;
                       if (bottom === null) return null;
 
-                      const highlighted = lastSelection?.id === id && lastSelection.view.id === view.id;
-                      const expanded = highlighted && lastSelection.expanded;
-                      const activate = (target: SVGUseElement) => selectDistrict({ id, name, view, bottom, target });
+                      const highlighted = highlightedDistrict === name;
+                      const expanded = selection?.name === name && selection.view === view.id;
+                      const activate = (target: SVGUseElement) => selectDistrict({ name, view: view.id, bottom, target });
 
                       return (
                         <use
