@@ -33,7 +33,8 @@ interface DistrictSelection {
 }
 
 export default function ElectoralDistrictMaps() {
-  const [selection, setSelection] = useState<DistrictSelection | null>(null);
+  const [lastSelection, setLastSelection] = useState<(DistrictSelection & { expanded: boolean }) | null>(null);
+  const selection = lastSelection?.expanded ? lastSelection : null;
   const panelId = useId();
   const statewideClipId = useId();
   const mapsRef = useRef<HTMLDivElement>(null);
@@ -41,15 +42,16 @@ export default function ElectoralDistrictMaps() {
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   function closePanel() {
-    selection?.target.focus();
-    setSelection(null);
+    if (!selection) return;
+    selection.target.focus();
+    setLastSelection({ ...selection, expanded: false });
   }
 
   function selectDistrict(district: DistrictSelection) {
     if (selection?.id === district.id && selection.view.id === district.view.id) {
       closePanel();
     } else {
-      setSelection(district);
+      setLastSelection({ ...district, expanded: true });
     }
   }
 
@@ -110,7 +112,8 @@ export default function ElectoralDistrictMaps() {
                       const bottom = statewide ? statewideBottom : melbourneBottom;
                       if (bottom === null) return null;
 
-                      const expanded = selection?.id === id && selection.view.id === view.id;
+                      const highlighted = lastSelection?.id === id && lastSelection.view.id === view.id;
+                      const expanded = highlighted && lastSelection.expanded;
                       const activate = (target: SVGUseElement) => selectDistrict({ id, name, view, bottom, target });
 
                       return (
@@ -123,6 +126,7 @@ export default function ElectoralDistrictMaps() {
                           aria-label={`${name} district`}
                           aria-expanded={expanded}
                           aria-controls={expanded ? panelId : undefined}
+                          data-selected={highlighted || undefined}
                           onClick={event => activate(event.currentTarget)}
                           onKeyDown={event => {
                             if (event.key !== 'Enter' && event.key !== ' ') return;

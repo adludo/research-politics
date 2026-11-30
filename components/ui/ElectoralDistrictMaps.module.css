@@ -5,9 +5,10 @@
 .map { position: relative; margin-block: auto; }
 .map img { display: block; width: 100%; height: auto; }
 .targets { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
-.target { fill: transparent; fill-rule: evenodd; pointer-events: fill; cursor: pointer; }
-.target:is(:hover, :focus-visible, [aria-expanded="true"]) { fill: rgb(40 83 63 / .3); }
-.target:focus-visible { outline: none; fill: rgb(40 83 63 / .65); }
+.target { fill: transparent; fill-rule: evenodd; pointer-events: fill; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.target:is(:hover, [data-selected]) { fill: rgb(40 83 63 / .3); }
+.target:focus { outline: none; }
+.target:focus-visible { stroke: var(--accent); stroke-width: 2px; }
 .districtDescription { margin: .5rem 0 0; }
 
 @media (min-width: 640px) {
