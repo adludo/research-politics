@@ -22,7 +22,7 @@ export default function DistrictTileMap({ districts }: { districts: readonly Dis
   }).join(' ');
 
   return (
-    <>
+    <div className={styles.tileMap}>
       <div className={styles.map}>
         <ul
           role="list"
@@ -42,7 +42,12 @@ export default function DistrictTileMap({ districts }: { districts: readonly Dis
           </svg>
         )}
       </div>
-      {detail.length > 0 && <p className={styles.legend}>Red outline marks the Melbourne detail area.</p>}
+      {detail.length > 0 && (
+        <p className={styles.legend}>
+          <span className={styles.swatch} aria-hidden="true" />
+          Melbourne’s inner suburbs and nearby districts shown in the detail map
+        </p>
+      )}
       <details className={styles.key}>
         <summary>District name key</summary>
         <dl>
@@ -54,6 +59,6 @@ export default function DistrictTileMap({ districts }: { districts: readonly Dis
           ))}
         </dl>
       </details>
-    </>
+    </div>
   );
 }
