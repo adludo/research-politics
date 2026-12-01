@@ -1,0 +1,920 @@
+{
+  "schemaVersion": 1,
+  "jurisdiction": "AU-VIC",
+  "parliamentNumber": 61,
+  "electionOn": "2026-11-28",
+  "checkedOn": "2026-12-01",
+  "asOf": "2026-12-01T21:03:04+11:00",
+  "resultStatus": "provisional",
+  "notes": [
+    "Legislative Assembly only. The map covers 88 districts.",
+    "Based on ABC News projections at 9:03 pm AEDT on 1 December 2026, when ABC reported 74.5% counted. These are media projections and count leads, not VEC declarations.",
+    "For compatibility with the seat-history schema, elected contains the projected winner for a called district. In-doubt districts have elected set to null and leadingCandidate records the candidate from the party ABC showed ahead.",
+    "Candidate identities and party nominations were matched to the VEC list of nominated candidates."
+  ],
+  "parties": {
+    "labor": "Australian Labor Party",
+    "liberal": "Liberal Party of Australia",
+    "nationals": "The Nationals",
+    "greens": "Australian Greens",
+    "one-nation-victoria": "One Nation Victoria"
+  },
+  "sources": {
+    "abc-projections": "https://www.abc.net.au/news/elections/vic/2026/results",
+    "vec-nominations": "https://vec.vic.gov.au/-/media/958b669c22504a06b0c5af2e4d461a3d.pdf",
+    "vec-candidate-spreadsheet": "https://vec.vic.gov.au/-/media/f487c2abe7274ed4b5bb60daa2b001ad.xls",
+    "vec-district-results": "https://www.vec.vic.gov.au/results/2026-results/district-election-page"
+  },
+  "seats": {
+    "assembly:albert-park": {
+      "chamber": "assembly",
+      "electorate": "Albert Park",
+      "elected": null,
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "in-doubt",
+      "leadingCandidate": {
+        "member": "Andrew Cook",
+        "partyId": "liberal"
+      }
+    },
+    "assembly:ashwood": {
+      "chamber": "assembly",
+      "electorate": "Ashwood",
+      "elected": {
+        "member": "Theo Zographos",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:bass": {
+      "chamber": "assembly",
+      "electorate": "Bass",
+      "elected": {
+        "member": "Rochelle Halstead",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:bayswater": {
+      "chamber": "assembly",
+      "electorate": "Bayswater",
+      "elected": {
+        "member": "David Kitchen",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:bellarine": {
+      "chamber": "assembly",
+      "electorate": "Bellarine",
+      "elected": {
+        "member": "Callum Whitehead",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:benambra": {
+      "chamber": "assembly",
+      "electorate": "Benambra",
+      "elected": null,
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "in-doubt",
+      "leadingCandidate": {
+        "member": "Steve Martin",
+        "partyId": "liberal"
+      }
+    },
+    "assembly:bendigo-east": {
+      "chamber": "assembly",
+      "electorate": "Bendigo East",
+      "elected": {
+        "member": "Andrew Lethlean",
+        "partyId": "nationals"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:bendigo-west": {
+      "chamber": "assembly",
+      "electorate": "Bendigo West",
+      "elected": {
+        "member": "David Hutchings",
+        "partyId": "nationals"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:bentleigh": {
+      "chamber": "assembly",
+      "electorate": "Bentleigh",
+      "elected": {
+        "member": "Tynan Putt",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:berwick": {
+      "chamber": "assembly",
+      "electorate": "Berwick",
+      "elected": {
+        "member": "Brad Battin",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:box-hill": {
+      "chamber": "assembly",
+      "electorate": "Box Hill",
+      "elected": {
+        "member": "Sally Houguet",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:brighton": {
+      "chamber": "assembly",
+      "electorate": "Brighton",
+      "elected": {
+        "member": "James Newbury",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:broadmeadows": {
+      "chamber": "assembly",
+      "electorate": "Broadmeadows",
+      "elected": null,
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "in-doubt",
+      "leadingCandidate": {
+        "member": "Kathleen Matthews-Ward",
+        "partyId": "labor"
+      }
+    },
+    "assembly:brunswick": {
+      "chamber": "assembly",
+      "electorate": "Brunswick",
+      "elected": {
+        "member": "Adam Pulford",
+        "partyId": "greens"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:bulleen": {
+      "chamber": "assembly",
+      "electorate": "Bulleen",
+      "elected": {
+        "member": "Matthew Guy",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:bundoora": {
+      "chamber": "assembly",
+      "electorate": "Bundoora",
+      "elected": {
+        "member": "Chris Parr",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:carrum": {
+      "chamber": "assembly",
+      "electorate": "Carrum",
+      "elected": {
+        "member": "Jeff Shelley",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:caulfield": {
+      "chamber": "assembly",
+      "electorate": "Caulfield",
+      "elected": {
+        "member": "David Southwick",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:clarinda": {
+      "chamber": "assembly",
+      "electorate": "Clarinda",
+      "elected": {
+        "member": "John Paganis",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:cranbourne": {
+      "chamber": "assembly",
+      "electorate": "Cranbourne",
+      "elected": {
+        "member": "Gino Tripodi",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:croydon": {
+      "chamber": "assembly",
+      "electorate": "Croydon",
+      "elected": {
+        "member": "Toby Wooldridge",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:dandenong": {
+      "chamber": "assembly",
+      "electorate": "Dandenong",
+      "elected": {
+        "member": "Gabrielle Williams",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:eildon": {
+      "chamber": "assembly",
+      "electorate": "Eildon",
+      "elected": {
+        "member": "Cindy McLeish",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:eltham": {
+      "chamber": "assembly",
+      "electorate": "Eltham",
+      "elected": {
+        "member": "Paul Byrnes",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:essendon": {
+      "chamber": "assembly",
+      "electorate": "Essendon",
+      "elected": null,
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "in-doubt",
+      "leadingCandidate": {
+        "member": "Tommy Le Deux",
+        "partyId": "liberal"
+      }
+    },
+    "assembly:eureka": {
+      "chamber": "assembly",
+      "electorate": "Eureka",
+      "elected": null,
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "in-doubt",
+      "leadingCandidate": {
+        "member": "Emma Muir",
+        "partyId": "liberal"
+      }
+    },
+    "assembly:euroa": {
+      "chamber": "assembly",
+      "electorate": "Euroa",
+      "elected": {
+        "member": "Annabelle Cleeland",
+        "partyId": "nationals"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:evelyn": {
+      "chamber": "assembly",
+      "electorate": "Evelyn",
+      "elected": {
+        "member": "Bridget Vallence",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:footscray": {
+      "chamber": "assembly",
+      "electorate": "Footscray",
+      "elected": {
+        "member": "Elena Pereyra",
+        "partyId": "greens"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:frankston": {
+      "chamber": "assembly",
+      "electorate": "Frankston",
+      "elected": {
+        "member": "Bree Ambry",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:geelong": {
+      "chamber": "assembly",
+      "electorate": "Geelong",
+      "elected": {
+        "member": "Andy Pobjoy",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:gippsland-east": {
+      "chamber": "assembly",
+      "electorate": "Gippsland East",
+      "elected": {
+        "member": "Gemma Rendell",
+        "partyId": "nationals"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:gippsland-south": {
+      "chamber": "assembly",
+      "electorate": "Gippsland South",
+      "elected": {
+        "member": "Danny O’Brien",
+        "partyId": "nationals"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:glen-waverley": {
+      "chamber": "assembly",
+      "electorate": "Glen Waverley",
+      "elected": {
+        "member": "Jacky Sun",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:greenvale": {
+      "chamber": "assembly",
+      "electorate": "Greenvale",
+      "elected": {
+        "member": "Jim Overend",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:hastings": {
+      "chamber": "assembly",
+      "electorate": "Hastings",
+      "elected": {
+        "member": "Frank Schiefler",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:hawthorn": {
+      "chamber": "assembly",
+      "electorate": "Hawthorn",
+      "elected": {
+        "member": "John Pesutto",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:ivanhoe": {
+      "chamber": "assembly",
+      "electorate": "Ivanhoe",
+      "elected": null,
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "in-doubt",
+      "leadingCandidate": {
+        "member": "Oscar Lopez Rios",
+        "partyId": "liberal"
+      }
+    },
+    "assembly:kalkallo": {
+      "chamber": "assembly",
+      "electorate": "Kalkallo",
+      "elected": {
+        "member": "Eddie Dadisho",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:kew": {
+      "chamber": "assembly",
+      "electorate": "Kew",
+      "elected": {
+        "member": "Jess Wilson",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:kororoit": {
+      "chamber": "assembly",
+      "electorate": "Kororoit",
+      "elected": {
+        "member": "Jack Chakoma",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:lara": {
+      "chamber": "assembly",
+      "electorate": "Lara",
+      "elected": {
+        "member": "Steven Spyros",
+        "partyId": "one-nation-victoria"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:laverton": {
+      "chamber": "assembly",
+      "electorate": "Laverton",
+      "elected": {
+        "member": "Sarah Connolly",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:lowan": {
+      "chamber": "assembly",
+      "electorate": "Lowan",
+      "elected": {
+        "member": "Emma Kealy",
+        "partyId": "nationals"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:macedon": {
+      "chamber": "assembly",
+      "electorate": "Macedon",
+      "elected": {
+        "member": "Kate Kendall",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:malvern": {
+      "chamber": "assembly",
+      "electorate": "Malvern",
+      "elected": {
+        "member": "Amelia Hamer",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:melbourne": {
+      "chamber": "assembly",
+      "electorate": "Melbourne",
+      "elected": {
+        "member": "Ellen Sandell",
+        "partyId": "greens"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:melton": {
+      "chamber": "assembly",
+      "electorate": "Melton",
+      "elected": null,
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "in-doubt",
+      "leadingCandidate": {
+        "member": "Matthew Katselis",
+        "partyId": "one-nation-victoria"
+      }
+    },
+    "assembly:mildura": {
+      "chamber": "assembly",
+      "electorate": "Mildura",
+      "elected": {
+        "member": "Jade Benham",
+        "partyId": "nationals"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:mill-park": {
+      "chamber": "assembly",
+      "electorate": "Mill Park",
+      "elected": {
+        "member": "Joel Drysdale",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:monbulk": {
+      "chamber": "assembly",
+      "electorate": "Monbulk",
+      "elected": {
+        "member": "Clare Fitzmaurice",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:mordialloc": {
+      "chamber": "assembly",
+      "electorate": "Mordialloc",
+      "elected": {
+        "member": "Paul O’Halloran",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:mornington": {
+      "chamber": "assembly",
+      "electorate": "Mornington",
+      "elected": {
+        "member": "Chris Crewther",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:morwell": {
+      "chamber": "assembly",
+      "electorate": "Morwell",
+      "elected": {
+        "member": "Martin Cameron",
+        "partyId": "nationals"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:mulgrave": {
+      "chamber": "assembly",
+      "electorate": "Mulgrave",
+      "elected": {
+        "member": "Charles Tran",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:murray-plains": {
+      "chamber": "assembly",
+      "electorate": "Murray Plains",
+      "elected": {
+        "member": "Brett Hosking",
+        "partyId": "nationals"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:narracan": {
+      "chamber": "assembly",
+      "electorate": "Narracan",
+      "elected": {
+        "member": "Wayne Farnham",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:narre-warren-north": {
+      "chamber": "assembly",
+      "electorate": "Narre Warren North",
+      "elected": {
+        "member": "Shemane Nathanielsz",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:narre-warren-south": {
+      "chamber": "assembly",
+      "electorate": "Narre Warren South",
+      "elected": {
+        "member": "Norliah Peterson",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:nepean": {
+      "chamber": "assembly",
+      "electorate": "Nepean",
+      "elected": {
+        "member": "Anthony Marsh",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:niddrie": {
+      "chamber": "assembly",
+      "electorate": "Niddrie",
+      "elected": {
+        "member": "Samantha Byrne",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:northcote": {
+      "chamber": "assembly",
+      "electorate": "Northcote",
+      "elected": {
+        "member": "Campbell Gome",
+        "partyId": "greens"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:oakleigh": {
+      "chamber": "assembly",
+      "electorate": "Oakleigh",
+      "elected": {
+        "member": "Martin Jung",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:ovens-valley": {
+      "chamber": "assembly",
+      "electorate": "Ovens Valley",
+      "elected": {
+        "member": "Tim McCurdy",
+        "partyId": "nationals"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:pakenham": {
+      "chamber": "assembly",
+      "electorate": "Pakenham",
+      "elected": {
+        "member": "Radmila Dyson",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:pascoe-vale": {
+      "chamber": "assembly",
+      "electorate": "Pascoe Vale",
+      "elected": {
+        "member": "Angelica Panopoulos",
+        "partyId": "greens"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:point-cook": {
+      "chamber": "assembly",
+      "electorate": "Point Cook",
+      "elected": {
+        "member": "Raja Reddy",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:polwarth": {
+      "chamber": "assembly",
+      "electorate": "Polwarth",
+      "elected": {
+        "member": "Richard Riordan",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:prahran": {
+      "chamber": "assembly",
+      "electorate": "Prahran",
+      "elected": null,
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "in-doubt",
+      "leadingCandidate": {
+        "member": "Angelica Di Camillo",
+        "partyId": "greens"
+      }
+    },
+    "assembly:preston": {
+      "chamber": "assembly",
+      "electorate": "Preston",
+      "elected": {
+        "member": "Loki Sangarya",
+        "partyId": "greens"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:richmond": {
+      "chamber": "assembly",
+      "electorate": "Richmond",
+      "elected": {
+        "member": "Gabrielle de Vietri",
+        "partyId": "greens"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:ringwood": {
+      "chamber": "assembly",
+      "electorate": "Ringwood",
+      "elected": {
+        "member": "Nick McGowan",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:ripon": {
+      "chamber": "assembly",
+      "electorate": "Ripon",
+      "elected": {
+        "member": "Megan Read",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:rowville": {
+      "chamber": "assembly",
+      "electorate": "Rowville",
+      "elected": {
+        "member": "Max Williams",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:sandringham": {
+      "chamber": "assembly",
+      "electorate": "Sandringham",
+      "elected": {
+        "member": "Brad Rowswell",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:shepparton": {
+      "chamber": "assembly",
+      "electorate": "Shepparton",
+      "elected": {
+        "member": "Shane Sali",
+        "partyId": "nationals"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:south-barwon": {
+      "chamber": "assembly",
+      "electorate": "South Barwon",
+      "elected": {
+        "member": "Libby Pettit",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:south-west-coast": {
+      "chamber": "assembly",
+      "electorate": "South-West Coast",
+      "elected": {
+        "member": "Roma Britnell",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:st-albans": {
+      "chamber": "assembly",
+      "electorate": "St Albans",
+      "elected": {
+        "member": "Natalie Suleyman",
+        "partyId": "labor"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:sunbury": {
+      "chamber": "assembly",
+      "electorate": "Sunbury",
+      "elected": null,
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "in-doubt",
+      "leadingCandidate": {
+        "member": "Elita Dabrowski",
+        "partyId": "one-nation-victoria"
+      }
+    },
+    "assembly:sydenham": {
+      "chamber": "assembly",
+      "electorate": "Sydenham",
+      "elected": {
+        "member": "Nathalie Moussi",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:tarneit": {
+      "chamber": "assembly",
+      "electorate": "Tarneit",
+      "elected": {
+        "member": "Venkat Ram Upparlapalle",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:thomastown": {
+      "chamber": "assembly",
+      "electorate": "Thomastown",
+      "elected": {
+        "member": "Belinda Stojcevski",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:warrandyte": {
+      "chamber": "assembly",
+      "electorate": "Warrandyte",
+      "elected": {
+        "member": "Nicole Werner",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:wendouree": {
+      "chamber": "assembly",
+      "electorate": "Wendouree",
+      "elected": {
+        "member": "Gav Ronan",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:werribee": {
+      "chamber": "assembly",
+      "electorate": "Werribee",
+      "elected": {
+        "member": "Reece Clark",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:williamstown": {
+      "chamber": "assembly",
+      "electorate": "Williamstown",
+      "elected": {
+        "member": "Ben Hocking",
+        "partyId": "greens"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    },
+    "assembly:yan-yean": {
+      "chamber": "assembly",
+      "electorate": "Yan Yean",
+      "elected": {
+        "member": "Amanda Dow",
+        "partyId": "liberal"
+      },
+      "resultUrl": "https://www.abc.net.au/news/elections/vic/2026/results",
+      "projectionStatus": "projected"
+    }
+  },
+  "changes": []
+}
