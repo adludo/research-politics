@@ -8,6 +8,27 @@ import ElectoralDistrictMaps from '../../../components/ui/ElectoralDistrictMaps'
 import type { DistrictSeatMap } from '../../../data/district-seat-map';
 import styles from './election.module.css';
 
+function SnapshotToggle({ mapName, showProvisional, onChange }: {
+  mapName: string;
+  showProvisional: boolean;
+  onChange: (showProvisional: boolean) => void;
+}) {
+  const groupName = useId();
+
+  return (
+    <fieldset className={styles.snapshotControl} aria-label={`${mapName} map view`}>
+      <label>
+        <input type="radio" name={groupName} checked={!showProvisional} onChange={() => onChange(false)} />
+        Before election
+      </label>
+      <label>
+        <input type="radio" name={groupName} checked={showProvisional} onChange={() => onChange(true)} />
+        Provisional results
+      </label>
+    </fieldset>
+  );
+}
+
 export default function DistrictMapSnapshots({ before, provisional, beforeDescription, provisionalDescription }: {
   before: DistrictSeatMap;
   provisional: DistrictSeatMap;
@@ -15,22 +36,10 @@ export default function DistrictMapSnapshots({ before, provisional, beforeDescri
   provisionalDescription: ReactNode;
 }) {
   const [showProvisional, setShowProvisional] = useState(false);
-  const groupName = useId();
   const snapshot = showProvisional ? provisional : before;
 
   return (
     <DistrictMapSelectionProvider>
-      <fieldset className={styles.snapshotControl}>
-        <legend>Map view</legend>
-        <label>
-          <input type="radio" name={groupName} checked={!showProvisional} onChange={() => setShowProvisional(false)} />
-          Before election
-        </label>
-        <label>
-          <input type="radio" name={groupName} checked={showProvisional} onChange={() => setShowProvisional(true)} />
-          Provisional results
-        </label>
-      </fieldset>
       <p aria-live="polite">{showProvisional ? provisionalDescription : beforeDescription}</p>
       <ul className={styles.seatLegend} aria-label="District party colours">
         {snapshot.legend.map(({ label, colour }) => (
@@ -41,7 +50,12 @@ export default function DistrictMapSnapshots({ before, provisional, beforeDescri
         ))}
       </ul>
       <figure className={styles.electoralMap}>
-        <ElectoralDistrictMaps seats={snapshot.seats} />
+        <ElectoralDistrictMaps
+          seats={snapshot.seats}
+          renderControls={mapName => (
+            <SnapshotToggle mapName={mapName} showProvisional={showProvisional} onChange={setShowProvisional} />
+          )}
+        />
         <figcaption>
           Boundaries adapted from the Victorian Electoral Commission’s{' '}
           <a href="https://discover.data.vic.gov.au/dataset/vicmap-admin-state-assembly-polygon-2022">Vicmap Admin dataset</a>{' '}
@@ -49,7 +63,11 @@ export default function DistrictMapSnapshots({ before, provisional, beforeDescri
         </figcaption>
       </figure>
       <figure className={styles.electoralMap}>
-        <DistrictTileMap districts={victorianDistrictTiles} seats={snapshot.seats} />
+        <DistrictTileMap
+          districts={victorianDistrictTiles}
+          seats={snapshot.seats}
+          controls={<SnapshotToggle mapName="District tile" showProvisional={showProvisional} onChange={setShowProvisional} />}
+        />
         <figcaption>
           Each square represents one Legislative Assembly district. Tile positions are approximate.
         </figcaption>

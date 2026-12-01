@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useLayoutEffect, useRef, type CSSProperties } from 'react';
+import { useId, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import type { DistrictTile } from '../../data/victorian-district-tiles';
 import type { DistrictSeat } from '../../data/district-seat-map';
 import AnchoredDetailPanel from './AnchoredDetailPanel';
@@ -8,9 +8,10 @@ import DistrictSeatDetails from './DistrictSeatDetails';
 import { useDistrictMapSelection } from './DistrictMapSelection';
 import styles from './district-tile-map.module.css';
 
-export default function DistrictTileMap({ districts, seats }: {
+export default function DistrictTileMap({ districts, seats, controls }: {
   districts: readonly DistrictTile[];
   seats: Readonly<Record<string, DistrictSeat>>;
+  controls?: ReactNode;
 }) {
   const { highlightedDistrict, openSelection, selectDistrict, closePanel } = useDistrictMapSelection();
   const selection = openSelection?.view === 'tile' ? openSelection : null;
@@ -58,6 +59,7 @@ export default function DistrictTileMap({ districts, seats }: {
     <div ref={mapRef} className={styles.tileMap} onKeyDown={event => {
       if (event.key === 'Escape' && selection) closePanel();
     }}>
+      {controls}
       <div className={styles.map}>
         <ul
           role="list"

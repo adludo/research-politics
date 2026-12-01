@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useLayoutEffect, useRef, type CSSProperties } from 'react';
+import { useId, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { boundaryAsset, districtTargets, melbourneView, victoriaView } from '../../data/victorian-district-map';
 import type { DistrictSeat } from '../../data/district-seat-map';
 import AnchoredDetailPanel from './AnchoredDetailPanel';
@@ -25,7 +25,10 @@ const views = [
   },
 ] as const;
 
-export default function ElectoralDistrictMaps({ seats }: { seats: Readonly<Record<string, DistrictSeat>> }) {
+export default function ElectoralDistrictMaps({ seats, renderControls }: {
+  seats: Readonly<Record<string, DistrictSeat>>;
+  renderControls?: (mapName: string) => ReactNode;
+}) {
   const { highlightedDistrict, openSelection, selectDistrict, closePanel } = useDistrictMapSelection();
   const selection = openSelection?.view === 'tile' ? null : openSelection;
   const panelId = useId();
@@ -68,6 +71,7 @@ export default function ElectoralDistrictMaps({ seats }: { seats: Readonly<Recor
           return (
             <div key={view.id} className={styles.view}>
               <p>{view.title}</p>
+              {renderControls?.(view.title)}
               <div className={styles.map}>
                 <img src={view.image} alt="" width={width} height={height} loading="lazy" />
                 <svg
