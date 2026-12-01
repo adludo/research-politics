@@ -16,7 +16,6 @@
 .seatLegend li { display: flex; align-items: center; gap: .35rem; }
 .seatLegend span { width: .9rem; height: .9rem; border: 1px solid var(--border-strong); border-radius: .15rem; }
 
-.snapshotControl { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: 0; padding: 0; border: 0; }
-.snapshotControl legend { padding: 0; margin-block-end: .4rem; font-weight: 700; }
+.snapshotControl { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: 0 0 .65rem; padding: 0; border: 0; }
 .snapshotControl label { display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; }
 .snapshotControl input { margin: 0; accent-color: var(--accent); }
