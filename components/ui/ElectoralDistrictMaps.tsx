@@ -2,7 +2,7 @@
 
 import { useId, useLayoutEffect, useRef, type CSSProperties } from 'react';
 import { boundaryAsset, districtTargets, melbourneView, victoriaView } from '../../data/victorian-district-map';
-import type { DistrictSeat } from '../../data/victorian-pre-election-seats';
+import type { DistrictSeat } from '../../data/district-seat-map';
 import AnchoredDetailPanel from './AnchoredDetailPanel';
 import DistrictSeatDetails from './DistrictSeatDetails';
 import { useDistrictMapSelection } from './DistrictMapSelection';

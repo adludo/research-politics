@@ -1,4 +1,4 @@
-import type { DistrictSeat } from '../../data/victorian-pre-election-seats';
+import type { DistrictSeat } from '../../data/district-seat-map';
 
 export default function DistrictSeatDetails({ seat, className }: { seat?: DistrictSeat; className: string }) {
   return (

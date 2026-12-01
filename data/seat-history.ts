@@ -21,7 +21,7 @@ interface SeatChange {
   sourceId: string;
 }
 
-interface SeatHistory {
+export interface SeatHistory {
   electionOn: string;
   parliamentExpiredOn?: string;
   seats: Readonly<Record<string, Seat>>;
