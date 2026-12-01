@@ -8,6 +8,7 @@ interface SeatColour {
 export interface DistrictSeat extends SeatColour {
   member?: string;
   source?: string;
+  detail?: string;
 }
 
 interface DistrictSeatMapOptions {
@@ -17,7 +18,7 @@ interface DistrictSeatMapOptions {
   palette: Readonly<Record<string, SeatColour>>;
 }
 
-interface DistrictSeatMap {
+export interface DistrictSeatMap {
   seats: Readonly<Record<string, DistrictSeat>>;
   legend: readonly SeatColour[];
 }
