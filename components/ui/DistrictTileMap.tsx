@@ -1,12 +1,17 @@
 'use client';
 
-import { useId, useLayoutEffect, useRef } from 'react';
+import { useId, useLayoutEffect, useRef, type CSSProperties } from 'react';
 import type { DistrictTile } from '../../data/victorian-district-tiles';
+import type { DistrictSeat } from '../../data/district-seat-map';
 import AnchoredDetailPanel from './AnchoredDetailPanel';
+import DistrictSeatDetails from './DistrictSeatDetails';
 import { useDistrictMapSelection } from './DistrictMapSelection';
 import styles from './district-tile-map.module.css';
 
-export default function DistrictTileMap({ districts }: { districts: readonly DistrictTile[] }) {
+export default function DistrictTileMap({ districts, seats }: {
+  districts: readonly DistrictTile[];
+  seats: Readonly<Record<string, DistrictSeat>>;
+}) {
   const { highlightedDistrict, openSelection, selectDistrict, closePanel } = useDistrictMapSelection();
   const selection = openSelection?.view === 'tile' ? openSelection : null;
   const panelId = useId();
@@ -61,6 +66,7 @@ export default function DistrictTileMap({ districts }: { districts: readonly Dis
           style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
         >
           {districts.map(({ name, code, column, row, inMelbourneDetail }) => {
+            const seat = seats[name];
             const expanded = selection?.name === name;
 
             return (
@@ -70,6 +76,8 @@ export default function DistrictTileMap({ districts }: { districts: readonly Dis
                   className={styles.tile}
                   aria-label={inMelbourneDetail ? `${name} district, Melbourne detail area` : `${name} district`}
                   aria-expanded={expanded}
+                  aria-description={seat?.label}
+                  style={{ '--seat-colour': seat?.colour } as CSSProperties}
                   aria-controls={expanded ? panelId : undefined}
                   data-selected={highlightedDistrict === name || undefined}
                   onClick={event => selectDistrict({ name, view: 'tile', target: event.currentTarget })}
@@ -111,7 +119,7 @@ export default function DistrictTileMap({ districts }: { districts: readonly Dis
           panelRef={panelRef}
           headingRef={headingRef}
         >
-          <p className={styles.districtDescription}>Victorian Legislative Assembly district</p>
+          <DistrictSeatDetails seat={seats[selection.name]} className={styles.districtDescription} />
         </AnchoredDetailPanel>
       )}
     </div>

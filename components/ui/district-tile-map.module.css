@@ -11,14 +11,14 @@
   aspect-ratio: 1;
   padding: clamp(1px, .35vw, 5px);
   box-shadow: inset 0 0 0 .5px #aeb4b9;
-  background: #dfe1e3;
+  background: color-mix(in srgb, var(--seat-colour, #858b96) 48%, white);
   color: #24282c;
   font-family: inherit;
   font-size: clamp(.5rem, 1.35vw, .875rem);
   font-weight: 650;
   line-height: 1;
 }
-.tile:is(:hover, [data-selected]) { background: #a8b7b2; }
+.tile:is(:hover, [data-selected]) { background: color-mix(in srgb, var(--seat-colour, #858b96) 65%, white); box-shadow: inset 0 0 0 2px var(--ink); }
 .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .districtDescription { margin: .5rem 0 0; }
 .grid abbr { letter-spacing: -.045em; text-decoration: none; }

@@ -11,3 +11,7 @@
 .electoralMap { margin: 0; }
 .electoralMap + .electoralMap { margin-block-start: 1.5rem; }
 .electoralMap figcaption { color: var(--muted); font-size: .85rem; }
+
+.seatLegend { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.seatLegend li { display: flex; align-items: center; gap: .35rem; }
+.seatLegend span { width: .9rem; height: .9rem; border: 1px solid var(--border-strong); border-radius: .15rem; }

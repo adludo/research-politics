@@ -1,8 +1,10 @@
 'use client';
 
-import { useId, useLayoutEffect, useRef } from 'react';
+import { useId, useLayoutEffect, useRef, type CSSProperties } from 'react';
 import { boundaryAsset, districtTargets, melbourneView, victoriaView } from '../../data/victorian-district-map';
+import type { DistrictSeat } from '../../data/district-seat-map';
 import AnchoredDetailPanel from './AnchoredDetailPanel';
+import DistrictSeatDetails from './DistrictSeatDetails';
 import { useDistrictMapSelection } from './DistrictMapSelection';
 import styles from './ElectoralDistrictMaps.module.css';
 
@@ -23,7 +25,7 @@ const views = [
   },
 ] as const;
 
-export default function ElectoralDistrictMaps() {
+export default function ElectoralDistrictMaps({ seats }: { seats: Readonly<Record<string, DistrictSeat>> }) {
   const { highlightedDistrict, openSelection, selectDistrict, closePanel } = useDistrictMapSelection();
   const selection = openSelection?.view === 'tile' ? null : openSelection;
   const panelId = useId();
@@ -89,6 +91,7 @@ export default function ElectoralDistrictMaps() {
                       const bottom = statewide ? statewideBottom : melbourneBottom;
                       if (bottom === null) return null;
 
+                      const seat = seats[name];
                       const highlighted = highlightedDistrict === name;
                       const expanded = selection?.name === name && selection.view === view.id;
                       const activate = (target: SVGUseElement) => selectDistrict({ name, view: view.id, bottom, target });
@@ -102,6 +105,8 @@ export default function ElectoralDistrictMaps() {
                           tabIndex={0}
                           aria-label={`${name} district`}
                           aria-expanded={expanded}
+                          aria-description={seat?.label}
+                          style={{ '--seat-colour': seat?.colour } as CSSProperties}
                           aria-controls={expanded ? panelId : undefined}
                           data-selected={highlighted || undefined}
                           onClick={event => activate(event.currentTarget)}
@@ -129,7 +134,7 @@ export default function ElectoralDistrictMaps() {
           panelRef={panelRef}
           headingRef={headingRef}
         >
-          <p className={styles.districtDescription}>Victorian Legislative Assembly district</p>
+          <DistrictSeatDetails seat={seats[selection.name]} className={styles.districtDescription} />
         </AnchoredDetailPanel>
       )}
     </div>
