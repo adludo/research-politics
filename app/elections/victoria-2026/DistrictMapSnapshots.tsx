@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { victorianDistrictTiles } from '../../../data/victorian-district-tiles';
 import { DistrictMapSelectionProvider } from '../../../components/ui/DistrictMapSelection';
 import DistrictTileMap from '../../../components/ui/DistrictTileMap';
@@ -13,19 +13,19 @@ function SnapshotToggle({ mapName, showProvisional, onChange }: {
   showProvisional: boolean;
   onChange: (showProvisional: boolean) => void;
 }) {
-  const groupName = useId();
-
   return (
-    <fieldset className={styles.snapshotControl} aria-label={`${mapName} map view`}>
-      <label>
-        <input type="radio" name={groupName} checked={!showProvisional} onChange={() => onChange(false)} />
-        Before election
-      </label>
-      <label>
-        <input type="radio" name={groupName} checked={showProvisional} onChange={() => onChange(true)} />
-        Provisional results
-      </label>
-    </fieldset>
+    <button
+      type="button"
+      role="switch"
+      aria-label={`Show provisional results on the ${mapName} map`}
+      aria-checked={showProvisional}
+      className={styles.snapshotControl}
+      onClick={() => onChange(!showProvisional)}
+    >
+      <span className={styles.beforeLabel}>Before election</span>
+      <span className={styles.switchTrack} aria-hidden="true" />
+      <span className={styles.provisionalLabel}>Provisional results</span>
+    </button>
   );
 }
 
