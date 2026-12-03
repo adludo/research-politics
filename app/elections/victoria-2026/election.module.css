@@ -14,7 +14,8 @@
 .enactedLawList details { padding-block: .6rem; }
 .enactedLawList summary { cursor: pointer; font-weight: 650; }
 .enactedLawList details p { margin-block: .65rem; max-width: 75ch; }
-.assentDate { color: var(--muted); font-size: .85rem; }
+.assentDate, .actId { color: var(--muted); font-size: .85rem; }
+.actId { font-weight: 500; white-space: nowrap; }
 .electoralMap { margin: 0; }
 .electoralMap + .electoralMap { margin-block-start: 1.5rem; }
 .electoralMap figcaption { color: var(--muted); font-size: .85rem; }
