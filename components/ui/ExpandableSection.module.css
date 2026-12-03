@@ -42,6 +42,8 @@
 
 .compact, .subtle { --panel-padding: 1rem; --indicator-size: 1.5rem; background: var(--surface-soft); }
 .compact > .summary .title { font-size: 1rem; }
+.group { --panel-padding: clamp(.85rem, 2.5vw, 1.15rem); }
+.group > .summary .title { font-size: 1.2rem; font-weight: 600; }
 .subtle { --panel-padding: .8rem; border-radius: .5rem; font-size: .9rem; }
 .subtle + .subtle { margin-top: .5rem; }
 .subtle > .summary .title { font-size: inherit; font-weight: 500; }

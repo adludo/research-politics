@@ -8,10 +8,7 @@
 .topics summary { cursor: pointer; color: var(--muted); }
 .topics ul { margin: .4rem 0 0; padding-inline-start: 1.25rem; }
 .detailSection { scroll-margin-top: 1.5rem; padding-block-start: 1.25rem; border-block-start: 2px solid var(--border-strong); }
-.sectionHeading { margin-block: 0 1rem; font-size: clamp(1.65rem, 4vw, 2.2rem); font-weight: 750; }
-.policySubsection { scroll-margin-top: 1.5rem; }
-.policySubsection + .policySubsection { margin-block-start: 2.5rem; }
-.policySubsection h3 { margin-block: 0; font-size: 1.35rem; }
+.sectionHeading { margin-block: 0 1rem; font-size: clamp(1.65rem, 4vw, 2.2rem); font-weight: 700; }
 .enactedLawList { padding: 0; list-style: none; }
 .enactedLawList li + li { border-block-start: 1px solid var(--border); }
 .enactedLawList details { padding-block: .6rem; }
