@@ -1,2 +1,9 @@
 .details p { max-width: 75ch; }
 .metadata { margin-block-start: 0; color: var(--muted); font-size: .875rem; }
+.chamber h3 { margin-block: 1rem .5rem; font-size: 1rem; }
+.chamber p { margin-block: 0 1rem; }
+.divisions { margin-block: 0 1rem; padding: 0; list-style: none; }
+.divisions li + li { margin-block-start: .75rem; }
+.voteCounts { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-block: .4rem 0; }
+.voteCounts dt { color: var(--muted); font-size: .875rem; }
+.voteCounts dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }

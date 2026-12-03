@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { enactedLawIds, formatAssentDate, getEnactedLaw } from '../../enacted-law-areas';
+import ActPassageVotes from '../ActPassageVotes';
 import styles from '../enacted-laws.module.css';
 
 type ActPageProps = { params: Promise<{ actId: string }> };
@@ -39,6 +40,7 @@ export default async function EnactedLawPage({ params }: ActPageProps) {
         <p>{act.details}</p>
         <a href={act.textUrl}>Read the Act as passed</a>
       </section>
+      <ActPassageVotes actId={actId} />
     </main>
   );
 }
