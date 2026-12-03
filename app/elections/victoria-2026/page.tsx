@@ -72,10 +72,9 @@ const policySections = [
 
 function ElectionPolicies() {
   return policySections.map(({ id, title, Content }) => (
-    <section key={id} id={id} className={styles.policySubsection} aria-labelledby={`${id}-heading`}>
-      <h3 id={`${id}-heading`}>{title}</h3>
+    <ExpandableSection key={id} id={id} title={title} headingLevel={3} variant="group">
       <Content />
-    </section>
+    </ExpandableSection>
   ));
 }
 
