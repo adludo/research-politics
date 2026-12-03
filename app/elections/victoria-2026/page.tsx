@@ -4,6 +4,8 @@ import { buildDistrictSeatMap } from '../../../data/district-seat-map';
 import { victoria2022SeatHistory } from '../../../data/seat-history';
 import provisional from '../../../data/seat-history/victoria-2026-provisional.json';
 import DistrictMapSnapshots from './DistrictMapSnapshots';
+import EnactedLaws from './EnactedLaws';
+import { enactedLawAreas } from './enacted-law-areas';
 import comparison from '../../../data/victoria-2026.json';
 import { victorian2026Winner } from '../../../data/election-results';
 import VictorianBudgetChart from '../../../components/budgets/VictorianBudgetChart';
@@ -20,7 +22,7 @@ import styles from './election.module.css';
 
 export const metadata: Metadata = {
   title: '2026 Victorian state election',
-  description: 'Party policies, verification findings and Victorian state budget figures for the 2026 state election.',
+  description: 'Enacted Victorian laws, party policies, verification findings and state budget figures for the 2026 state election.',
   robots: { index: false, follow: false },
 };
 
@@ -51,16 +53,30 @@ function ScopeAndContext() {
   );
 }
 
-function ElectionPolicies() {
+function ProposedPolicies() {
   return (
     <PolicyComparison
-      headingLevel={3}
+      headingLevel={4}
       sections={comparison.sections}
       sources={comparison.sources}
       verificationNotice="Status badges link to the recorded findings for each policy."
       policyVerification={getPolicyVerification()}
     />
   );
+}
+
+const policySections = [
+  { id: 'enacted-laws', title: 'Enacted laws', areas: enactedLawAreas, Content: EnactedLaws },
+  { id: 'proposed-policies', title: 'Proposed policies', areas: comparison.sections, Content: ProposedPolicies },
+];
+
+function ElectionPolicies() {
+  return policySections.map(({ id, title, Content }) => (
+    <section key={id} id={id} className={styles.policySubsection} aria-labelledby={`${id}-heading`}>
+      <h3 id={`${id}-heading`}>{title}</h3>
+      <Content />
+    </section>
+  ));
 }
 
 function SourceReview() {
@@ -195,7 +211,7 @@ function ElectoralDistrictMap() {
 const sections = [
   { id: 'calendar', title: 'Calendar', Content: Calendar },
   { id: 'electoral-districts', title: 'Electoral districts', Content: ElectoralDistrictMap },
-  { id: 'policies', title: 'Policies', Content: ElectionPolicies, topics: comparison.sections },
+  { id: 'policies', title: 'Policies', Content: ElectionPolicies, topics: policySections },
   { id: 'state-budget', title: 'State budget', Content: StateBudget },
   { id: 'verification-heading', title: 'Verification and source review', Content: SourceReview, headingId: 'review-heading' },
   { id: 'supplied-references', title: 'Supplied references', Content: SuppliedReferences },
@@ -215,14 +231,21 @@ export default function VictorianElection() {
             <li key={id}>
               <a href={`#${id}`}>{title}</a>
               {topics && (
-                <details className={styles.topics}>
-                  <summary>Policy areas</summary>
-                  <ul>
-                    {topics.map(topic => (
-                      <li key={topic.id}><a href={`#${topic.id}`}>{topic.title}</a></li>
-                    ))}
-                  </ul>
-                </details>
+                <ul className={styles.policyLinks}>
+                  {topics.map(({ id: topicId, title: topicTitle, areas }) => (
+                    <li key={topicId}>
+                      <a href={`#${topicId}`}>{topicTitle}</a>
+                      <details className={styles.topics}>
+                        <summary>Policy areas</summary>
+                        <ul>
+                          {areas.map(area => (
+                            <li key={area.id}><a href={`#${area.id}`}>{area.title}</a></li>
+                          ))}
+                        </ul>
+                      </details>
+                    </li>
+                  ))}
+                </ul>
               )}
             </li>
           ))}

@@ -8,7 +8,7 @@ export interface ExpandableSectionProps {
   title: string;
   description?: string;
   index?: number;
-  headingLevel?: 2 | 3 | 4;
+  headingLevel?: 2 | 3 | 4 | 5;
   variant?: 'default' | 'compact' | 'subtle';
   children: ReactNode;
 }
