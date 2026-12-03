@@ -14,7 +14,7 @@ const policyDateFormat = new Intl.DateTimeFormat('en-AU', {
 export interface PartyPolicyCardProps {
   id: string;
   party: PartyPolicies;
-  headingLevel?: 3 | 4;
+  headingLevel?: 3 | 4 | 5;
   sources: PolicySources;
   referenceStatus?: string;
   verification?: readonly (PolicyVerification | undefined)[];

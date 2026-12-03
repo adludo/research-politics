@@ -5,7 +5,7 @@ import styles from './PolicyComparison.module.css';
 
 export interface PolicyComparisonProps {
   sections: readonly PolicyArea[];
-  headingLevel?: 2 | 3;
+  headingLevel?: 2 | 3 | 4;
   sources: PolicySources;
   verificationNotice: string;
   referenceStatus?: string;
@@ -15,6 +15,8 @@ export interface PolicyComparisonProps {
 export default function PolicyComparison({
   sections, sources, verificationNotice, referenceStatus, policyVerification, headingLevel = 2,
 }: PolicyComparisonProps) {
+  const partyHeadingLevel = (headingLevel + 1) as 3 | 4 | 5;
+
   return (
     <div className={styles.comparison}>
       <p className={styles.hint}>Open a policy area, then a party to read its policies. You can keep multiple areas and parties open.</p>
@@ -33,7 +35,7 @@ export default function PolicyComparison({
           <div className={styles.parties}>
             {section.parties.map((party, partyIndex) => (
               <PartyPolicyCard key={party.name} id={`${section.id}-party-${partyIndex + 1}`} party={party} sources={sources} referenceStatus={referenceStatus}
-                headingLevel={headingLevel === 2 ? 3 : 4}
+                headingLevel={partyHeadingLevel}
                 verification={policyVerification && party.claims.map((_, claimIndex) =>
                   policyVerification.get(`/sections/${index}/parties/${partyIndex}/claims/${claimIndex}`)
                 )} />
