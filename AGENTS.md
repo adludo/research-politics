@@ -42,7 +42,9 @@ These instructions apply to all wiki prose, article metadata, infographic labels
 
 ## On-demand verification subagent
 
-See [.agents/skills/verify-wiki-page/SKILL.md](.agents/skills/verify-wiki-page/SKILL.md) for the explicit-only verifier, Cursor/Codex invocation and dated conflict-log contract. This is the single source for the verifier workflow; normal editorial checks above remain the author's responsibility.
+See [.agents/skills/verify-wiki-page/SKILL.md](.agents/skills/verify-wiki-page/SKILL.md) for the explicit-only page verifier, Cursor/Codex invocation and dated conflict-log contract.
+
+Use the separate [enacted-law vote verifier](.agents/skills/verify-enacted-law-votes/SKILL.md) only when the user explicitly asks for an enacted-law vote audit. It checks individual roll calls and displayed vote totals against official proceedings and returns conflicts and evidence gaps without changing the repository. Normal editorial checks remain the author's responsibility.
 
 ## Before completing an editorial change
 
