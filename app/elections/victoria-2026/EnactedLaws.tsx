@@ -1,13 +1,12 @@
 import Link from 'next/link';
 import ExpandableSection from '../../../components/ui/ExpandableSection';
-import { enactedLawAnchor, enactedLawAreas, enactedLawsPath, formatAssentDate } from './enacted-law-areas';
+import { enactedLawAreas, enactedLawPath, formatAssentDate } from './enacted-law-areas';
 import styles from './election.module.css';
 
 export default function EnactedLaws() {
   return (
     <>
       <p>Victorian Acts that received Royal Assent between the 2022 and 2026 state elections.</p>
-      <p><Link href={enactedLawsPath}>Browse all enacted law details</Link></p>
       {enactedLawAreas.map(({ id, title, acts }, index) => (
         <ExpandableSection
           key={id}
@@ -26,7 +25,7 @@ export default function EnactedLaws() {
                     Royal Assent · <time dateTime={act.enactedOn}>{formatAssentDate(act.enactedOn)}</time>
                   </p>
                   <p>{act.summary}</p>
-                  <Link href={`${enactedLawsPath}#${enactedLawAnchor(act.id)}`} prefetch={false}>
+                  <Link href={enactedLawPath(act.id)} prefetch={false}>
                     View details for Act {act.id}
                   </Link>
                 </details>

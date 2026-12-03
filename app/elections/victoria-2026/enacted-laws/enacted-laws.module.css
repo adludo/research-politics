@@ -1,7 +1,2 @@
-.contents { padding-inline-start: 1.25rem; }
-.area, .act { scroll-margin-top: 1.5rem; }
-.act + .act { margin-block-start: .75rem; }
-.act:target { border-color: var(--accent); }
-.act h3 { font-size: 1.1rem; font-weight: 650; margin-block-end: .5rem; }
-.act p { max-width: 75ch; }
+.details p { max-width: 75ch; }
 .metadata { margin-block-start: 0; color: var(--muted); font-size: .875rem; }

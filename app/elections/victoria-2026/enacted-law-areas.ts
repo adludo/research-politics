@@ -4,8 +4,6 @@ import comparison from '../../../data/victoria-2026.json';
 const { acts, sources } = legislation.jurisdictions['AU-VIC'];
 type ActId = keyof typeof acts;
 
-export const enactedLawsPath = '/elections/victoria-2026/enacted-laws/';
-
 const assentDateFormat = new Intl.DateTimeFormat('en-AU', {
   dateStyle: 'long',
   timeZone: 'UTC',
@@ -15,8 +13,8 @@ export function formatAssentDate(date: string) {
   return assentDateFormat.format(new Date(date));
 }
 
-export function enactedLawAnchor(id: ActId) {
-  return `act-${id}`;
+export function enactedLawPath(id: ActId) {
+  return `/elections/victoria-2026/enacted-laws/${id}/`;
 }
 
 // Assign each Act from the 2022–2026 term once, by its primary subject.
@@ -76,10 +74,20 @@ const actIdsByArea: Readonly<Record<string, readonly ActId[]>> = {
   ],
 };
 
+export const enactedLawIds = Object.values(actIdsByArea).flat();
+const enactedLawIdSet = new Set<string>(enactedLawIds);
+
+export function getEnactedLaw(id: string) {
+  if (!enactedLawIdSet.has(id)) return undefined;
+
+  const act = acts[id as ActId];
+  return { ...act, assentSource: sources[act.enactmentSource as keyof typeof sources] };
+}
+
 export const enactedLawAreas = comparison.sections.map(({ id, title }) => ({
   id: `enacted-laws-${id}`,
   title,
   acts: actIdsByArea[id]
-    .map(actId => ({ id: actId, ...acts[actId], assentSource: sources[acts[actId].enactmentSource] }))
+    .map(actId => ({ id: actId, ...acts[actId] }))
     .sort((left, right) => right.enactedOn.localeCompare(left.enactedOn)),
 }));
