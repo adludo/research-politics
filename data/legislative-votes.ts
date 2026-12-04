@@ -5,7 +5,6 @@ import memberRows from './legislative-votes/members.json';
 import rollCallRows from './legislative-votes/roll_calls.json';
 import sourceRows from './legislative-votes/sources.json';
 import termRows from './legislative-votes/terms.json';
-import voteRows from './legislative-votes/votes.json';
 
 type ChamberId = string;
 type Vote = 'aye' | 'no';
@@ -64,9 +63,16 @@ function joinElection(term: (typeof termRows)[number]): LegislativeVoteElection 
   const sources = Object.fromEntries(sourceRows.filter(belongsToTerm).map(({ term_id, source_id, ...source }) => [
     source_id, source,
   ]));
-  const members = memberRows.filter(belongsToTerm).map(({ member_id, name, chamber }) => ({
+  const termMembers = memberRows.filter(belongsToTerm);
+  const members = termMembers.map(({ member_id, name, chamber }) => ({
     id: member_id, name, chamber,
   }));
+  const memberIds = new Map(termMembers.map(row => [row.member_key, row.member_id]));
+  const memberIdForKey = (key: number) => {
+    const id = memberIds.get(key);
+    if (id === undefined) throw new Error(`Unknown legislative member key ${key} in ${term.term_id}`);
+    return id;
+  };
   const divisions: Record<string, LegislativeDivision> = Object.fromEntries(
     divisionRows.filter(belongsToTerm).map(row => [row.division_id, {
       chamber: row.chamber,
@@ -79,15 +85,12 @@ function joinElection(term: (typeof termRows)[number]): LegislativeVoteElection 
     }]),
   );
 
-  const rollCalls: Record<string, { ayes: string[]; noes: string[] }> = Object.fromEntries(
-    rollCallRows.filter(belongsToTerm).map(row => [row.roll_call_id, { ayes: [], noes: [] }]),
+  const rollCalls = Object.fromEntries(
+    rollCallRows.filter(belongsToTerm).map(row => [row.roll_call_id, {
+      ayes: row.ayes.map(memberIdForKey),
+      noes: row.noes.map(memberIdForKey),
+    }]),
   );
-  for (const row of voteRows.filter(belongsToTerm)) {
-    const rollCall = rollCalls[row.roll_call_id];
-    if (row.vote === 'aye') rollCall.ayes.push(row.member_id);
-    else if (row.vote === 'no') rollCall.noes.push(row.member_id);
-    else throw new Error(`Invalid legislative vote: ${row.vote}`);
-  }
 
   const acts = new Map<string, {
     passage: Record<ChamberId, ProceedingsReference & { divisionIds: string[] }>;

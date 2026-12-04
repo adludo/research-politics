@@ -1,19 +1,19 @@
 # Legislative votes
 
-Each JSON file holds a flat array of rows for one PostgreSQL table. The filenames and field names match [schema.sql](schema.sql). The website reads the JSON files through [legislative-votes.ts](../legislative-votes.ts).
+The website reads seven JSON files through [legislative-votes.ts](../legislative-votes.ts). Each shared roll call stores two compact lists of member keys. Import expands those lists into the individual rows defined by [schema.sql](schema.sql).
 
 | Table | What one row represents |
 | --- | --- |
 | `terms` | A parliamentary term, identified by jurisdiction and election date |
 | `sources` | A parliamentary proceedings or roster source within the term |
-| `members` | A member in the term roster |
-| `roll_calls` | A reusable roll-call ID |
-| `votes` | An individual Aye or No in a roll call, keyed by member ID |
+| `members` | A member in the term roster, with a stable numeric key for the roll-call lists |
+| `roll_calls` | A reusable roll-call ID. The JSON also holds its Aye and No key lists |
+| `votes` | An individual Aye or No keyed by member ID. Generated during import |
 | `divisions` | A particular motion and its referenced roll call |
 | `act_passages` | A chamber's passage record for an Act, including its official proceedings locator |
 | `act_divisions` | A link from an Act to a division, ordered by `position`, with `is_passage` identifying passage votes |
 
-Use `term_id` in each join. Act IDs join to the Act catalog in [legislation.json](../legislation.json) under the term's jurisdiction. More terms can be appended using their own keys, such as `AU-VIC:2026-11-28`. To record a new division, reuse a roll call only if both complete sets of member IDs match. A missing individual vote row leaves attendance and abstention unknown. A chamber passage row can have zero named divisions.
+Use `term_id` in each join. Member keys are assigned within a term and stay fixed when roster rows are reordered. Act IDs join to the Act catalog in [legislation.json](../legislation.json) under the term's jurisdiction. More terms can be appended using their own keys, such as `AU-VIC:2026-11-28`. Reuse a roll call only if both sets of member keys match. A member outside both lists has no recorded vote. A chamber passage row can have zero named divisions.
 
 ## Import into PostgreSQL or Supabase
 
@@ -26,20 +26,35 @@ import subprocess
 from pathlib import Path
 
 directory = Path('data/legislative-votes')
-tables = ('terms', 'sources', 'members', 'roll_calls', 'votes',
-          'divisions', 'act_passages', 'act_divisions')
+tables = ('terms', 'sources', 'members', 'roll_calls', 'divisions',
+          'act_passages', 'act_divisions')
+delimiter = '$vote_data$'
 
-statements = []
-for table in tables:
+def json_literal(table):
     rows = (directory / f'{table}.json').read_text()
-    delimiter = '$vote_data$'
     if delimiter in rows:
         raise ValueError(f'Unexpected SQL delimiter in {table}.json')
-    statements.append(
-        f'INSERT INTO legislative_votes.{table}\n'
-        f'SELECT * FROM jsonb_populate_recordset(NULL::legislative_votes.{table},\n'
-        f'{delimiter}{rows}{delimiter}::jsonb);'
-    )
+    return f'{delimiter}{rows}{delimiter}::jsonb'
+
+statements = [
+    f'INSERT INTO legislative_votes.{table}\n'
+    f'SELECT * FROM jsonb_populate_recordset(NULL::legislative_votes.{table},'
+    f'{json_literal(table)});'
+    for table in tables
+]
+statements.append(f"""
+INSERT INTO legislative_votes.votes (term_id, roll_call_id, member_id, vote)
+SELECT r.term_id, r.roll_call_id, m.member_id, ballot.vote
+FROM jsonb_to_recordset({json_literal('roll_calls')})
+    AS r(term_id text, roll_call_id text, ayes integer[], noes integer[])
+CROSS JOIN LATERAL (
+    SELECT unnest(r.ayes) AS member_key, 'aye' AS vote
+    UNION ALL
+    SELECT unnest(r.noes), 'no'
+) AS ballot
+LEFT JOIN legislative_votes.members AS m
+    ON m.term_id = r.term_id AND m.member_key = ballot.member_key;
+""")
 
 subprocess.run(
     ['psql', os.environ['DATABASE_URL'], '-X', '-v', 'ON_ERROR_STOP=1',

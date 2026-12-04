@@ -24,9 +24,11 @@ CREATE TABLE legislative_votes.sources (
 CREATE TABLE legislative_votes.members (
     term_id text NOT NULL REFERENCES legislative_votes.terms,
     member_id text NOT NULL,
+    member_key integer NOT NULL CHECK (member_key > 0),
     name text NOT NULL,
     chamber text NOT NULL,
-    PRIMARY KEY (term_id, member_id)
+    PRIMARY KEY (term_id, member_id),
+    UNIQUE (term_id, member_key)
 );
 
 CREATE TABLE legislative_votes.roll_calls (
