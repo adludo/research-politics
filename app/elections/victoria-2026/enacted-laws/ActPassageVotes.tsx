@@ -18,6 +18,7 @@ const election = getLegislativeVoteElection(victoria2022SeatHistory.jurisdiction
 export default function ActPassageVotes({ actId }: { actId: string }) {
   const record = election?.acts[actId];
   const hasRecordedDivision = chambers.some(({ id }) => record?.passage[id]?.divisionIds.length);
+  const hasPassageWithoutCount = chambers.some(({ id }) => record?.passage[id]?.divisionIds.length === 0);
   return (
     <section className="surface-card" aria-labelledby="passage-votes">
       <h2 id="passage-votes">Votes on passage</h2>
@@ -30,7 +31,8 @@ export default function ActPassageVotes({ actId }: { actId: string }) {
               <p>Passage record unavailable.</p>
             ) : passage.divisionIds.length === 0 ? (
               <p>
-                No named division on passage.{' '}
+                <strong>Passed without a published vote count.</strong>{' '}
+                The official proceedings confirm passage. The vote margin and individual votes are unknown.{' '}
                 <a href={getLegislativeVoteSource(election, id, passage.page)}>Read the official proceedings</a>
               </p>
             ) : (
@@ -59,6 +61,12 @@ export default function ActPassageVotes({ actId }: { actId: string }) {
           </div>
         );
       })}
+      {hasPassageWithoutCount && (
+        <p className={styles.metadata}>
+          A chamber can agree to a bill by voice vote. Members call “Aye” or “No”, and the chair announces the result.
+          When a named vote is recorded, the proceedings list the counts and how each participating member voted.
+        </p>
+      )}
       {hasRecordedDivision && (
         <p className={styles.metadata}>
           “No recorded vote” counts occupied seats on the sitting date whose members had no vote on the roll call.
