@@ -1,0 +1,5 @@
+interface:
+  display_name: "Verify enacted law votes"
+  short_description: "On-demand forensic audit of enacted-law roll calls"
+policy:
+  allow_implicit_invocation: false

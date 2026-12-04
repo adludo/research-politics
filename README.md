@@ -63,6 +63,8 @@ The [Victorian budget overview](/budgets/victoria/) charts ten years of general 
 
 See the [wiki verifier instructions](.agents/skills/verify-wiki-page/SKILL.md) for Cursor/Codex invocation and the dated conflict log at `/verification/`. The verifier runs only when explicitly requested for a target page.
 
+For enacted-law votes, explicitly ask the `enacted-law-vote-verifier` subagent or invoke `$verify-enacted-law-votes` in Codex with an Act ID, a detail page URL or a jurisdiction and term. It reports discrepancies between official roll calls, the stored vote data and the displayed tallies. [Vote verifier instructions](.agents/skills/verify-enacted-law-votes/SKILL.md)
+
 ### Shared verification records
 
 The verification log stores recurring claim wording, outcomes, source metadata, retrievals and quotations once. The log index shows dated summaries, and each run has a separate page for its findings. The [verifier instructions](.agents/skills/verify-wiki-page/SKILL.md) document how to prepare an append.
