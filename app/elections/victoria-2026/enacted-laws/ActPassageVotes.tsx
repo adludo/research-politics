@@ -1,5 +1,6 @@
 import { getLegislativeVoteElection, getLegislativeVoteSource } from '../../../../data/legislative-votes';
 import { getSeatHoldings, victoria2022SeatHistory } from '../../../../data/seat-history';
+import { getVictorianMinistry } from '../../../../data/victorian-ministry-2022-2026';
 import VictorianElectionMaps from '../VictorianElectionMaps';
 import styles from './enacted-laws.module.css';
 
@@ -43,6 +44,8 @@ export default function ActPassageVotes({ actId }: { actId: string }) {
                   const { ayes, noes } = election.rollCalls[division.rollCall];
                   const occupiedSeats = getSeatHoldings(victoria2022SeatHistory, division.sittingOn)
                     .filter(seat => seat.chamber === id && seat.status === 'occupied').length;
+                  const ministry = getVictorianMinistry(division.sittingOn);
+                  const ministers = election.members.filter(member => member.chamber === id && ministry.memberIds.has(member.id));
                   const withoutRecordedVote = occupiedSeats - ayes.length - noes.length;
                   return (
                     <li key={divisionId}>
@@ -54,6 +57,20 @@ export default function ActPassageVotes({ actId }: { actId: string }) {
                         <div><dt>No</dt><dd>{noes.length}</dd></div>
                         <div><dt>No recorded vote</dt><dd>{withoutRecordedVote}</dd></div>
                       </dl>
+                      {ministers.length > 0 && (
+                        <details className={styles.ministerVotes}>
+                          <summary>How ministers voted</summary>
+                          <dl className={styles.ministerList}>
+                            {ministers.map(({ id: memberId, name }) => (
+                              <div key={memberId}>
+                                <dt>{name}</dt>
+                                <dd>{ayes.includes(memberId) ? 'Aye' : noes.includes(memberId) ? 'No' : 'No recorded vote'}</dd>
+                              </div>
+                            ))}
+                          </dl>
+                          <a href={ministry.source}>Ministry record</a>
+                        </details>
+                      )}
                     </li>
                   );
                 })}
