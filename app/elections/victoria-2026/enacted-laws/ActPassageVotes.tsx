@@ -15,6 +15,11 @@ const passageStages: Readonly<Record<string, string>> = {
 };
 
 const election = getLegislativeVoteElection(victoria2022SeatHistory.jurisdiction, victoria2022SeatHistory.electionOn);
+const nameOrder = new Intl.Collator('en-AU', { sensitivity: 'base' });
+const surname = (name: string) => name.match(/(?:\bde\s+)?\S+$/i)?.[0] ?? name;
+const membersBySurname = [...(election?.members ?? [])].sort((left, right) =>
+  nameOrder.compare(surname(left.name), surname(right.name)) || nameOrder.compare(left.name, right.name),
+);
 
 export default function ActPassageVotes({ actId }: { actId: string }) {
   const record = election?.acts[actId];
@@ -44,7 +49,9 @@ export default function ActPassageVotes({ actId }: { actId: string }) {
                   const occupiedSeats = getSeatHoldings(victoria2022SeatHistory, division.sittingOn)
                     .filter(seat => seat.chamber === id && seat.status === 'occupied').length;
                   const ministry = getLegislativeMinistry(election, division.sittingOn);
-                  const ministers = election.members.filter(member => member.chamber === id && ministry.memberIds.has(member.id));
+                  const ayeIds = new Set(ayes);
+                  const noIds = new Set(noes);
+                  const voters = membersBySurname.filter(member => ayeIds.has(member.id) || noIds.has(member.id));
                   const withoutRecordedVote = occupiedSeats - ayes.length - noes.length;
                   return (
                     <li key={divisionId}>
@@ -56,20 +63,18 @@ export default function ActPassageVotes({ actId }: { actId: string }) {
                         <div><dt>No</dt><dd>{noes.length}</dd></div>
                         <div><dt>No recorded vote</dt><dd>{withoutRecordedVote}</dd></div>
                       </dl>
-                      {ministers.length > 0 && (
-                        <details className={styles.ministerVotes}>
-                          <summary>How ministers voted</summary>
-                          <dl className={styles.ministerList}>
-                            {ministers.map(({ id: memberId, name }) => (
-                              <div key={memberId}>
-                                <dt>{name}</dt>
-                                <dd>{ayes.includes(memberId) ? 'Aye' : noes.includes(memberId) ? 'No' : 'No recorded vote'}</dd>
-                              </div>
-                            ))}
-                          </dl>
-                          <a href={ministry.source}>Ministry record</a>
-                        </details>
-                      )}
+                      <details className={styles.memberVotes}>
+                        <summary>How members voted</summary>
+                        <dl className={styles.memberVoteList}>
+                          {voters.map(({ id: memberId, name }) => (
+                            <div key={memberId}>
+                              <dt>{name}{ministry.memberIds.has(memberId) && <> <small>· Minister</small></>}</dt>
+                              <dd>{ayeIds.has(memberId) ? 'Aye' : 'No'}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                        {ministry.source && <a href={ministry.source}>Ministry record</a>}
+                      </details>
                     </li>
                   );
                 })}
