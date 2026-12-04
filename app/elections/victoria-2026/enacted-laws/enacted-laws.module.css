@@ -7,3 +7,8 @@
 .voteCounts { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-block: .4rem 0; }
 .voteCounts dt { color: var(--muted); font-size: .875rem; }
 .voteCounts dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+
+.ministerVotes { margin-block-start: .6rem; }
+.ministerVotes summary { cursor: pointer; font-weight: 600; }
+.ministerList > div { display: flex; flex-wrap: wrap; gap: .25rem 1rem; justify-content: space-between; max-width: 32rem; }
+.ministerList dd { margin: 0; }

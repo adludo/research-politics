@@ -15,6 +15,10 @@ The website reads seven JSON files through [legislative-votes.ts](../legislative
 
 Use `term_id` in each join. Member keys are assigned within a term and stay fixed when roster rows are reordered. Act IDs join to the Act catalog in [legislation.json](../legislation.json) under the term's jurisdiction. More terms can be appended using their own keys, such as `AU-VIC:2026-11-28`. Reuse a roll call only if both sets of member keys match. A member outside both lists has no recorded vote. A chamber passage row can have zero named divisions.
 
+## Ministry records
+
+Add each new term to [legislative-ministries.json](../legislative-ministries.json) using its `term_id` from `terms.json`. List membership changes in ascending date order. The first record's `add` list establishes the initial roster. Each later record adds or removes IDs from `members.json` and includes a source for the change. The Act page uses the roster in effect on the sitting date.
+
 ## Import into PostgreSQL or Supabase
 
 Run from the repository root using a connection with permission to create the `legislative_votes` schema. This initial import loads the schema and all eight tables in one transaction. The website does not require a database connection.
