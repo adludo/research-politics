@@ -5,7 +5,7 @@
       "elections": {
         "2022-11-26": {
           "parliamentNumber": 60,
-          "checkedOn": "2026-12-01",
+          "checkedOn": "2026-12-04",
           "legislationPath": "data/legislation.json",
           "notes": [
             "Coverage follows the 192 Acts in the Victoria legislation register for the 2022–2026 election interval. Act keys join to that register.",
@@ -821,7 +821,7 @@
                 "council": {
                   "sittingOn": "2023-05-02",
                   "page": 95,
-                  "divisionIds": []
+                  "divisionIds": ["council-95-1"]
                 }
               },
               "divisionIds": ["assembly-62-1", "assembly-63-1", "council-95-1", "council-105-1"]
@@ -881,10 +881,10 @@
                 "council": {
                   "sittingOn": "2023-06-01",
                   "page": 171,
-                  "divisionIds": []
+                  "divisionIds": ["council-171-1"]
                 }
               },
-              "divisionIds": ["assembly-108-1", "council-171-1"]
+              "divisionIds": ["assembly-108-1", "assembly-120-1", "council-171-1"]
             },
             "2023-13": {
               "passage": {
@@ -1121,7 +1121,7 @@
                 "council": {
                   "sittingOn": "2023-10-05",
                   "page": 264,
-                  "divisionIds": []
+                  "divisionIds": ["council-264-1"]
                 }
               },
               "divisionIds": ["assembly-202-1", "council-264-1", "council-268-1", "council-268-2", "council-269-1", "council-270-1", "council-271-1"]
@@ -1421,7 +1421,7 @@
                 "council": {
                   "sittingOn": "2024-03-21",
                   "page": 464,
-                  "divisionIds": []
+                  "divisionIds": ["council-464-1"]
                 }
               },
               "divisionIds": ["assembly-302-1", "assembly-303-1", "council-464-1", "council-467-1", "council-467-2", "council-468-1", "council-468-2", "council-469-1", "council-469-2", "council-469-3", "council-470-1", "council-470-2"]
@@ -1496,7 +1496,7 @@
                 "council": {
                   "sittingOn": "2024-05-02",
                   "page": 497,
-                  "divisionIds": []
+                  "divisionIds": ["council-497-1"]
                 }
               },
               "divisionIds": ["assembly-333-1", "council-497-1", "council-503-1", "council-503-2", "council-504-1"]
@@ -1601,7 +1601,7 @@
                 "council": {
                   "sittingOn": "2024-05-28",
                   "page": 530,
-                  "divisionIds": []
+                  "divisionIds": ["council-530-1"]
                 }
               },
               "divisionIds": ["assembly-363-1", "assembly-368-1", "assembly-368-2", "council-530-1", "council-539-1"]
@@ -1751,7 +1751,7 @@
                 "council": {
                   "sittingOn": "2024-08-15",
                   "page": 636,
-                  "divisionIds": []
+                  "divisionIds": ["council-636-1"]
                 }
               },
               "divisionIds": ["assembly-412-1", "assembly-413-1", "assembly-413-2", "assembly-432-1", "council-635-1", "council-636-1", "council-639-1", "council-640-1", "council-640-2", "council-640-3", "council-641-1", "council-641-2", "council-642-1", "council-642-2", "council-643-1", "council-643-2", "council-644-1", "council-645-1", "council-645-2", "council-646-1", "council-647-1", "council-647-2", "council-648-1", "council-648-2", "council-649-1", "council-649-2", "council-650-1", "council-650-2", "council-652-1", "council-653-1", "council-654-1", "council-655-1", "council-656-1", "council-657-1"]
@@ -1975,8 +1975,8 @@
                 },
                 "council": {
                   "sittingOn": "2024-11-14",
-                  "page": 827,
-                  "divisionIds": []
+                  "page": 828,
+                  "divisionIds": ["council-828-1"]
                 }
               },
               "divisionIds": ["assembly-425-1", "assembly-426-1", "council-828-1", "council-833-2"]
@@ -2171,7 +2171,7 @@
                 "council": {
                   "sittingOn": "2025-03-18",
                   "page": 918,
-                  "divisionIds": []
+                  "divisionIds": ["council-918-1"]
                 }
               },
               "divisionIds": ["assembly-566-1", "assembly-567-1", "assembly-576-1", "assembly-577-1", "assembly-577-2", "council-918-1", "council-931-1", "council-931-2", "council-932-1", "council-932-2", "council-933-1", "council-933-2", "council-934-1", "council-934-2", "council-935-1", "council-935-2"]
@@ -2384,7 +2384,7 @@
                   "divisionIds": ["council-1047-2"]
                 }
               },
-              "divisionIds": ["assembly-623-1", "council-1047-1", "council-1047-2", "council-1061-1"]
+              "divisionIds": ["assembly-622-1", "assembly-623-1", "council-1047-1", "council-1047-2", "council-1061-1"]
             },
             "2025-24": {
               "passage": {
@@ -2411,7 +2411,7 @@
                 "council": {
                   "sittingOn": "2025-07-29",
                   "page": 1074,
-                  "divisionIds": []
+                  "divisionIds": ["council-1074-1"]
                 }
               },
               "divisionIds": ["council-1074-1", "council-1085-1", "council-1085-2"]
@@ -2545,8 +2545,8 @@
                 },
                 "council": {
                   "sittingOn": "2025-08-26",
-                  "page": 1125,
-                  "divisionIds": []
+                  "page": 1126,
+                  "divisionIds": ["council-1126-1"]
                 }
               },
               "divisionIds": ["assembly-671-1", "assembly-671-2", "council-1125-1", "council-1126-1", "council-1138-1", "council-1138-2", "council-1139-1", "council-1139-2", "council-1140-1", "council-1140-2", "council-1141-1"]
@@ -2621,7 +2621,7 @@
                 "council": {
                   "sittingOn": "2025-10-14",
                   "page": 1179,
-                  "divisionIds": []
+                  "divisionIds": ["council-1179-1"]
                 }
               },
               "divisionIds": ["assembly-681-1", "council-1179-1", "council-1191-1", "council-1192-1", "council-1192-2"]
@@ -2666,7 +2666,7 @@
                 "council": {
                   "sittingOn": "2025-10-16",
                   "page": 1187,
-                  "divisionIds": []
+                  "divisionIds": ["council-1187-1"]
                 }
               },
               "divisionIds": ["council-1187-1", "council-1193-1", "council-1194-1"]
@@ -2756,7 +2756,7 @@
                 "council": {
                   "sittingOn": "2025-11-18",
                   "page": 1288,
-                  "divisionIds": []
+                  "divisionIds": ["council-1288-1"]
                 }
               },
               "divisionIds": ["assembly-740-1", "assembly-741-1", "assembly-775-1", "council-1288-1", "council-1303-1", "council-1303-2", "council-1303-3", "council-1304-1"]
@@ -2861,7 +2861,7 @@
                 "council": {
                   "sittingOn": "2025-12-02",
                   "page": 1328,
-                  "divisionIds": []
+                  "divisionIds": ["council-1328-1"]
                 }
               },
               "divisionIds": ["assembly-779-1", "council-1327-2", "council-1328-1", "council-1342-1", "council-1343-1", "council-1343-2", "council-1344-1"]
@@ -3190,11 +3190,11 @@
                 },
                 "council": {
                   "sittingOn": "2026-06-04",
-                  "page": 1619,
-                  "divisionIds": []
+                  "page": 1620,
+                  "divisionIds": ["council-1620-1"]
                 }
               },
-              "divisionIds": ["assembly-906-1", "assembly-908-1", "assembly-908-2", "assembly-913-1", "council-1616-1", "council-1617-1", "council-1619-1", "council-1620-1", "council-1623-1", "council-1624-1", "council-1624-2"]
+              "divisionIds": ["assembly-906-1", "assembly-907-1", "assembly-908-1", "assembly-908-2", "assembly-913-1", "council-1616-1", "council-1617-1", "council-1619-1", "council-1620-1", "council-1623-1", "council-1624-1", "council-1624-2"]
             },
             "2026-20": {
               "passage": {
@@ -3355,8 +3355,8 @@
                 },
                 "council": {
                   "sittingOn": "2026-06-18",
-                  "page": 1641,
-                  "divisionIds": []
+                  "page": 1642,
+                  "divisionIds": ["council-1642-1"]
                 }
               },
               "divisionIds": ["assembly-911-1", "assembly-961-1", "council-1640-1", "council-1640-2", "council-1641-1", "council-1642-1", "council-1647-1", "council-1647-2", "council-1648-1", "council-1648-2", "council-1649-1", "council-1649-2", "council-1650-1", "council-1650-2", "council-1651-1", "council-1652-1", "council-1653-1", "council-1654-1", "council-1655-1", "council-1655-2"]
@@ -3401,7 +3401,7 @@
                 "council": {
                   "sittingOn": "2026-08-14",
                   "page": 1733,
-                  "divisionIds": []
+                  "divisionIds": ["council-1733-1"]
                 }
               },
               "divisionIds": ["assembly-930-1", "council-1732-2", "council-1733-1", "council-1750-1", "council-1750-2", "council-1751-1"]
@@ -3476,7 +3476,7 @@
                 "council": {
                   "sittingOn": "2026-09-08",
                   "page": 1886,
-                  "divisionIds": []
+                  "divisionIds": ["council-1886-1"]
                 }
               },
               "divisionIds": ["assembly-977-1", "council-1886-1", "council-1901-1", "council-1901-2", "council-1902-1"]
@@ -3536,7 +3536,7 @@
                 "council": {
                   "sittingOn": "2026-09-10",
                   "page": 1898,
-                  "divisionIds": []
+                  "divisionIds": ["council-1898-1"]
                 }
               },
               "divisionIds": ["assembly-976-2", "council-1898-1", "council-1904-1", "council-1905-1", "council-1905-2", "council-1906-1", "council-1906-2", "council-1907-1", "council-1907-2", "council-1908-1"]
@@ -3695,6 +3695,15 @@
               "outcome": "agreed",
               "motion": "question — That the debate be adjourned for six days (Lily D’Ambrosio) — after debate, put.",
               "rollCall": 9
+            },
+            "assembly-120-1": {
+              "chamber": "assembly",
+              "sittingOn": "2023-05-23",
+              "page": 120,
+              "stage": "procedure",
+              "outcome": "agreed",
+              "motion": "That consideration of the Energy Legislation Amendment (Electricity Outage Emergency Response and Other Matters) Bill 2023 be completed by 7.00 pm on 23 May 2023.",
+              "rollCall": 532
             },
             "assembly-127-1": {
               "chamber": "assembly",
@@ -4866,6 +4875,15 @@
               "motion": "That the House make the amendments suggested by the Council",
               "rollCall": 89
             },
+            "assembly-622-1": {
+              "chamber": "assembly",
+              "sittingOn": "2025-05-20",
+              "page": 622,
+              "stage": "procedure",
+              "outcome": "agreed",
+              "motion": "That consideration of the Gambling Legislation Amendment Bill 2025 be completed by 7.00 pm on 20 May 2025.",
+              "rollCall": 533
+            },
             "assembly-623-1": {
               "chamber": "assembly",
               "sittingOn": "2025-05-20",
@@ -5451,6 +5469,15 @@
               "motion": "question — That the debate be adjourned until later this day (Anthony Carbines) — after debate, put.",
               "rollCall": 146
             },
+            "assembly-907-1": {
+              "chamber": "assembly",
+              "sittingOn": "2026-06-03",
+              "page": 907,
+              "stage": "procedure",
+              "outcome": "agreed",
+              "motion": "That the government business program be amended to set the completion time for the Electoral Further Amendment Bill 2026 at 7.00 pm on 3 June 2026.",
+              "rollCall": 534
+            },
             "assembly-908-1": {
               "chamber": "assembly",
               "sittingOn": "2026-06-03",
@@ -5644,9 +5671,9 @@
               "chamber": "council",
               "sittingOn": "2023-05-02",
               "page": 95,
-              "stage": "second-reading",
+              "stage": "third-reading",
               "outcome": "agreed",
-              "motion": "That the Bill be now read a second time",
+              "motion": "That the Bill be now read a third time and do pass.",
               "rollCall": 164
             },
             "council-102-1": {
@@ -5770,9 +5797,9 @@
               "chamber": "council",
               "sittingOn": "2023-06-01",
               "page": 171,
-              "stage": "second-reading",
+              "stage": "third-reading",
               "outcome": "agreed",
-              "motion": "That the Bill be now read a second time",
+              "motion": "That the Bill be now read a third time and do pass.",
               "rollCall": 174
             },
             "council-173-1": {
@@ -5977,18 +6004,18 @@
               "chamber": "council",
               "sittingOn": "2023-10-03",
               "page": 257,
-              "stage": "second-reading",
+              "stage": "procedure",
               "outcome": "agreed",
-              "motion": "That the Bill be now read a second time",
+              "motion": "That the Committee be instructed to consider amendments and new clauses to repeal the Unlawful Assemblies and Processions Act 1958 and amend the Public Safety Preservation Act 1958.",
               "rollCall": 189
             },
             "council-264-1": {
               "chamber": "council",
               "sittingOn": "2023-10-05",
               "page": 264,
-              "stage": "second-reading",
+              "stage": "third-reading",
               "outcome": "agreed",
-              "motion": "That the Bill be now read a second time",
+              "motion": "That the Bill be now read a third time and do pass.",
               "rollCall": 190
             },
             "council-267-1": {
@@ -6616,9 +6643,9 @@
               "chamber": "council",
               "sittingOn": "2024-03-21",
               "page": 464,
-              "stage": "second-reading",
+              "stage": "third-reading",
               "outcome": "agreed",
-              "motion": "That the Bill be now read a second time",
+              "motion": "That the Bill be now read a third time and do pass.",
               "rollCall": 234
             },
             "council-467-1": {
@@ -6715,9 +6742,9 @@
               "chamber": "council",
               "sittingOn": "2024-05-02",
               "page": 497,
-              "stage": "second-reading",
+              "stage": "third-reading",
               "outcome": "agreed",
-              "motion": "That the Bill be now read a second time",
+              "motion": "That the Bill be now read a third time and do pass.",
               "rollCall": 239
             },
             "council-499-1": {
@@ -6814,9 +6841,9 @@
               "chamber": "council",
               "sittingOn": "2024-05-28",
               "page": 530,
-              "stage": "second-reading",
+              "stage": "third-reading",
               "outcome": "agreed",
-              "motion": "That the Bill be now read a second time",
+              "motion": "That the Bill be now read a third time and do pass.",
               "rollCall": 246
             },
             "council-536-1": {
@@ -7012,9 +7039,9 @@
               "chamber": "council",
               "sittingOn": "2024-08-01",
               "page": 608,
-              "stage": "second-reading",
+              "stage": "procedure",
               "outcome": "agreed",
-              "motion": "That the Bill be now read a second time",
+              "motion": "That the Committee be instructed to consider changes to the party composition and chairs of joint investigatory and privileges committees.",
               "rollCall": 265
             },
             "council-612-1": {
@@ -7084,9 +7111,9 @@
               "chamber": "council",
               "sittingOn": "2024-08-15",
               "page": 636,
-              "stage": "procedure",
+              "stage": "third-reading",
               "outcome": "agreed",
-              "motion": "That the sitting be extended",
+              "motion": "That the Bill be now read a third time.",
               "rollCall": 272
             },
             "council-639-1": {
@@ -7795,9 +7822,9 @@
               "chamber": "council",
               "sittingOn": "2024-11-14",
               "page": 828,
-              "stage": "second-reading",
+              "stage": "third-reading",
               "outcome": "agreed",
-              "motion": "That the Bill be now read a second time",
+              "motion": "That the Bill be now read a third time and do pass.",
               "rollCall": 313
             },
             "council-829-1": {
@@ -8074,9 +8101,9 @@
               "chamber": "council",
               "sittingOn": "2025-03-18",
               "page": 918,
-              "stage": "second-reading",
+              "stage": "third-reading",
               "outcome": "agreed",
-              "motion": "That the Bill be now read a second time",
+              "motion": "That the Bill be now read a third time and do pass.",
               "rollCall": 333
             },
             "council-919-1": {
@@ -8649,9 +8676,9 @@
               "chamber": "council",
               "sittingOn": "2025-07-29",
               "page": 1074,
-              "stage": "second-reading",
+              "stage": "third-reading",
               "outcome": "agreed",
-              "motion": "That the Bill be now read a second time",
+              "motion": "That the Bill be now read a third time and do pass.",
               "rollCall": 370
             },
             "council-1083-1": {
@@ -8829,9 +8856,9 @@
               "chamber": "council",
               "sittingOn": "2025-08-26",
               "page": 1126,
-              "stage": "procedure",
+              "stage": "third-reading",
               "outcome": "agreed",
-              "motion": "That the sitting be extended",
+              "motion": "That the Bill be now read a third time and do pass.",
               "rollCall": 384
             },
             "council-1133-1": {
@@ -9027,18 +9054,18 @@
               "chamber": "council",
               "sittingOn": "2025-10-14",
               "page": 1179,
-              "stage": "second-reading",
+              "stage": "third-reading",
               "outcome": "agreed",
-              "motion": "That the Bill be now read a second time",
+              "motion": "That the Bill be now read a third time and do pass.",
               "rollCall": 394
             },
             "council-1187-1": {
               "chamber": "council",
               "sittingOn": "2025-10-16",
               "page": 1187,
-              "stage": "second-reading",
+              "stage": "third-reading",
               "outcome": "agreed",
-              "motion": "That the Bill be now read a second time",
+              "motion": "That the Bill be now read a third time and do pass.",
               "rollCall": 395
             },
             "council-1191-1": {
@@ -9297,9 +9324,9 @@
               "chamber": "council",
               "sittingOn": "2025-11-18",
               "page": 1288,
-              "stage": "second-reading",
+              "stage": "third-reading",
               "outcome": "agreed",
-              "motion": "That the Bill be now read a second time",
+              "motion": "That the Bill be now read a third time and do pass.",
               "rollCall": 416
             },
             "council-1299-1": {
@@ -9440,9 +9467,9 @@
               "chamber": "council",
               "sittingOn": "2025-12-02",
               "page": 1328,
-              "stage": "procedure",
+              "stage": "third-reading",
               "outcome": "agreed",
-              "motion": "That the sitting be extended",
+              "motion": "That the Bill be now read a third time and do pass.",
               "rollCall": 424
             },
             "council-1337-1": {
@@ -9566,9 +9593,9 @@
               "chamber": "council",
               "sittingOn": "2025-12-09",
               "page": 1402,
-              "stage": "second-reading",
+              "stage": "procedure",
               "outcome": "negatived",
-              "motion": "That the Bill be now read a second time",
+              "motion": "That a select committee of six members be appointed to inquire into, consider and report on the Planning Amendment (Better Decisions Made Faster) Bill 2025 by 31 March 2026.",
               "rollCall": 431
             },
             "council-1402-2": {
@@ -10033,9 +10060,9 @@
               "chamber": "council",
               "sittingOn": "2026-06-04",
               "page": 1620,
-              "stage": "procedure",
+              "stage": "third-reading",
               "outcome": "agreed",
-              "motion": "That the sitting be extended",
+              "motion": "That the Bill be now read a third time and do pass.",
               "rollCall": 463
             },
             "council-1623-1": {
@@ -10096,9 +10123,9 @@
               "chamber": "council",
               "sittingOn": "2026-06-18",
               "page": 1642,
-              "stage": "procedure",
+              "stage": "third-reading",
               "outcome": "agreed",
-              "motion": "That the sitting be extended",
+              "motion": "That the Bill be now read a third time and do pass.",
               "rollCall": 470
             },
             "council-1646-1": {
@@ -10330,9 +10357,9 @@
               "chamber": "council",
               "sittingOn": "2026-08-14",
               "page": 1733,
-              "stage": "procedure",
+              "stage": "third-reading",
               "outcome": "agreed",
-              "motion": "That the sitting be extended",
+              "motion": "That the Bill be now read a third time and do pass.",
               "rollCall": 483
             },
             "council-1735-1": {
@@ -10744,18 +10771,18 @@
               "chamber": "council",
               "sittingOn": "2026-09-08",
               "page": 1886,
-              "stage": "second-reading",
+              "stage": "third-reading",
               "outcome": "agreed",
-              "motion": "That the Bill be now read a second time",
+              "motion": "That the Bill be now read a third time and do pass.",
               "rollCall": 518
             },
             "council-1898-1": {
               "chamber": "council",
               "sittingOn": "2026-09-10",
               "page": 1898,
-              "stage": "second-reading",
+              "stage": "third-reading",
               "outcome": "agreed",
-              "motion": "That the Bill be now read a second time",
+              "motion": "That the Bill be now read a third time and do pass.",
               "rollCall": 519
             },
             "council-1901-1": {
@@ -10881,7 +10908,7 @@
               "page": 1936,
               "stage": "third-reading",
               "outcome": "agreed",
-              "motion": "That it be an instruction to the Committee that they have the power to consider amendments and New Clauses to amend",
+              "motion": "That the Bill be now read a third time and do pass.",
               "rollCall": 528
             },
             "council-1954-1": {
@@ -13049,6 +13076,18 @@
             {
               "ayes": [4, 11, 26, 29, 38, 41, 44, 57, 84, 90, 94, 105, 107, 108, 130, 133],
               "noes": [1, 3, 37, 43, 45, 46, 47, 50, 52, 58, 66, 72, 74, 87, 103, 111, 117, 118, 119, 120, 129]
+            },
+            {
+              "ayes": [2, 6, 7, 9, 10, 16, 18, 20, 21, 22, 24, 25, 31, 33, 36, 40, 42, 48, 49, 51, 60, 62, 63, 64, 65, 67, 71, 73, 75, 77, 79, 80, 81, 85, 86, 89, 91, 92, 93, 95, 97, 98, 99, 100, 101, 110, 116, 121, 122, 123, 128, 131, 134],
+              "noes": [5, 12, 13, 14, 17, 19, 23, 28, 30, 35, 53, 54, 56, 61, 69, 70, 78, 83, 88, 102, 106, 109, 112, 113, 124, 125, 132]
+            },
+            {
+              "ayes": [2, 6, 7, 9, 10, 16, 18, 20, 22, 24, 25, 31, 32, 33, 36, 40, 42, 48, 49, 51, 59, 60, 62, 63, 64, 65, 67, 68, 71, 73, 75, 79, 80, 81, 85, 86, 89, 91, 92, 93, 95, 97, 98, 99, 100, 101, 110, 116, 121, 122, 123, 128, 131],
+              "noes": [5, 12, 13, 14, 15, 17, 19, 23, 28, 30, 35, 53, 54, 56, 61, 69, 70, 78, 83, 96, 102, 104, 106, 109, 113, 124, 125, 132]
+            },
+            {
+              "ayes": [2, 6, 7, 9, 10, 16, 18, 20, 22, 31, 32, 33, 34, 36, 39, 40, 42, 48, 49, 51, 59, 60, 62, 63, 65, 67, 68, 71, 73, 75, 77, 79, 80, 81, 85, 86, 89, 93, 95, 97, 98, 99, 100, 101, 116, 121, 122, 123, 127, 128, 131],
+              "noes": [5, 8, 13, 14, 15, 17, 19, 23, 28, 30, 35, 53, 54, 56, 61, 69, 70, 78, 83, 88, 96, 102, 104, 106, 109, 124, 132, 134]
             }
           ]
         }
