@@ -1,0 +1,63 @@
+import { buildDistrictSeatMap } from '../../../data/district-seat-map';
+import { victoria2022SeatHistory } from '../../../data/seat-history';
+import provisional from '../../../data/seat-history/victoria-2026-provisional.json';
+import DistrictMapSnapshots from './DistrictMapSnapshots';
+
+const victorianSeatPalette = {
+  labor: { label: 'Labor', colour: '#c22430' },
+  liberal: { label: 'Liberal', colour: '#2364b3' },
+  nationals: { label: 'Nationals', colour: '#167583' },
+  greens: { label: 'Greens', colour: '#0b882f' },
+  independent: { label: 'Independent', colour: '#8052ab' },
+  'one-nation-victoria': { label: 'One Nation', colour: '#cc5b09' },
+  pending: { label: 'In doubt', colour: '#858b96' },
+} as const;
+
+const lastParliamentDay = new Date(victoria2022SeatHistory.parliamentExpiredOn);
+lastParliamentDay.setUTCDate(lastParliamentDay.getUTCDate() - 1);
+const seatSnapshotDate = lastParliamentDay.toISOString().slice(0, 10);
+const beforeElection = buildDistrictSeatMap({
+  history: victoria2022SeatHistory,
+  on: seatSnapshotDate,
+  chamber: 'assembly',
+  palette: victorianSeatPalette,
+});
+
+const provisionalSnapshot = buildDistrictSeatMap({
+  history: provisional,
+  on: provisional.asOf.slice(0, 10),
+  chamber: 'assembly',
+  palette: victorianSeatPalette,
+});
+
+const provisionalSeats = Object.fromEntries(Object.values(provisional.seats).map(seat => {
+  const mapped = provisionalSnapshot.seats[seat.electorate];
+  const leader = 'leadingCandidate' in seat ? seat.leadingCandidate : undefined;
+  const leadingParty = leader && provisional.parties[leader.partyId as keyof typeof provisional.parties];
+  const detail = seat.elected
+    ? `Projected winner: ${mapped.member} · ${mapped.label}`
+    : leader ? `In doubt · ${leader.member} (${leadingParty}) ahead` : 'In doubt';
+
+  return [seat.electorate, { ...mapped, detail }];
+}));
+
+export default function VictorianElectionMaps() {
+  const snapshotDate = new Intl.DateTimeFormat('en-AU', { dateStyle: 'long', timeZone: 'UTC' })
+    .format(new Date(seatSnapshotDate));
+  const provisionalDate = new Intl.DateTimeFormat('en-AU', {
+    day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit',
+    timeZone: 'Australia/Melbourne', timeZoneName: 'short',
+  }).format(new Date(provisional.asOf));
+
+  return (
+    <DistrictMapSnapshots
+      before={beforeElection}
+      provisional={{ ...provisionalSnapshot, seats: provisionalSeats }}
+      beforeDescription={<>Colours show who held each district on <time dateTime={seatSnapshotDate}>{snapshotDate}</time>,
+        the day before the <a href={victoria2022SeatHistory.sources['parliament-expiry']}>60th Parliament expired</a>.</>}
+      provisionalDescription={<>Colours show <a href={provisional.sources['abc-projections']}>ABC News projections</a> as of{' '}
+        <time dateTime={provisional.asOf}>{provisionalDate}</time>. Grey districts are in doubt.{' '}
+        <a href={provisional.sources['vec-district-results']}>Official count from the Victorian Electoral Commission</a>.</>}
+    />
+  );
+}
