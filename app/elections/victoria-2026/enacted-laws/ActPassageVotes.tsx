@@ -1,5 +1,6 @@
 import { getLegislativeVoteElection, getLegislativeVoteSource } from '../../../../data/legislative-votes';
 import { getSeatHoldings, victoria2022SeatHistory } from '../../../../data/seat-history';
+import VictorianElectionMaps from '../VictorianElectionMaps';
 import styles from './enacted-laws.module.css';
 
 const chambers = [
@@ -72,6 +73,13 @@ export default function ActPassageVotes({ actId }: { actId: string }) {
           “No recorded vote” counts occupied seats on the sitting date whose members had no vote on the roll call.
           Absences and abstentions are unknown.
         </p>
+      )}
+      {hasRecordedDivision && (
+        <section aria-labelledby="act-district-maps">
+          <h3 id="act-district-maps">Electoral district maps</h3>
+          <p>The maps show party representation around the 2026 state election. The bill’s passage votes are listed above.</p>
+          <VictorianElectionMaps />
+        </section>
       )}
     </section>
   );
