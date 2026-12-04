@@ -5,6 +5,7 @@ import memberRows from './legislative-votes/members.json';
 import rollCallRows from './legislative-votes/roll_calls.json';
 import sourceRows from './legislative-votes/sources.json';
 import termRows from './legislative-votes/terms.json';
+import ministryData from './legislative-ministries.json';
 
 type ChamberId = string;
 type Vote = 'aye' | 'no';
@@ -43,6 +44,7 @@ interface ActVotes {
 }
 
 export interface LegislativeVoteElection {
+  termId: string;
   parliamentNumber: number;
   checkedOn: string;
   legislationPath: string;
@@ -56,6 +58,12 @@ export interface LegislativeVoteElection {
 
 const terms = new Map(termRows.map(term => [term.term_id, term]));
 const electionCache = new Map<string, LegislativeVoteElection>();
+const ministryChanges: Readonly<Record<string, readonly {
+  on: string;
+  add: readonly string[];
+  remove: readonly string[];
+  source: string;
+}[]>> = ministryData;
 
 function joinElection(term: (typeof termRows)[number]): LegislativeVoteElection {
   const belongsToTerm = (row: { term_id: string }) => row.term_id === term.term_id;
@@ -110,6 +118,7 @@ function joinElection(term: (typeof termRows)[number]): LegislativeVoteElection 
   }
 
   return {
+    termId: term.term_id,
     parliamentNumber: term.parliament_number,
     checkedOn: term.checked_on,
     legislationPath: term.legislation_path,
@@ -138,6 +147,20 @@ export function getLegislativeVoteElection(jurisdiction: string, electionOn: str
 export function getLegislativeVoteSource(election: LegislativeVoteElection, chamber: ChamberId, page: number) {
   const source = election.sources[chamber];
   return source?.url ? `${source.url}#page=${page}` : undefined;
+}
+
+export function getLegislativeMinistry(election: LegislativeVoteElection, sittingOn: string) {
+  const memberIds = new Set<string>();
+  let source: string | undefined;
+
+  for (const change of ministryChanges[election.termId] ?? []) {
+    if (change.on > sittingOn) break;
+    for (const id of change.remove) memberIds.delete(id);
+    for (const id of change.add) memberIds.add(id);
+    source = change.source;
+  }
+
+  return { memberIds, source };
 }
 
 /** Returns only the member's recorded votes, optionally restricted to one Act. */

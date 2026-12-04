@@ -1,6 +1,5 @@
-import { getLegislativeVoteElection, getLegislativeVoteSource } from '../../../../data/legislative-votes';
+import { getLegislativeMinistry, getLegislativeVoteElection, getLegislativeVoteSource } from '../../../../data/legislative-votes';
 import { getSeatHoldings, victoria2022SeatHistory } from '../../../../data/seat-history';
-import { getVictorianMinistry } from '../../../../data/victorian-ministry-2022-2026';
 import VictorianElectionMaps from '../VictorianElectionMaps';
 import styles from './enacted-laws.module.css';
 
@@ -44,7 +43,7 @@ export default function ActPassageVotes({ actId }: { actId: string }) {
                   const { ayes, noes } = election.rollCalls[division.rollCall];
                   const occupiedSeats = getSeatHoldings(victoria2022SeatHistory, division.sittingOn)
                     .filter(seat => seat.chamber === id && seat.status === 'occupied').length;
-                  const ministry = getVictorianMinistry(division.sittingOn);
+                  const ministry = getLegislativeMinistry(election, division.sittingOn);
                   const ministers = election.members.filter(member => member.chamber === id && ministry.memberIds.has(member.id));
                   const withoutRecordedVote = occupiedSeats - ayes.length - noes.length;
                   return (
