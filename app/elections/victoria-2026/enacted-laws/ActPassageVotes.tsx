@@ -76,9 +76,8 @@ export default function ActPassageVotes({ actId }: { actId: string }) {
       )}
       {hasRecordedDivision && (
         <section aria-labelledby="act-district-maps">
-          <h3 id="act-district-maps">Electoral district maps</h3>
-          <p>The maps show party representation around the 2026 state election. The bill’s passage votes are listed above.</p>
-          <VictorianElectionMaps />
+          <h3 id="act-district-maps">Electoral districts before the 2026 election</h3>
+          <VictorianElectionMaps showResultsSwitch={false} />
         </section>
       )}
     </section>
