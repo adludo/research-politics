@@ -41,23 +41,25 @@ const provisionalSeats = Object.fromEntries(Object.values(provisional.seats).map
   return [seat.electorate, { ...mapped, detail }];
 }));
 
-export default function VictorianElectionMaps() {
-  const snapshotDate = new Intl.DateTimeFormat('en-AU', { dateStyle: 'long', timeZone: 'UTC' })
-    .format(new Date(seatSnapshotDate));
-  const provisionalDate = new Intl.DateTimeFormat('en-AU', {
-    day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit',
-    timeZone: 'Australia/Melbourne', timeZoneName: 'short',
-  }).format(new Date(provisional.asOf));
+const snapshotDate = new Intl.DateTimeFormat('en-AU', { dateStyle: 'long', timeZone: 'UTC' })
+  .format(new Date(seatSnapshotDate));
+const provisionalDate = new Intl.DateTimeFormat('en-AU', {
+  day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit',
+  timeZone: 'Australia/Melbourne', timeZoneName: 'short',
+}).format(new Date(provisional.asOf));
 
+export default function VictorianElectionMaps({ showResultsSwitch = true }: { showResultsSwitch?: boolean }) {
   return (
     <DistrictMapSnapshots
       before={beforeElection}
-      provisional={{ ...provisionalSnapshot, seats: provisionalSeats }}
       beforeDescription={<>Colours show who held each district on <time dateTime={seatSnapshotDate}>{snapshotDate}</time>,
         the day before the <a href={victoria2022SeatHistory.sources['parliament-expiry']}>60th Parliament expired</a>.</>}
-      provisionalDescription={<>Colours show <a href={provisional.sources['abc-projections']}>ABC News projections</a> as of{' '}
-        <time dateTime={provisional.asOf}>{provisionalDate}</time>. Grey districts are in doubt.{' '}
-        <a href={provisional.sources['vec-district-results']}>Official count from the Victorian Electoral Commission</a>.</>}
+      provisional={showResultsSwitch ? {
+        snapshot: { ...provisionalSnapshot, seats: provisionalSeats },
+        description: <>Colours show <a href={provisional.sources['abc-projections']}>ABC News projections</a> as of{' '}
+          <time dateTime={provisional.asOf}>{provisionalDate}</time>. Grey districts are in doubt.{' '}
+          <a href={provisional.sources['vec-district-results']}>Official count from the Victorian Electoral Commission</a>.</>,
+      } : undefined}
     />
   );
 }

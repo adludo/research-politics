@@ -29,18 +29,21 @@ function SnapshotToggle({ mapName, showProvisional, onChange }: {
   );
 }
 
-export default function DistrictMapSnapshots({ before, provisional, beforeDescription, provisionalDescription }: {
+export default function DistrictMapSnapshots({ before, beforeDescription, provisional }: {
   before: DistrictSeatMap;
-  provisional: DistrictSeatMap;
   beforeDescription: ReactNode;
-  provisionalDescription: ReactNode;
+  provisional?: { snapshot: DistrictSeatMap; description: ReactNode };
 }) {
   const [showProvisional, setShowProvisional] = useState(false);
-  const snapshot = showProvisional ? provisional : before;
+  const activeProvisional = showProvisional ? provisional : undefined;
+  const snapshot = activeProvisional?.snapshot ?? before;
+  const renderControls = provisional && ((mapName: string) => (
+    <SnapshotToggle mapName={mapName} showProvisional={showProvisional} onChange={setShowProvisional} />
+  ));
 
   return (
     <DistrictMapSelectionProvider>
-      <p aria-live="polite">{showProvisional ? provisionalDescription : beforeDescription}</p>
+      <p aria-live={provisional ? 'polite' : undefined}>{activeProvisional?.description ?? beforeDescription}</p>
       <ul className={styles.seatLegend} aria-label="District party colours">
         {snapshot.legend.map(({ label, colour }) => (
           <li key={label}>
@@ -52,9 +55,7 @@ export default function DistrictMapSnapshots({ before, provisional, beforeDescri
       <figure className={styles.electoralMap}>
         <ElectoralDistrictMaps
           seats={snapshot.seats}
-          renderControls={mapName => (
-            <SnapshotToggle mapName={mapName} showProvisional={showProvisional} onChange={setShowProvisional} />
-          )}
+          renderControls={renderControls}
         />
         <figcaption>
           Boundaries adapted from the Victorian Electoral Commission’s{' '}
@@ -66,7 +67,7 @@ export default function DistrictMapSnapshots({ before, provisional, beforeDescri
         <DistrictTileMap
           districts={victorianDistrictTiles}
           seats={snapshot.seats}
-          controls={<SnapshotToggle mapName="District tile" showProvisional={showProvisional} onChange={setShowProvisional} />}
+          controls={renderControls?.('District tile')}
         />
         <figcaption>
           Each square represents one Legislative Assembly district. Tile positions are approximate.
