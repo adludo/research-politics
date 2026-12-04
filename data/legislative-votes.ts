@@ -1,4 +1,10 @@
-import voteData from './legislative-votes.json';
+import actDivisionRows from './legislative-votes/act_divisions.json';
+import passageRows from './legislative-votes/act_passages.json';
+import divisionRows from './legislative-votes/divisions.json';
+import memberRows from './legislative-votes/members.json';
+import rollCallRows from './legislative-votes/roll_calls.json';
+import sourceRows from './legislative-votes/sources.json';
+import termRows from './legislative-votes/terms.json';
 
 type ChamberId = string;
 type Vote = 'aye' | 'no';
@@ -23,13 +29,12 @@ interface LegislativeDivision extends ProceedingsReference {
   stage: string;
   outcome: string;
   motion?: string;
-  rollCall: number;
+  rollCall: string;
 }
 
 interface RollCall {
-  // Zero-based positions in this election's members array.
-  ayes: readonly number[];
-  noes: readonly number[];
+  ayes: readonly string[];
+  noes: readonly string[];
 }
 
 interface ActVotes {
@@ -46,15 +51,88 @@ export interface LegislativeVoteElection {
   members: readonly LegislativeMember[];
   acts: Readonly<Record<string, ActVotes>>;
   divisions: Readonly<Record<string, LegislativeDivision>>;
-  rollCalls: readonly RollCall[];
+  rollCalls: Readonly<Record<string, RollCall>>;
 }
 
-const jurisdictions: Readonly<Record<string, {
-  elections: Readonly<Record<string, LegislativeVoteElection>>;
-}>> = voteData.jurisdictions;
+const terms = new Map(termRows.map(term => [term.term_id, term]));
+const electionCache = new Map<string, LegislativeVoteElection>();
+
+function joinElection(term: (typeof termRows)[number]): LegislativeVoteElection {
+  const belongsToTerm = (row: { term_id: string }) => row.term_id === term.term_id;
+
+  const sources = Object.fromEntries(sourceRows.filter(belongsToTerm).map(({ term_id, source_id, ...source }) => [
+    source_id, source,
+  ]));
+  const termMembers = memberRows.filter(belongsToTerm);
+  const members = termMembers.map(({ member_id, name, chamber }) => ({
+    id: member_id, name, chamber,
+  }));
+  const memberIds = new Map(termMembers.map(row => [row.member_key, row.member_id]));
+  const memberIdForKey = (key: number) => {
+    const id = memberIds.get(key);
+    if (id === undefined) throw new Error(`Unknown legislative member key ${key} in ${term.term_id}`);
+    return id;
+  };
+  const divisions: Record<string, LegislativeDivision> = Object.fromEntries(
+    divisionRows.filter(belongsToTerm).map(row => [row.division_id, {
+      chamber: row.chamber,
+      sittingOn: row.sitting_on,
+      page: row.page,
+      stage: row.stage,
+      outcome: row.outcome,
+      ...(row.motion === undefined ? {} : { motion: row.motion }),
+      rollCall: row.roll_call_id,
+    }]),
+  );
+
+  const rollCalls = Object.fromEntries(
+    rollCallRows.filter(belongsToTerm).map(row => [row.roll_call_id, {
+      ayes: row.ayes.map(memberIdForKey),
+      noes: row.noes.map(memberIdForKey),
+    }]),
+  );
+
+  const acts = new Map<string, {
+    passage: Record<ChamberId, ProceedingsReference & { divisionIds: string[] }>;
+    divisionIds: string[];
+  }>();
+  for (const row of passageRows.filter(belongsToTerm)) {
+    const act = acts.get(row.act_id) ?? { passage: {}, divisionIds: [] };
+    act.passage[row.chamber] = { sittingOn: row.sitting_on, page: row.page, divisionIds: [] };
+    acts.set(row.act_id, act);
+  }
+  for (const row of actDivisionRows.filter(belongsToTerm).sort((left, right) => left.position - right.position)) {
+    const act = acts.get(row.act_id);
+    act.divisionIds.push(row.division_id);
+    if (row.is_passage) {
+      act.passage[divisions[row.division_id].chamber].divisionIds.push(row.division_id);
+    }
+  }
+
+  return {
+    parliamentNumber: term.parliament_number,
+    checkedOn: term.checked_on,
+    legislationPath: term.legislation_path,
+    notes: term.notes,
+    sources,
+    members,
+    acts: Object.fromEntries(acts),
+    divisions,
+    rollCalls,
+  };
+}
 
 export function getLegislativeVoteElection(jurisdiction: string, electionOn: string): LegislativeVoteElection | undefined {
-  return jurisdictions[jurisdiction]?.elections[electionOn];
+  const key = `${jurisdiction}:${electionOn}`;
+  const term = terms.get(key);
+  if (!term) return undefined;
+
+  const cached = electionCache.get(key);
+  if (cached) return cached;
+
+  const election = joinElection(term);
+  electionCache.set(key, election);
+  return election;
 }
 
 export function getLegislativeVoteSource(election: LegislativeVoteElection, chamber: ChamberId, page: number) {
@@ -64,8 +142,7 @@ export function getLegislativeVoteSource(election: LegislativeVoteElection, cham
 
 /** Returns only the member's recorded votes, optionally restricted to one Act. */
 export function getMemberLegislativeVotes(election: LegislativeVoteElection, memberId: string, actId?: string) {
-  const ordinal = election.members.findIndex(member => member.id === memberId);
-  if (ordinal < 0) return [];
+  if (!election.members.some(member => member.id === memberId)) return [];
 
   const voteRecords: { actId: string; divisionId: string; vote: Vote; division: LegislativeDivision }[] = [];
   const actIds = actId === undefined ? Object.keys(election.acts) : [actId];
@@ -74,7 +151,7 @@ export function getMemberLegislativeVotes(election: LegislativeVoteElection, mem
     for (const divisionId of election.acts[id]?.divisionIds ?? []) {
       const division = election.divisions[divisionId];
       const { ayes, noes } = election.rollCalls[division.rollCall];
-      const vote = ayes.includes(ordinal) ? 'aye' : noes.includes(ordinal) ? 'no' : null;
+      const vote = ayes.includes(memberId) ? 'aye' : noes.includes(memberId) ? 'no' : null;
       if (vote) voteRecords.push({ actId: id, divisionId, vote, division });
     }
   }
