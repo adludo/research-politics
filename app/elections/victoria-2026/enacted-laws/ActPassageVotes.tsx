@@ -1,6 +1,6 @@
 import { getLegislativeMinistry, getLegislativeVoteElection, getLegislativeVoteSource } from '../../../../data/legislative-votes';
 import { getSeatHoldings, victoria2022SeatHistory } from '../../../../data/seat-history';
-import { victorianDistrictTiles } from '../../../../data/victorian-district-tiles';
+import { districtCodeAnchor, victorianDistrictTiles } from '../../../../data/victorian-district-tiles';
 import VictorianElectionMaps from '../VictorianElectionMaps';
 import styles from './enacted-laws.module.css';
 
@@ -78,7 +78,8 @@ export default function ActPassageVotes({ actId }: { actId: string }) {
                             return (
                               <div key={memberId}>
                                 <dt>
-                                  {name}{code && <> <abbr className={styles.seatCode} title={electorate}>{code}</abbr></>}
+                                  {name}{code && <> <a className={styles.seatCode} href={`#${districtCodeAnchor(code)}`}
+                                    aria-label={`${code} · ${electorate} in the district name key`}>{code}</a></>}
                                   {ministry.memberIds.has(memberId) && <> <small>· Minister</small></>}
                                 </dt>
                                 <dd className={aye ? styles.voteAye : styles.voteNo}>{aye ? 'Aye' : 'No'}</dd>

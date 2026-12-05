@@ -4,6 +4,7 @@ import { useId, useLayoutEffect, useRef, type CSSProperties, type ReactNode } fr
 import type { DistrictTile } from '../../data/victorian-district-tiles';
 import type { DistrictSeat } from '../../data/district-seat-map';
 import AnchoredDetailPanel from './AnchoredDetailPanel';
+import DistrictCodeKey from './DistrictCodeKey';
 import DistrictSeatDetails from './DistrictSeatDetails';
 import { useDistrictMapSelection } from './DistrictMapSelection';
 import styles from './district-tile-map.module.css';
@@ -36,7 +37,6 @@ export default function DistrictTileMap({ districts, seats, controls }: {
     return () => observer.disconnect();
   }, [selection]);
 
-  const districtKey = [...districts].sort((a, b) => a.name.localeCompare(b.name));
   const columns = Math.max(...districts.map(district => district.column));
 
   const rows = Math.max(...districts.map(district => district.row));
@@ -102,17 +102,7 @@ export default function DistrictTileMap({ districts, seats, controls }: {
           Melbourne’s inner suburbs and nearby districts shown in the detail map
         </p>
       )}
-      <details className={styles.key}>
-        <summary>District name key</summary>
-        <dl>
-          {districtKey.map(({ code, name }) => (
-            <div key={code}>
-              <dt>{code}</dt>
-              <dd>{name}</dd>
-            </div>
-          ))}
-        </dl>
-      </details>
+      <DistrictCodeKey districts={districts} />
       {selection && (
         <AnchoredDetailPanel
           id={panelId}
