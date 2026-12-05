@@ -1,5 +1,6 @@
 import { getLegislativeMinistry, getLegislativeVoteElection, getLegislativeVoteSource } from '../../../../data/legislative-votes';
 import { getSeatHoldings, victoria2022SeatHistory } from '../../../../data/seat-history';
+import { victorianDistrictTiles } from '../../../../data/victorian-district-tiles';
 import VictorianElectionMaps from '../VictorianElectionMaps';
 import styles from './enacted-laws.module.css';
 
@@ -20,6 +21,7 @@ const surname = (name: string) => name.match(/(?:\bde\s+)?\S+$/i)?.[0] ?? name;
 const membersBySurname = [...(election?.members ?? [])].sort((left, right) =>
   nameOrder.compare(surname(left.name), surname(right.name)) || nameOrder.compare(left.name, right.name),
 );
+const districtCodes = new Map(victorianDistrictTiles.map(({ name, code }) => [name, code]));
 
 export default function ActPassageVotes({ actId }: { actId: string }) {
   const record = election?.acts[actId];
@@ -47,12 +49,15 @@ export default function ActPassageVotes({ actId }: { actId: string }) {
                   const division = election.divisions[divisionId];
                   const { ayes, noes } = election.rollCalls[division.rollCall];
                   const occupiedSeats = getSeatHoldings(victoria2022SeatHistory, division.sittingOn)
-                    .filter(seat => seat.chamber === id && seat.status === 'occupied').length;
+                    .filter(seat => seat.chamber === id && seat.holder);
+                  const electorates = new Map(occupiedSeats.map(({ holder, electorate }) => [
+                    holder!.member.toLowerCase(), electorate,
+                  ]));
                   const ministry = getLegislativeMinistry(election, division.sittingOn);
                   const ayeIds = new Set(ayes);
                   const noIds = new Set(noes);
                   const voters = membersBySurname.filter(member => ayeIds.has(member.id) || noIds.has(member.id));
-                  const withoutRecordedVote = occupiedSeats - ayes.length - noes.length;
+                  const withoutRecordedVote = occupiedSeats.length - ayes.length - noes.length;
                   return (
                     <li key={divisionId}>
                       <a href={getLegislativeVoteSource(election, id, division.page)}>
@@ -66,12 +71,20 @@ export default function ActPassageVotes({ actId }: { actId: string }) {
                       <details className={styles.memberVotes}>
                         <summary>How members voted</summary>
                         <dl className={styles.memberVoteList}>
-                          {voters.map(({ id: memberId, name }) => (
-                            <div key={memberId}>
-                              <dt>{name}{ministry.memberIds.has(memberId) && <> <small>· Minister</small></>}</dt>
-                              <dd>{ayeIds.has(memberId) ? 'Aye' : 'No'}</dd>
-                            </div>
-                          ))}
+                          {voters.map(({ id: memberId, name }) => {
+                            const electorate = electorates.get(name.toLowerCase());
+                            const code = id === 'assembly' && electorate ? districtCodes.get(electorate) : undefined;
+                            const aye = ayeIds.has(memberId);
+                            return (
+                              <div key={memberId}>
+                                <dt>
+                                  {name}{code && <> <abbr className={styles.seatCode} title={electorate}>{code}</abbr></>}
+                                  {ministry.memberIds.has(memberId) && <> <small>· Minister</small></>}
+                                </dt>
+                                <dd className={aye ? styles.voteAye : styles.voteNo}>{aye ? 'Aye' : 'No'}</dd>
+                              </div>
+                            );
+                          })}
                         </dl>
                         {ministry.source && <a href={ministry.source}>Ministry record</a>}
                       </details>
