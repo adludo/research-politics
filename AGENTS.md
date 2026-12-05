@@ -46,6 +46,10 @@ See [.agents/skills/verify-wiki-page/SKILL.md](.agents/skills/verify-wiki-page/S
 
 Use the separate [enacted-law vote verifier](.agents/skills/verify-enacted-law-votes/SKILL.md) only when the user explicitly asks for an enacted-law vote audit. It checks individual roll calls and displayed vote totals against official proceedings and returns conflicts and evidence gaps without changing the repository. Normal editorial checks remain the author's responsibility.
 
+## On-demand repository efficiency review
+
+Use the [repository efficiency reviewer](.codex/agents/repository-efficiency-reviewer.toml) only when explicitly asked to review the repository for scalability, efficiency or unnecessary code. If native custom roles are unavailable but delegation is supported, pass the role instructions and the user's scope to one subagent. Its only writable project file is `REPOSITORY-OPTIMISATIONS.md`, which it creates on the first requested review. Review its findings before reporting them. Installing the agent does not start a review.
+
 ## Before completing an editorial change
 
 - Review every important party claim for a supporting citation, accurate attribution, current context and impartial wording. Follow the citations again to confirm they support the final wording.
