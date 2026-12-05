@@ -7,12 +7,3 @@
 .voteCounts { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-block: .4rem 0; }
 .voteCounts dt { color: var(--muted); font-size: .875rem; }
 .voteCounts dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
-
-.memberVotes { margin-block-start: .6rem; }
-.memberVotes summary { cursor: pointer; font-weight: 600; }
-.memberVoteList > div { display: flex; flex-wrap: wrap; gap: .25rem 1rem; justify-content: space-between; max-width: 32rem; }
-.memberVoteList dd { margin: 0; }
-.seatCode { color: var(--muted); font-size: .85em; font-weight: 650; }
-.memberVoteList dd:is(.voteAye, .voteNo) { padding-inline: .6em; border-radius: .4em; font-weight: 650; }
-.voteAye { color: #175538; background: #edf7ef; }
-.voteNo { color: #902e36; background: #fceff0; }
