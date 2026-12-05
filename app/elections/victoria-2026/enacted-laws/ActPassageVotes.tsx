@@ -1,6 +1,7 @@
 import { getLegislativeVoteElection, getLegislativeVoteSource } from '../../../../data/legislative-votes';
 import { getSeatHoldings, victoria2022SeatHistory } from '../../../../data/seat-history';
-import VictorianElectionMaps from '../VictorianElectionMaps';
+import DistrictCodeKey from '../../../../components/ui/DistrictCodeKey';
+import { victorianDistrictTiles } from '../../../../data/victorian-district-tiles';
 import MemberRollCall from './MemberRollCall';
 import styles from './enacted-laws.module.css';
 
@@ -80,12 +81,7 @@ export default function ActPassageVotes({ actId }: { actId: string }) {
           Absences and abstentions are unknown.
         </p>
       )}
-      {hasRecordedDivision && (
-        <section aria-labelledby="act-district-maps">
-          <h3 id="act-district-maps">Electoral districts before the 2026 election</h3>
-          <VictorianElectionMaps showResultsSwitch={false} />
-        </section>
-      )}
+      {!!record?.passage.assembly?.divisionIds.length && <DistrictCodeKey districts={victorianDistrictTiles} />}
     </section>
   );
 }
