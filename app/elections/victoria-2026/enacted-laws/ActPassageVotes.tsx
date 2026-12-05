@@ -22,16 +22,6 @@ const membersBySurname = [...(election?.members ?? [])].sort((left, right) =>
   nameOrder.compare(surname(left.name), surname(right.name)) || nameOrder.compare(left.name, right.name),
 );
 const districtCodes = new Map(victorianDistrictTiles.map(({ name, code }) => [name, code]));
-const regionCodes: Readonly<Record<string, string>> = {
-  'Eastern Victoria': 'EVR',
-  'North-Eastern Metropolitan': 'NEM',
-  'Northern Metropolitan': 'NMR',
-  'Northern Victoria': 'NVR',
-  'South-Eastern Metropolitan': 'SEM',
-  'Southern Metropolitan': 'SMR',
-  'Western Metropolitan': 'WMR',
-  'Western Victoria': 'WVR',
-};
 
 export default function ActPassageVotes({ actId }: { actId: string }) {
   const record = election?.acts[actId];
@@ -83,7 +73,7 @@ export default function ActPassageVotes({ actId }: { actId: string }) {
                         <dl className={styles.memberVoteList}>
                           {voters.map(({ id: memberId, name }) => {
                             const electorate = electorates.get(name.toLowerCase());
-                            const code = electorate && (id === 'assembly' ? districtCodes.get(electorate) : regionCodes[electorate]);
+                            const code = id === 'assembly' && electorate ? districtCodes.get(electorate) : undefined;
                             const aye = ayeIds.has(memberId);
                             return (
                               <div key={memberId}>
