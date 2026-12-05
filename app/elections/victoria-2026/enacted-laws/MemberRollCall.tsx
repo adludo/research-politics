@@ -2,6 +2,7 @@ import { getLegislativeMinistry, type LegislativeVoteElection } from '../../../.
 import { victoria2022SeatHistory, type SeatHolding } from '../../../../data/seat-history';
 import { districtCodeAnchor, victorianDistrictTiles } from '../../../../data/victorian-district-tiles';
 import { victorianSeatPalette } from '../victorian-seat-palette';
+import MemberVoteList, { type MemberVote } from './MemberVoteList';
 import styles from './member-roll-call.module.css';
 
 const nameOrder = new Intl.Collator('en-AU', { sensitivity: 'base' });
@@ -39,15 +40,6 @@ const partyCodes: Readonly<Record<string, string>> = {
   'family-first-victoria': 'FFV',
 } satisfies Record<keyof typeof victoria2022SeatHistory.parties, string>;
 
-function PartyCode({ id }: { id: string }) {
-  return (
-    <span className={styles.party}>
-      <span className={styles.partyColour} style={{ backgroundColor: partyColours[id] }} aria-hidden="true" />
-      <abbr title={partyNames[id]}>{partyCodes[id]}</abbr>
-    </span>
-  );
-}
-
 export default function MemberRollCall({ election, division, seats }: {
   election: LegislativeVoteElection;
   division: LegislativeVoteElection['divisions'][string];
@@ -57,52 +49,33 @@ export default function MemberRollCall({ election, division, seats }: {
   const ayeIds = new Set(ayes);
   const noIds = new Set(noes);
   const seatsByMember = new Map(seats.flatMap(seat => seat.holder ? [[seat.holder.member.toLowerCase(), seat] as const] : []));
+  const ministry = getLegislativeMinistry(election, division.sittingOn);
   const voters = election.members.filter(member => ayeIds.has(member.id) || noIds.has(member.id))
     .sort((left, right) =>
       nameOrder.compare(surname(left.name), surname(right.name)) || nameOrder.compare(left.name, right.name))
-    .map(member => ({ ...member, seat: seatsByMember.get(member.name.toLowerCase()) }));
-  const represented = new Set(voters.map(({ seat }) => seat?.holder?.partyId));
-  const partyKey = Object.keys(partyCodes).filter(id => represented.has(id))
-    .sort((left, right) => nameOrder.compare(partyCodes[left], partyCodes[right]));
-  const ministry = getLegislativeMinistry(election, division.sittingOn);
+    .map(({ id, name }): MemberVote => {
+      const seat = seatsByMember.get(name.toLowerCase());
+      const electorate = seat?.electorate;
+      const code = division.chamber === 'assembly' && electorate ? districtCodes.get(electorate) : undefined;
+      const partyId = seat?.holder?.partyId;
+      return {
+        id,
+        name,
+        vote: ayeIds.has(id) ? 'Aye' : 'No',
+        district: code ? { code, name: electorate, href: `#${districtCodeAnchor(code)}` } : undefined,
+        partyId: partyId && partyCodes[partyId] ? partyId : undefined,
+        isMinister: ministry.memberIds.has(id),
+      };
+    });
+  const represented = new Set(voters.map(({ partyId }) => partyId));
+  const parties = Object.keys(partyCodes).filter(id => represented.has(id))
+    .sort((left, right) => nameOrder.compare(partyCodes[left], partyCodes[right]))
+    .map(id => ({ id, code: partyCodes[id], name: partyNames[id], colour: partyColours[id] }));
 
   return (
     <details className={styles.memberVotes}>
       <summary>How members voted</summary>
-      <div className={partyKey.length ? styles.rollCallLayout : undefined}>
-        {partyKey.length > 0 && (
-          <aside className={styles.partyKey} aria-label="Party key">
-            <strong>Party key</strong>
-            <dl>
-              {partyKey.map(id => (
-                <div key={id}>
-                  <dt><PartyCode id={id} /></dt>
-                  <dd>{partyNames[id]}</dd>
-                </div>
-              ))}
-            </dl>
-          </aside>
-        )}
-        <dl className={styles.memberVoteList}>
-          {voters.map(({ id, name, seat }) => {
-            const electorate = seat?.electorate;
-            const code = division.chamber === 'assembly' && electorate ? districtCodes.get(electorate) : undefined;
-            const partyId = seat?.holder?.partyId;
-            const aye = ayeIds.has(id);
-            return (
-              <div key={id}>
-                <dt>
-                  {name}{code && <> <a className={styles.seatCode} href={`#${districtCodeAnchor(code)}`}
-                    aria-label={`${code} · ${electorate} in the district name key`}>{code}</a></>}
-                  {ministry.memberIds.has(id) && <> <small>· Minister</small></>}
-                  {partyId && partyCodes[partyId] && <> <PartyCode id={partyId} /></>}
-                </dt>
-                <dd className={aye ? styles.voteAye : styles.voteNo}>{aye ? 'Aye' : 'No'}</dd>
-              </div>
-            );
-          })}
-        </dl>
-      </div>
+      <MemberVoteList voters={voters} parties={parties} />
       {ministry.source && <a href={ministry.source}>Ministry record</a>}
     </details>
   );
