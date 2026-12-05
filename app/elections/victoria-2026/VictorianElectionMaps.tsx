@@ -3,15 +3,7 @@ import { victoria2022SeatHistory } from '../../../data/seat-history';
 import provisional from '../../../data/seat-history/victoria-2026-provisional.json';
 import DistrictMapSnapshots from './DistrictMapSnapshots';
 
-const victorianSeatPalette = {
-  labor: { label: 'Labor', colour: '#c22430' },
-  liberal: { label: 'Liberal', colour: '#2364b3' },
-  nationals: { label: 'Nationals', colour: '#167583' },
-  greens: { label: 'Greens', colour: '#0b882f' },
-  independent: { label: 'Independent', colour: '#8052ab' },
-  'one-nation-victoria': { label: 'One Nation', colour: '#cc5b09' },
-  pending: { label: 'In doubt', colour: '#858b96' },
-} as const;
+import { victorianSeatPalette } from './victorian-seat-palette';
 
 const lastParliamentDay = new Date(victoria2022SeatHistory.parliamentExpiredOn);
 lastParliamentDay.setUTCDate(lastParliamentDay.getUTCDate() - 1);

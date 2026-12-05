@@ -1,0 +1,11 @@
+.memberVotes { margin-block-start: .6rem; }
+.memberVotes summary { cursor: pointer; font-weight: 600; }
+.memberVoteList > div { display: flex; flex-wrap: wrap; gap: .25rem 1rem; justify-content: space-between; max-width: 32rem; }
+.memberVoteList dd { margin: 0; }
+.seatCode { color: var(--muted); font-size: .85em; font-weight: 650; }
+.memberVoteList dd:is(.voteAye, .voteNo) { padding-inline: .6em; border-radius: .4em; font-weight: 650; }
+.voteAye { color: #175538; background: #edf7ef; }
+.voteNo { color: #902e36; background: #fceff0; }
+
+.party { font-size: .85em; }
+.partyColour { display: inline-block; width: .65em; height: .65em; border-radius: 50%; margin-inline-end: .25em; }
