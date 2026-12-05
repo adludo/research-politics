@@ -1,12 +1,12 @@
 import { getLegislativeMinistry, type LegislativeVoteElection } from '../../../../data/legislative-votes';
 import { victoria2022SeatHistory, type SeatHolding } from '../../../../data/seat-history';
-import { districtCodeAnchor, victorianDistrictTiles } from '../../../../data/victorian-district-tiles';
+import { districtCodeAnchor, victorianDistrictCodes } from '../../../../data/victorian-district-codes';
 import { victorianSeatPalette } from '../victorian-seat-palette';
 import styles from './member-roll-call.module.css';
 
 const nameOrder = new Intl.Collator('en-AU', { sensitivity: 'base' });
 const surname = (name: string) => name.match(/(?:\bde\s+)?\S+$/i)?.[0] ?? name;
-const districtCodes = new Map(victorianDistrictTiles.map(({ name, code }) => [name, code]));
+const districtCodes = new Map(victorianDistrictCodes.map(({ name, code }) => [name, code]));
 
 const partyColours: Readonly<Record<string, string>> = {
   ...Object.fromEntries(Object.entries(victorianSeatPalette).map(([id, party]) => [id, party.colour])),

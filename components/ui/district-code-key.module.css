@@ -1,0 +1,7 @@
+.key { margin-block: .75rem; }
+.key summary { cursor: pointer; }
+.key dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .2rem 1rem; }
+.key dl > div { display: flex; gap: .5rem; scroll-margin-top: 1rem; }
+.key dl > div:target { border-radius: .25rem; background: var(--surface-accent); outline: 2px solid var(--accent); }
+.key dt { min-width: 2.5rem; font-weight: 700; }
+.key dd { margin: 0; }

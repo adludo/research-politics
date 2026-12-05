@@ -1,7 +1,7 @@
 import { getLegislativeVoteElection, getLegislativeVoteSource } from '../../../../data/legislative-votes';
 import { getSeatHoldings, victoria2022SeatHistory } from '../../../../data/seat-history';
 import DistrictCodeKey from '../../../../components/ui/DistrictCodeKey';
-import { victorianDistrictTiles } from '../../../../data/victorian-district-tiles';
+import { victorianDistrictCodes } from '../../../../data/victorian-district-codes';
 import MemberRollCall from './MemberRollCall';
 import styles from './enacted-laws.module.css';
 
@@ -81,7 +81,7 @@ export default function ActPassageVotes({ actId }: { actId: string }) {
           Absences and abstentions are unknown.
         </p>
       )}
-      {!!record?.passage.assembly?.divisionIds.length && <DistrictCodeKey districts={victorianDistrictTiles} />}
+      {!!record?.passage.assembly?.divisionIds.length && <DistrictCodeKey districts={victorianDistrictCodes} />}
     </section>
   );
 }
