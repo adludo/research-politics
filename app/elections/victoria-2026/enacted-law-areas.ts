@@ -1,4 +1,5 @@
 import legislation from '../../../data/legislation.json';
+import { electionPath } from '../../../data/elections';
 import comparison from '../../../data/victoria-2026.json';
 
 const { acts, sources } = legislation.jurisdictions['AU-VIC'];
@@ -14,7 +15,7 @@ export function formatAssentDate(date: string) {
 }
 
 export function enactedLawPath(id: ActId) {
-  return `/elections/victoria-2026/enacted-laws/${id}/`;
+  return `${electionPath('victoria-2026')}enacted-laws/${id}/`;
 }
 
 // Assign each Act from the 2022–2026 term once, by its primary subject.

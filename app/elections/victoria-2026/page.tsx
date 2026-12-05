@@ -4,7 +4,7 @@ import EnactedLaws from './EnactedLaws';
 import VictorianElectionMaps from './VictorianElectionMaps';
 import { enactedLawAreas } from './enacted-law-areas';
 import comparison from '../../../data/victoria-2026.json';
-import { victorian2026Winner } from '../../../data/election-results';
+import { elections } from '../../../data/elections';
 import VictorianBudgetChart from '../../../components/budgets/VictorianBudgetChart';
 import PolicyComparison from '../../../components/policies/PolicyComparison';
 import SourceReference from '../../../components/policies/SourceReference';
@@ -17,9 +17,11 @@ import ExpandableSection from '../../../components/ui/ExpandableSection';
 import { getPolicyVerification } from './policy-verification';
 import styles from './election.module.css';
 
+const election = elections['victoria-2026'];
+
 export const metadata: Metadata = {
-  title: '2026 Victorian state election',
-  description: 'Enacted Victorian laws, party policies, verification findings and state budget figures for the 2026 state election.',
+  title: election.title,
+  description: election.description,
   robots: { index: false, follow: false },
 };
 
@@ -136,7 +138,7 @@ function Calendar() {
       <p>Outlined dates mark policy announcements.</p>
       <CalendarPartyLegend />
       <ElectionCalendar
-        electionDate={comparison.electionDateSupplied}
+        electionDate={election.date}
         earlyVotingDate={comparison.earlyVoting.opens}
         announcementsByDate={announcementsByDate}
       />
@@ -158,8 +160,8 @@ export default function VictorianElection() {
   return (
     <main id="main" className="content-page" tabIndex={-1}>
       <Link href="/" className="back-link">Back to the wiki</Link>
-      <h1>2026 Victorian state election</h1>
-      {victorian2026Winner && <p className={styles.result}><strong>Winner</strong> · {victorian2026Winner}</p>}
+      <h1>{election.title}</h1>
+      {election.winner && <p className={styles.result}><strong>Winner</strong> · {election.winner.name}</p>}
       <ScopeAndContext />
       <nav className="surface-card" aria-labelledby="contents-heading">
         <h2 id="contents-heading">Contents</h2>
