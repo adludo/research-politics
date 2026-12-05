@@ -9,3 +9,12 @@
 
 .party { font-size: .85em; }
 .partyColour { display: inline-block; width: .65em; height: .65em; border-radius: 50%; margin-inline-end: .25em; }
+.rollCallLayout { display: grid; grid-template-areas: "key" "votes"; gap: .75rem; margin-block-start: .75rem; align-items: start; }
+.rollCallLayout .memberVoteList { grid-area: votes; margin-block-start: 0; }
+.partyKey { grid-area: key; padding: .75rem; border-radius: .5rem; background: var(--surface-soft); font-size: .875rem; }
+.partyKey dl { display: grid; gap: .25rem; margin-block: .4rem 0; }
+.partyKey dl > div { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: .4rem; }
+.partyKey dd { margin: 0; }
+@media (min-width: 800px) {
+  .rollCallLayout { grid-template-areas: "votes key"; grid-template-columns: minmax(0, 1fr) minmax(13rem, 18rem); }
+}
