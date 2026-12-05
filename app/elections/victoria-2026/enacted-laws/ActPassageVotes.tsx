@@ -1,3 +1,4 @@
+import type { ElectionTerm } from '../../../../data/elections';
 import { getLegislativeVoteElection, getLegislativeVoteSource } from '../../../../data/legislative-votes';
 import { getSeatHoldings, victoria2022SeatHistory } from '../../../../data/seat-history';
 import DistrictCodeKey from '../../../../components/ui/DistrictCodeKey';
@@ -16,9 +17,8 @@ const passageStages: Readonly<Record<string, string>> = {
   'bill-passage': 'Motion to pass the bill',
 };
 
-const election = getLegislativeVoteElection(victoria2022SeatHistory.jurisdiction, victoria2022SeatHistory.electionOn);
-
-export default function ActPassageVotes({ actId }: { actId: string }) {
+export default function ActPassageVotes({ actId, term }: { actId: string; term?: ElectionTerm }) {
+  const election = term && getLegislativeVoteElection(term.jurisdiction, term.electionOn);
   const record = election?.acts[actId];
   const hasRecordedDivision = chambers.some(({ id }) => record?.passage[id]?.divisionIds.length);
   const hasPassageWithoutCount = chambers.some(({ id }) => record?.passage[id]?.divisionIds.length === 0);

@@ -1,24 +1,7 @@
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
-import comparison from '../data/victoria-2026.json';
-import { victorian2026Winner } from '../data/election-results';
+import { electionPath, elections } from '../data/elections';
 import styles from './page.module.css';
-
-const partyColours = {
-  Labor: '#c22430',
-  'Liberal—National Party Coalition': '#2364b3',
-  Greens: '#218039',
-  'One Nation': '#cc5b09',
-};
-
-const elections: { name: string; date: string; href: string; winner?: keyof typeof partyColours }[] = [
-  {
-    name: 'Victorian state election',
-    date: comparison.electionDateSupplied,
-    href: '/elections/victoria-2026/',
-    winner: victorian2026Winner,
-  },
-];
 
 const electionDate = new Intl.DateTimeFormat('en-AU', {
   day: 'numeric',
@@ -32,16 +15,16 @@ export default function Home() {
     <main id="main" className={styles.home}>
       <h1>Elections</h1>
       <ul className={styles.elections}>
-        {elections.map(({ name, date, href, winner }) => (
-          <li key={href}>
+        {Object.entries(elections).map(([slug, { name, date, winner }]) => (
+          <li key={slug}>
             <Link
               className={styles.tile}
-              href={href}
-              style={winner ? { '--tile-end-colour': partyColours[winner] } as CSSProperties : undefined}
+              href={electionPath(slug)}
+              style={winner ? { '--tile-end-colour': winner.colour } as CSSProperties : undefined}
             >
               <div className={styles.tileMeta}>
                 <time dateTime={date}>{electionDate.format(new Date(date))}</time>
-                {winner && <span className={styles.winner}>{winner === 'Liberal—National Party Coalition' ? 'LNP Coalition' : winner}</span>}
+                {winner && <span className={styles.winner}>{winner.shortName}</span>}
               </div>
               <span className={styles.name}>{name}</span>
               <span className={styles.arrow} aria-hidden="true">→</span>
