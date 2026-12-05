@@ -6,6 +6,10 @@ export interface DistrictTile {
   readonly inMelbourneDetail?: boolean;
 }
 
+export function districtCodeAnchor(code: string) {
+  return `district-code-${code.toLowerCase()}`;
+}
+
 // Equal-sized cells fitted to the Vicmap Admin State Assembly Polygon 2022 outline (CC BY 4.0).
 // Melbourne detail includes districts with most of their area inside the inset used in PR #50.
 // District positions are approximate, with extra space for the Melbourne districts.
