@@ -21,8 +21,21 @@
 .actTitle {
   display: block;
   overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.actTitle > span {
+  display: inline-block;
+  padding-inline-end: .25rem;
   white-space: nowrap;
-  text-overflow: ellipsis;
+}
+
+.voteKey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  font-size: .875rem;
 }
 
 .voteList {
@@ -33,3 +46,5 @@
   list-style: none;
   overflow-wrap: anywhere;
 }
+
+.voteList abbr { text-decoration: none; }
