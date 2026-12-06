@@ -13,6 +13,17 @@ const { precedingTerm } = elections['victoria-2026'];
 const voteElection = getLegislativeVoteElection(precedingTerm.jurisdiction, precedingTerm.electionOn);
 const enactedLaws = enactedLawIds.map(id => ({ id, ...getEnactedLaw(id) }))
   .sort((left, right) => right.enactedOn.localeCompare(left.enactedOn));
+const voteStages: Readonly<Record<string, { code: string; label: string }>> = {
+  'first-reading': { code: '1R', label: 'First reading' },
+  'second-reading': { code: '2R', label: 'Second reading' },
+  'third-reading': { code: '3R', label: 'Third reading' },
+  'second-and-third-reading': { code: '2R+3R', label: 'Combined second and third reading' },
+  amendment: { code: 'AM', label: 'Amendment' },
+  'consideration-in-detail': { code: 'CD', label: 'Consideration in detail' },
+  committee: { code: 'CM', label: 'Committee' },
+  procedure: { code: 'PR', label: 'Procedure' },
+  'bill-passage': { code: 'BP', label: 'Motion to pass the bill' },
+};
 
 export const dynamicParams = false;
 export const generateStaticParams = () => australianMemberIds.map(memberId => ({ memberId }));
@@ -45,31 +56,46 @@ export default async function MemberPage({ params }: MemberPageProps) {
         <h2 id="enacted-law-votes">Enacted laws voted on</h2>
         <p>Recorded votes in Victoria’s 60th Parliament, including votes on amendments and passage.</p>
         {laws.length ? (
-          <table className={styles.votes} aria-labelledby="enacted-law-votes">
-            <colgroup><col className={styles.actColumn} /><col /><col className={styles.emptyColumn} /></colgroup>
-            <thead>
-              <tr><th scope="col">Act</th><th scope="col">Vote</th><th scope="col" /></tr>
-            </thead>
-            <tbody>
-              {laws.map(({ id, title }) => (
-                <tr key={id}>
-                  <th scope="row">
-                    <Link className={styles.actTitle} href={enactedLawPath(id)} title={title} prefetch={false}>{title}</Link>
-                  </th>
-                  <td>
-                    <ul className={styles.voteList}>
-                      {votesByAct.get(id).map(({ divisionId, division, vote }) => {
-                        const source = getLegislativeVoteSource(voteElection, division.chamber, division.page);
-                        const label = `${vote === 'aye' ? 'Aye' : 'No'} · ${division.stage.replaceAll('-', ' ')}`;
-                        return <li key={divisionId}>{source ? <a href={source}>{label}</a> : label}</li>;
-                      })}
-                    </ul>
-                  </td>
-                  <td />
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <>
+            <p className={styles.voteKey} id="vote-stage-key">
+              <strong>Vote key</strong>
+              {Object.values(voteStages).map(({ code, label }) => <span key={code}>{code} · {label}</span>)}
+            </p>
+            <table className={styles.votes} aria-labelledby="enacted-law-votes" aria-describedby="vote-stage-key">
+              <colgroup><col className={styles.actColumn} /><col /><col className={styles.emptyColumn} /></colgroup>
+              <thead>
+                <tr><th scope="col">Act</th><th scope="col">Vote</th><th scope="col" /></tr>
+              </thead>
+              <tbody>
+                {laws.map(({ id, title }) => (
+                  <tr key={id}>
+                    <th scope="row">
+                      <Link className={styles.actTitle} href={enactedLawPath(id)} title={title} prefetch={false}>
+                        <span>{title}</span>
+                      </Link>
+                    </th>
+                    <td>
+                      <ul className={styles.voteList}>
+                        {votesByAct.get(id).map(({ divisionId, division, vote }) => {
+                          const source = getLegislativeVoteSource(voteElection, division.chamber, division.page);
+                          const choice = vote === 'aye' ? 'Aye' : 'No';
+                          const stage = voteStages[division.stage];
+                          const stageLabel = stage?.label ?? division.stage.replaceAll('-', ' ');
+                          const label = <>{choice} · {stage ? <abbr title={stageLabel}>{stage.code}</abbr> : stageLabel}</>;
+                          return (
+                            <li key={divisionId}>
+                              {source ? <a href={source} aria-label={`${choice} · ${stageLabel}`}>{label}</a> : label}
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </td>
+                    <td />
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </>
         ) : <p>No recorded votes on enacted laws for this member.</p>}
       </section>
     </main>
