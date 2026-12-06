@@ -3,7 +3,7 @@ import Link from 'next/link';
 import EnactedLaws from './EnactedLaws';
 import VictorianElectionMaps from './VictorianElectionMaps';
 import { enactedLawAreas } from './enacted-law-areas';
-import comparison from '../../../../data/elections/australia/victoria-2026/comparison.json';
+import comparison from '../../../../data/elections/australia/victoria/victoria-2026/comparison.json';
 import { australianParties } from '../../../../data/elections/australia/parties';
 import { elections } from '../../../../data/elections';
 import VictorianBudgetChart from '../../../../components/budgets/VictorianBudgetChart';

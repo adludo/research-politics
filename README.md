@@ -39,9 +39,9 @@ The former sample articles and voting model have been removed, including their t
 
 ## Election pages
 
-`/elections/` lists countries and owns the styling shared by election indexes and edition pages. `/elections/australia/` lists national and state elections at the same level. Australian editions share the palette in `data/elections/australia/parties.ts`. Each election edition has its own route and matching data directory for material such as district boundaries, enacted Acts and proposed bills.
+`/elections/` lists countries and owns the styling shared by election indexes and edition pages. `/elections/australia/` lists national and state elections at the same level. Australian editions share the palette in `data/elections/australia/parties.ts`. Each election edition has its own route. Victorian data lives under `data/elections/australia/victoria/`. Shared district layouts and seat styling sit at the Victoria level. Election results, policy comparisons, enacted Acts and related parliamentary votes sit in the edition folder, such as `victoria-2026/`.
 
-`/elections/australia/victoria-2026/` organises the contributor's 18 November 2026 summary into nine policy areas. `data/elections/australia/victoria-2026/comparison.json` stores the claims, supplied citations and verification metadata separately from presentation. The edition also lists Acts that received Royal Assent during the 2022–26 election cycle. The original route `/elections/victoria-2026/` still serves the same page and section links.
+`/elections/australia/victoria-2026/` organises the contributor's 18 November 2026 summary into nine policy areas. `data/elections/australia/victoria/victoria-2026/comparison.json` stores the claims, supplied citations and verification metadata separately from presentation. The edition also lists Acts that received Royal Assent during the 2022–26 election cycle.
 
 The draft is marked `noindex`. All 34 source requests in the initial check returned proxy 403 errors. Source labels derived from URLs are not authenticated document titles. Null publication and verification dates are intentional.
 

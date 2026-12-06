@@ -1,6 +1,6 @@
 # Legislative votes
 
-The website reads seven JSON files through [legislative-votes.ts](../legislative-votes.ts). Each shared roll call stores two compact lists of member keys. Import expands those lists into the individual rows defined by [schema.sql](schema.sql).
+The website reads seven JSON files through [legislative-votes.ts](../../../../legislative-votes.ts). Each shared roll call stores two compact lists of member keys. Import expands those lists into the individual rows defined by [schema.sql](schema.sql).
 
 | Table | What one row represents |
 | --- | --- |
@@ -13,11 +13,11 @@ The website reads seven JSON files through [legislative-votes.ts](../legislative
 | `act_passages` | A chamber's passage record for an Act, including its official proceedings locator |
 | `act_divisions` | A link from an Act to a division, ordered by `position`, with `is_passage` identifying passage votes |
 
-Use `term_id` in each join. Member keys are assigned within a term and stay fixed when roster rows are reordered. Act IDs join to the Act catalog in [legislation.json](../legislation.json) under the term's jurisdiction. More terms can be appended using their own keys, such as `AU-VIC:2026-11-28`. Reuse a roll call only if both sets of member keys match. A member outside both lists has no recorded vote. A chamber passage row can have zero named divisions.
+Use `term_id` in each join. Member keys are assigned within a term and stay fixed when roster rows are reordered. Act IDs join to the Act catalog in [legislation.json](../victoria-2026/legislation.json) under the term's jurisdiction. Store the vote tables for each election interval in the edition that lists the corresponding Acts. Use the preceding term’s election date in the key, such as `AU-VIC:2022-11-26` for the Acts listed with Victoria 2026. Reuse a roll call only if both sets of member keys match. A member outside both lists has no recorded vote. A chamber passage row can have zero named divisions.
 
 ## Ministry records
 
-Add each new term to [legislative-ministries.json](../legislative-ministries.json) using its `term_id` from `terms.json`. List membership changes in ascending date order. The first record's `add` list establishes the initial roster. Each later record adds or removes IDs from `members.json` and includes a source for the change. The Act page uses the roster in effect on the sitting date.
+Store the term’s ministry roster in the edition’s [legislative-ministries.json](../victoria-2026/legislative-ministries.json) using its `term_id` from `terms.json`. List membership changes in ascending date order. The first record's `add` list establishes the initial roster. Each later record adds or removes IDs from `members.json` and includes a source for the change. The Act page uses the roster in effect on the sitting date.
 
 ## Import into PostgreSQL or Supabase
 
@@ -29,7 +29,8 @@ import os
 import subprocess
 from pathlib import Path
 
-directory = Path('data/legislative-votes')
+directory = Path('data/elections/australia/victoria/victoria-2026/legislative-votes')
+schema_path = Path('data/elections/australia/victoria/legislative-votes/schema.sql')
 tables = ('terms', 'sources', 'members', 'roll_calls', 'divisions',
           'act_passages', 'act_divisions')
 delimiter = '$vote_data$'
@@ -62,7 +63,7 @@ LEFT JOIN legislative_votes.members AS m
 
 subprocess.run(
     ['psql', os.environ['DATABASE_URL'], '-X', '-v', 'ON_ERROR_STOP=1',
-     '--single-transaction', '-f', str(directory / 'schema.sql'), '-f', '-'],
+     '--single-transaction', '-f', str(schema_path), '-f', '-'],
     input='\n'.join(statements), text=True, check=True,
 )
 PY

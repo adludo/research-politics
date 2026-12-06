@@ -94,7 +94,7 @@ You have one task: audit statements on an explicitly requested wiki page against
 
 ## Evidence procedure
 
-- Enumerate every factual statement in the requested page, retaining exact wording, party/context, source-file location and a stable claim ID. Use data locators such as `data/elections/australia/victoria-2026/comparison.json#/sections/0/parties/0/claims/0`; add suffixes for individual assertions. Locate prose in the page source as well.
+- Enumerate every factual statement in the requested page, retaining exact wording, party/context, source-file location and a stable claim ID. Use data locators such as `data/elections/australia/victoria/victoria-2026/comparison.json#/sections/0/parties/0/claims/0`; add suffixes for individual assertions. Locate prose in the page source as well.
 - Check the current statement wording before reusing a prior finding. Confirm that the evidence supports the exact claim, including its scope, units, eligibility, dates and qualifications. Record any replacement or corroborating source separately.
 
 ### Repository citations

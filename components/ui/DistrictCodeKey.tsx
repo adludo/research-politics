@@ -1,4 +1,4 @@
-import { districtCodeAnchor, type DistrictTile } from '../../data/victorian-district-tiles';
+import { districtCodeAnchor, type DistrictTile } from '../../data/elections/australia/victoria/victorian-district-tiles';
 import styles from './district-tile-map.module.css';
 
 export default function DistrictCodeKey({ districts }: { districts: readonly Pick<DistrictTile, 'code' | 'name'>[] }) {

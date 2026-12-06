@@ -1,10 +1,13 @@
-import { getVictoria2026PolicyLocation } from '../../../../data/elections/australia/victoria-2026/policy-location';
+import { getVictoria2026PolicyLocation } from '../../../../data/elections/australia/victoria/victoria-2026/policy-location';
+import { electionPath } from '../../../../data/elections';
 import { getVerificationRuns } from '../../../../data/verification-log';
 import { findingAnchor, issueKinds, verificationRunHref } from '../../../../data/verification-status';
 import type { PolicyVerification } from '../../../../components/policies/types';
 
+// Archived runs still name the original route.
+const targets = ['/elections/victoria-2026', electionPath('victoria-2026').slice(0, -1)];
+
 export function getPolicyVerification() {
-  const targets = ['/elections/victoria-2026', '/elections/australia/victoria-2026'];
   const runs = getVerificationRuns()
     .filter(run => targets.some(target => [target, `${target}/`, `app${target}/page.tsx`].includes(run.target)))
     .sort((a, b) => Date.parse(b.completedAt) - Date.parse(a.completedAt));

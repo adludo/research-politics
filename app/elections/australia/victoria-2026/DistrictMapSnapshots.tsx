@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import { victorianDistrictTiles } from '../../../../data/victorian-district-tiles';
+import { victorianDistrictTiles } from '../../../../data/elections/australia/victoria/victorian-district-tiles';
 import { DistrictMapSelectionProvider } from '../../../../components/ui/DistrictMapSelection';
 import DistrictTileMap from '../../../../components/ui/DistrictTileMap';
 import ElectoralDistrictMaps from '../../../../components/ui/ElectoralDistrictMaps';

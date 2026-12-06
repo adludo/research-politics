@@ -1,7 +1,8 @@
+import victoria2022SeatHistory from '../../../../../data/elections/australia/victoria/victoria-2022/seat-history.json';
 import { getLegislativeMinistry, type LegislativeVoteElection } from '../../../../../data/legislative-votes';
-import { victoria2022SeatHistory, type SeatHolding } from '../../../../../data/seat-history';
-import { districtCodeAnchor, victorianDistrictTiles } from '../../../../../data/victorian-district-tiles';
-import { victorianSeatPalette } from '../victorian-seat-palette';
+import type { SeatHolding } from '../../../../../data/seat-history';
+import { districtCodeAnchor, victorianDistrictTiles } from '../../../../../data/elections/australia/victoria/victorian-district-tiles';
+import { victorianSeatPalette } from '../../../../../data/elections/australia/victoria/victorian-seat-palette';
 import MemberVoteList, { type MemberVote } from './MemberVoteList';
 import styles from './member-roll-call.module.css';
 

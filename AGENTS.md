@@ -40,6 +40,12 @@ These instructions apply to all wiki prose, article metadata, infographic labels
 - Record the release date, sheet and cell ranges, reporting sector, units and conversions. Keep actuals and forecasts distinguishable, match net debt to the financial year-end and disclose material restatements or accounting breaks.
 - Provide an accessible annual values table alongside each chart. Verify the plotted values against the official data and add detailed series as requested.
 
+## Organise election data by jurisdiction and edition
+
+- Keep shared Australian party colours at `data/elections/australia/`. Store data reused across Victorian elections in `data/elections/australia/victoria/`.
+- Store results, seat histories, policies, enacted Acts and their vote tables with the associated election edition. Use `victoria/victoria-2026/` and `victoria/victoria-2030/` for separate editions. Keep reusable district layouts at the Victoria level and select the boundary version that applies to each election.
+- Store parliamentary vote records alongside the Acts they cover. Use the parliamentary term key when joining votes to Acts and update source and legislation paths when moving datasets. Preserve recorded paths in historical verification runs.
+
 ## On-demand verification subagent
 
 See [.agents/skills/verify-wiki-page/SKILL.md](.agents/skills/verify-wiki-page/SKILL.md) for the explicit-only page verifier, Cursor/Codex invocation and dated conflict-log contract.

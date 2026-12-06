@@ -38,7 +38,7 @@ from urllib.parse import unquote, urlsplit
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_DATA = ROOT / "data" / "elections" / "australia" / "victoria-2026" / "comparison.json"
+DEFAULT_DATA = ROOT / "data" / "elections" / "australia" / "victoria" / "victoria-2026" / "comparison.json"
 NAVIGATION_TIMEOUT_MS = 45000
 POLL_SECONDS = 1.0
 STABLE_READS = 2

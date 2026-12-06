@@ -1,5 +1,5 @@
 const dataPaths = new Set([
-  'data/elections/australia/victoria-2026/comparison.json',
+  'data/elections/australia/victoria/victoria-2026/comparison.json',
   'data/victoria-2026.json',
 ]);
 

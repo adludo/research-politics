@@ -1,9 +1,8 @@
 import { buildDistrictSeatMap } from '../../../../data/district-seat-map';
-import { victoria2022SeatHistory } from '../../../../data/seat-history';
-import provisional from '../../../../data/elections/australia/victoria-2026/district-results.json';
+import { victorianSeatPalette } from '../../../../data/elections/australia/victoria/victorian-seat-palette';
+import victoria2022SeatHistory from '../../../../data/elections/australia/victoria/victoria-2022/seat-history.json';
+import provisional from '../../../../data/elections/australia/victoria/victoria-2026/district-results.json';
 import DistrictMapSnapshots from './DistrictMapSnapshots';
-
-import { victorianSeatPalette } from './victorian-seat-palette';
 
 const lastParliamentDay = new Date(victoria2022SeatHistory.parliamentExpiredOn);
 lastParliamentDay.setUTCDate(lastParliamentDay.getUTCDate() - 1);
