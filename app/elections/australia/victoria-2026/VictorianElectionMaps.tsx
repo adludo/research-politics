@@ -2,7 +2,6 @@ import { buildDistrictSeatMap } from '../../../../data/district-seat-map';
 import { victorianSeatPalette } from '../../../../data/elections/australia/victoria/victorian-seat-palette';
 import victoria2022SeatHistory from '../../../../data/elections/australia/victoria/victoria-2022/seat-history.json';
 import provisional from '../../../../data/elections/australia/victoria/victoria-2026/district-results.json';
-import { victorianMemberPathByName } from '../../../../data/victorian-members';
 import DistrictMapSnapshots from './DistrictMapSnapshots';
 
 const lastParliamentDay = new Date(victoria2022SeatHistory.parliamentExpiredOn);
@@ -14,10 +13,6 @@ const beforeElection = buildDistrictSeatMap({
   chamber: 'assembly',
   palette: victorianSeatPalette,
 });
-
-const beforeSeats = Object.fromEntries(Object.entries(beforeElection.seats).map(([district, seat]) => [
-  district, { ...seat, memberHref: seat.member ? victorianMemberPathByName(seat.member) : undefined },
-]));
 
 const provisionalSnapshot = buildDistrictSeatMap({
   history: provisional,
@@ -47,7 +42,7 @@ const provisionalDate = new Intl.DateTimeFormat('en-AU', {
 export default function VictorianElectionMaps({ showResultsSwitch = true }: { showResultsSwitch?: boolean }) {
   return (
     <DistrictMapSnapshots
-      before={{ ...beforeElection, seats: beforeSeats }}
+      before={beforeElection}
       beforeDescription={<>Colours show who held each district on <time dateTime={seatSnapshotDate}>{snapshotDate}</time>,
         the day before the <a href={victoria2022SeatHistory.sources['parliament-expiry']}>60th Parliament expired</a>.</>}
       provisional={showResultsSwitch ? {

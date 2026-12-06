@@ -1,13 +1,11 @@
 'use client';
 
-import Link from 'next/link';
 import FilterSort from '../../../../../components/ui/FilterSort';
 import styles from './member-roll-call.module.css';
 
 export interface MemberVote {
   id: string;
   name: string;
-  memberHref: string;
   vote: 'Aye' | 'No';
   district?: { code: string; name: string; href: string };
   partyId?: string;
@@ -104,7 +102,7 @@ export default function MemberVoteList({ voters, parties }: { voters: readonly M
               return (
                 <div key={member.id}>
                   <dt>
-                    <Link href={member.memberHref} prefetch={false}>{member.name}</Link>{member.district && <> <a className={styles.seatCode} href={member.district.href}
+                    {member.name}{member.district && <> <a className={styles.seatCode} href={member.district.href}
                       aria-label={`${member.district.code} · ${member.district.name} in the district name key`}>{member.district.code}</a></>}
                     {member.isMinister && <> <small>· Minister</small></>}
                     {party && <> <PartyCode party={party} /></>}
