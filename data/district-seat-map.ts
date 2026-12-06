@@ -7,8 +7,9 @@ interface SeatColour {
 
 export interface DistrictSeat extends SeatColour {
   member?: string;
+  memberHref?: string;
   source?: string;
-  detail?: string;
+  detail?: { prefix: string; suffix?: string };
 }
 
 interface DistrictSeatMapOptions {

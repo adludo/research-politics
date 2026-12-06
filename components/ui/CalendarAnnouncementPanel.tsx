@@ -1,11 +1,11 @@
-import type { Ref } from 'react';
+import type { ReactNode, Ref } from 'react';
 import AnchoredDetailPanel from './AnchoredDetailPanel';
 import styles from './ElectionCalendar.module.css';
 
 export interface CalendarAnnouncement {
   party: string;
   area: string;
-  text: string;
+  text: ReactNode;
   sourceUrl: string;
 }
 

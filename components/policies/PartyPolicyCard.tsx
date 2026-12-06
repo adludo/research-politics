@@ -1,3 +1,4 @@
+import MemberNames from '../ui/MemberNames';
 import ExpandableSection from '../ui/ExpandableSection';
 import VerificationBadge from '../verification/VerificationBadge';
 import SourceReference from './SourceReference';
@@ -47,7 +48,7 @@ export default function PartyPolicyCard({ id, party, sources, referenceStatus, v
                     </div>
                   )}
                   <p>
-                    {claim.text}
+                    <MemberNames text={claim.text} />
                     {verification && <VerificationBadge status={finding?.status ?? 'pending'} href={finding?.href} />}
                   </p>
                   <SourceReference source={source} statusLabel={referenceStatus} />

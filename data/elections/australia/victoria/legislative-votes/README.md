@@ -17,9 +17,9 @@ Use `term_id` in each join. Member keys are assigned within a term and stay fixe
 
 ## Australian member register
 
-Add members from Australian jurisdictions to [members.json](../../members.json). Each row covers one member in one term. Use `term_id` and `member_id` to identify the row and `term_id` and `member_key` to resolve votes. The jurisdiction is part of `term_id`, so different jurisdictions and terms can use the same numeric keys.
+Add each person once to [members.json](../../members.json) with a unique Australian `member_id`. Use the same ID for that person across jurisdictions and terms. Append each term to the person’s `terms` array and retain those records after they leave office. Profiles use only `member_id`. Roll calls still resolve votes by `term_id` and `member_key`, so different terms can use the same numeric keys.
 
-Record `party_affiliations` in ascending order by `effective_on`. Include the initial affiliation in the term and any subsequent changes, with a `party_id` and a `source_url` for each entry. The register currently contains Victoria’s 60th Parliament. Its affiliation dates and party IDs follow the [Victorian 2022 seat history](../victoria-2022/seat-history.json), which also records when members left office.
+Within each term, record `party_affiliations` in ascending order by `effective_on`. Include the initial affiliation and any subsequent changes, with a `party_id` and a `source_url` for each entry. The register currently contains Victoria’s 60th Parliament. Its affiliation dates and party IDs follow the [Victorian 2022 seat history](../victoria-2022/seat-history.json), which also records when members left office.
 
 ## Ministry records
 
@@ -47,7 +47,12 @@ term_ids = {term['term_id'] for term in json.loads((directory / 'terms.json').re
 def json_literal(table):
     if table == 'members':
         members = json.loads(member_path.read_text())
-        rows = json.dumps([member for member in members if member['term_id'] in term_ids])
+        rows = json.dumps([
+            {**term, 'member_id': member['member_id'], 'name': member['name']}
+            for member in members
+            for term in member['terms']
+            if term['term_id'] in term_ids
+        ])
     else:
         rows = (directory / f'{table}.json').read_text()
     if delimiter in rows:
