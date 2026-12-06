@@ -32,30 +32,54 @@ function PartyCode({ party }: { party: Party }) {
 
 export default function MemberVoteList({ voters, parties }: { voters: readonly MemberVote[]; parties: readonly Party[] }) {
   const fieldId = useId();
+  const controlsId = `${fieldId}-controls`;
+  const [controlsOpen, setControlsOpen] = useState(false);
   const [name, setName] = useState('');
   const [partyId, setPartyId] = useState('');
   const [vote, setVote] = useState('');
   const [sort, setSort] = useState('surname-asc');
   const partiesById = new Map(parties.map(party => [party.id, party]));
-  const search = name.trim().toLocaleLowerCase('en-AU');
-
-  // The server provides surname order. Stable sorts retain it within parties and vote groups.
-  const visible = voters.filter(member =>
-    (!search || member.name.toLocaleLowerCase('en-AU').includes(search)) &&
-    (!partyId || member.partyId === partyId) &&
-    (!vote || member.vote === vote),
-  );
-  if (sort === 'surname-desc') visible.reverse();
-  if (sort === 'party') visible.sort((left, right) =>
-    alphabetical.compare(partiesById.get(left.partyId)?.name ?? '', partiesById.get(right.partyId)?.name ?? ''));
-  if (sort === 'aye-first' || sort === 'no-first') {
-    const first = sort === 'aye-first' ? 'Aye' : 'No';
-    visible.sort((left, right) => Number(right.vote === first) - Number(left.vote === first));
+  let visible = voters;
+  if (controlsOpen) {
+    const search = name.trim().toLocaleLowerCase('en-AU');
+    // The server provides surname order. Stable sorts retain it within parties and vote groups.
+    const filtered = voters.filter(member =>
+      (!search || member.name.toLocaleLowerCase('en-AU').includes(search)) &&
+      (!partyId || member.partyId === partyId) &&
+      (!vote || member.vote === vote),
+    );
+    if (sort === 'surname-desc') filtered.reverse();
+    if (sort === 'party') filtered.sort((left, right) =>
+      alphabetical.compare(partiesById.get(left.partyId)?.name ?? '', partiesById.get(right.partyId)?.name ?? ''));
+    if (sort === 'aye-first' || sort === 'no-first') {
+      const first = sort === 'aye-first' ? 'Aye' : 'No';
+      filtered.sort((left, right) => Number(right.vote === first) - Number(left.vote === first));
+    }
+    visible = filtered;
   }
 
   return (
     <>
-      <div className={styles.controls} role="group" aria-label="Filter and sort votes">
+      <div className={styles.filterBar}>
+        <p className={styles.resultCount} role="status">
+          {visible.length ? `Showing ${visible.length} of ${voters.length} votes` : 'No votes match these filters.'}
+        </p>
+        <button
+          type="button"
+          className={styles.filterToggle}
+          aria-label="Filter and sort votes"
+          title="Filter and sort votes"
+          aria-expanded={controlsOpen}
+          aria-controls={controlsId}
+          onClick={() => setControlsOpen(open => !open)}
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M4 5h16l-6 7v5l-4 2v-7z" />
+          </svg>
+        </button>
+      </div>
+      <div id={controlsId} className={styles.controls} role="group" aria-label="Filter and sort votes" hidden={!controlsOpen}>
         <div>
           <label htmlFor={`${fieldId}-name`}>Member name</label>
           <input id={`${fieldId}-name`} type="search" value={name} onChange={event => setName(event.target.value)} />
@@ -86,9 +110,6 @@ export default function MemberVoteList({ voters, parties }: { voters: readonly M
           </select>
         </div>
       </div>
-      <p className={styles.resultCount} role="status">
-        {visible.length ? `Showing ${visible.length} of ${voters.length} votes` : 'No votes match these filters.'}
-      </p>
       <div className={parties.length ? styles.rollCallLayout : undefined}>
         {parties.length > 0 && (
           <aside className={styles.partyKey} aria-label="Party key">
