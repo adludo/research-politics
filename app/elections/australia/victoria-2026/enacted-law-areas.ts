@@ -1,6 +1,6 @@
-import legislation from '../../../data/legislation.json';
-import { electionPath } from '../../../data/elections';
-import comparison from '../../../data/victoria-2026.json';
+import legislation from '../../../../data/elections/australia/victoria-2026/legislation.json';
+import { electionPath } from '../../../../data/elections';
+import comparison from '../../../../data/elections/australia/victoria-2026/comparison.json';
 
 const { acts, sources } = legislation.jurisdictions['AU-VIC'];
 type ActId = keyof typeof acts;

@@ -1,6 +1,6 @@
-import { buildDistrictSeatMap } from '../../../data/district-seat-map';
-import { victoria2022SeatHistory } from '../../../data/seat-history';
-import provisional from '../../../data/seat-history/victoria-2026-provisional.json';
+import { buildDistrictSeatMap } from '../../../../data/district-seat-map';
+import { victoria2022SeatHistory } from '../../../../data/seat-history';
+import provisional from '../../../../data/elections/australia/victoria-2026/district-results.json';
 import DistrictMapSnapshots from './DistrictMapSnapshots';
 
 import { victorianSeatPalette } from './victorian-seat-palette';

@@ -1,6 +1,7 @@
 'use client';
 
 import { useId, useLayoutEffect, useRef, useState } from 'react';
+import type { ElectionParty } from '../elections/types';
 import AnnouncementDayButton from './AnnouncementDayButton';
 import CalendarAnnouncementPanel, { type CalendarAnnouncement } from './CalendarAnnouncementPanel';
 import styles from './ElectionCalendar.module.css';
@@ -18,9 +19,10 @@ function getMonthWeeks(month: Date) {
 }
 
 /** Shows the election month and the preceding two months for an ISO calendar date. */
-export default function ElectionCalendar({ electionDate, earlyVotingDate, announcementsByDate }: {
+export default function ElectionCalendar({ electionDate, earlyVotingDate, announcementsByDate, parties }: {
   electionDate: string;
   earlyVotingDate?: string;
+  parties: readonly ElectionParty[];
   announcementsByDate: Readonly<Record<string, readonly CalendarAnnouncement[]>>;
 }) {
   const [selection, setSelection] = useState<{ date: string; button: HTMLButtonElement } | null>(null);
@@ -86,7 +88,8 @@ export default function ElectionCalendar({ electionDate, earlyVotingDate, announ
                           {announcementsByDate[date] ? (
                             <AnnouncementDayButton
                               date={date}
-                              parties={announcementsByDate[date].map(announcement => announcement.party)}
+                              announcementParties={announcementsByDate[date].map(announcement => announcement.party)}
+                              parties={parties}
                               milestone={milestone}
                               expanded={selection?.date === date}
                               panelId={panelId}

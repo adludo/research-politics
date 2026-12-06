@@ -19,7 +19,7 @@ Run only when explicitly asked to verify exactly one target page. Ask for the ta
 
 The repository defines `.cursor/agents/wiki-verifier.md` for Cursor versions supporting project subagents. Open the repository in Agent mode and explicitly request:
 
-> Use the wiki-verifier subagent to audit only /elections/victoria-2026/. Follow .agents/skills/verify-wiki-page/SKILL.md and append this run to data/verification-runs.json. Do not edit the article.
+> Use the wiki-verifier subagent to audit only /elections/australia/victoria-2026/. Follow .agents/skills/verify-wiki-page/SKILL.md and append this run to data/verification-runs.json. Do not edit the article.
 
 For another page, replace the route with its local route or source path. Confirm Cursor actually delegates to the named subagent. If your Cursor version does not support/discover `.cursor/agents/`, update/use a version with subagent support; merely mentioning a name does not create an isolated agent. Do not use an always-applied rule to trigger this workflow.
 
@@ -28,12 +28,12 @@ For another page, replace the route with its local route or source path. Confirm
 The repository supplies an explicit-only skill at `.agents/skills/verify-wiki-page/`. In a Codex session with skills and subagents available, invoke:
 
 ```text
-$verify-wiki-page /elections/victoria-2026/
+$verify-wiki-page /elections/australia/victoria-2026/
 ```
 
 The skill tells the parent to spawn one subagent with the shared instructions and target, then review its run record. Its `agents/openai.yaml` sets `allow_implicit_invocation: false`. No native custom-role registration, CLI flags or global configuration changes are assumed. If the skill is not listed, reopen the repository/session to refresh discovery, or use this explicit prompt:
 
-> Spawn one subagent to audit only /elections/victoria-2026/. Give it the verifier task and run record contract in .agents/skills/verify-wiki-page/SKILL.md. Its only allowed repository edit is appending a run to data/verification-runs.json. Review its output; do not change the article.
+> Spawn one subagent to audit only /elections/australia/victoria-2026/. Give it the verifier task and run record contract in .agents/skills/verify-wiki-page/SKILL.md. Its only allowed repository edit is appending a run to data/verification-runs.json. Review its output; do not change the article.
 
 This requires a Codex client/session that exposes delegation. If subagents are unavailable, report that fact and switch to a supported session; do not claim an ordinary parent-thread audit was delegated. Web access is separately required for live evidence. Do not enable or configure either capability silently.
 
@@ -94,7 +94,7 @@ You have one task: audit statements on an explicitly requested wiki page against
 
 ## Evidence procedure
 
-- Enumerate every factual statement in the requested page, retaining exact wording, party/context, source-file location and a stable claim ID. Use data locators such as `data/victoria-2026.json#/sections/0/parties/0/claims/0`; add suffixes for individual assertions. Locate prose in the page source as well.
+- Enumerate every factual statement in the requested page, retaining exact wording, party/context, source-file location and a stable claim ID. Use data locators such as `data/elections/australia/victoria-2026/comparison.json#/sections/0/parties/0/claims/0`; add suffixes for individual assertions. Locate prose in the page source as well.
 - Check the current statement wording before reusing a prior finding. Confirm that the evidence supports the exact claim, including its scope, units, eligibility, dates and qualifications. Record any replacement or corroborating source separately.
 
 ### Repository citations

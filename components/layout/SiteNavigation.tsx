@@ -6,6 +6,7 @@ import styles from './SiteNavigation.module.css';
 
 const links = [
   { href: '/', label: 'Overview' },
+  { href: '/elections/', label: 'Elections' },
   { href: '/verification/', label: 'Verification' },
 ];
 
@@ -25,8 +26,8 @@ export default function SiteNavigation() {
         <nav className={styles.links} aria-label="Main navigation">
           {links.map(link => {
             const isCurrentPage = pathname?.replace(/\/$/, '') === link.href.replace(/\/$/, '');
-            const isElectionOverview = link.href === '/' && pathname?.startsWith('/elections/');
-            const current = isCurrentPage ? 'page' : isElectionOverview ? 'true' : undefined;
+            const isElectionSection = link.href === '/elections/' && pathname?.startsWith(link.href);
+            const current = isCurrentPage ? 'page' : isElectionSection ? 'true' : undefined;
             return <Link key={link.href} href={link.href} aria-current={current}>{link.label}</Link>;
           })}
         </nav>

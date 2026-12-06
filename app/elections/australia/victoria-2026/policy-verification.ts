@@ -1,11 +1,12 @@
-import { getVerificationRuns } from '../../../data/verification-log';
-import { findingAnchor, issueKinds, verificationRunHref } from '../../../data/verification-status';
-import type { PolicyVerification } from '../../../components/policies/types';
+import { getVictoria2026PolicyLocation } from '../../../../data/elections/australia/victoria-2026/policy-location';
+import { getVerificationRuns } from '../../../../data/verification-log';
+import { findingAnchor, issueKinds, verificationRunHref } from '../../../../data/verification-status';
+import type { PolicyVerification } from '../../../../components/policies/types';
 
 export function getPolicyVerification() {
-  const target = '/elections/victoria-2026';
+  const targets = ['/elections/victoria-2026', '/elections/australia/victoria-2026'];
   const runs = getVerificationRuns()
-    .filter(run => [target, `${target}/`, 'app/elections/victoria-2026/page.tsx'].includes(run.target))
+    .filter(run => targets.some(target => [target, `${target}/`, `app${target}/page.tsx`].includes(run.target)))
     .sort((a, b) => Date.parse(b.completedAt) - Date.parse(a.completedAt));
   const policies = new Map<string, PolicyVerification>();
   const seen = new Set<string>();
@@ -13,11 +14,11 @@ export function getPolicyVerification() {
 
   for (const run of runs) {
     for (const finding of run.findings) {
-      const location = /^data\/victoria-2026\.json#(\/sections\/\d+\/parties\/\d+\/claims\/\d+)(?: |$)/.exec(finding.location);
+      const location = getVictoria2026PolicyLocation(finding.location);
       if (!location || seen.has(finding.claimId)) continue;
       seen.add(finding.claimId);
 
-      const policy = location[1];
+      const policy = location.pointer;
       const current = policies.get(policy);
       const kind = issueKinds[finding.status] ?? 'supported';
       if (current && priority[issueKinds[current.status] ?? 'supported'] >= priority[kind]) continue;
