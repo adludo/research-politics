@@ -1,5 +1,6 @@
 import victoria2022SeatHistory from '../../../../../data/elections/australia/victoria/victoria-2022/seat-history.json';
 import { getLegislativeMinistry, type LegislativeVoteElection } from '../../../../../data/legislative-votes';
+import { australianMemberPath } from '../../../../../data/elections/australia/members';
 import type { SeatHolding } from '../../../../../data/seat-history';
 import { districtCodeAnchor, victorianDistrictTiles } from '../../../../../data/elections/australia/victoria/victorian-district-tiles';
 import { victorianSeatPalette } from '../../../../../data/elections/australia/victoria/victorian-seat-palette';
@@ -62,6 +63,7 @@ export default function MemberRollCall({ election, division, seats }: {
       return {
         id,
         name,
+        memberHref: australianMemberPath(election.termId, id),
         vote: ayeIds.has(id) ? 'Aye' : 'No',
         district: code ? { code, name: electorate, href: `#${districtCodeAnchor(code)}` } : undefined,
         partyId: partyId && partyCodes[partyId] ? partyId : undefined,
