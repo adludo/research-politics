@@ -14,6 +14,7 @@ interface LegislativeMember {
   id: string;
   name: string;
   chamber: ChamberId;
+  partyAffiliations: readonly { effective_on: string; party_id: string }[];
 }
 
 interface ProceedingsReference {
@@ -72,10 +73,12 @@ function joinElection(term: (typeof termRows)[number]): LegislativeVoteElection 
     source_id, source,
   ]));
   const termMembers = memberRegister.flatMap(({ member_id, name, terms: memberTerms }) =>
-    memberTerms.filter(belongsToTerm).map(({ chamber, member_key }) => ({ member_id, name, chamber, member_key })),
+    memberTerms.filter(belongsToTerm).map(({ chamber, member_key, party_affiliations }) => ({
+      member_id, name, chamber, member_key, party_affiliations,
+    })),
   );
-  const members = termMembers.map(({ member_id, name, chamber }) => ({
-    id: member_id, name, chamber,
+  const members = termMembers.map(({ member_id, name, chamber, party_affiliations }) => ({
+    id: member_id, name, chamber, partyAffiliations: party_affiliations,
   }));
   const memberIds = new Map(termMembers.map(row => [row.member_key, row.member_id]));
   const memberIdForKey = (key: number) => {
