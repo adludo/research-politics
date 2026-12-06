@@ -1,8 +1,17 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { elections } from '../../../../../data/elections';
 import { australianMemberIds, getAustralianMember } from '../../../../../data/elections/australia/members';
+import { getLegislativeVoteElection, getMemberLegislativeVotes } from '../../../../../data/legislative-votes';
+import { enactedLawIds, enactedLawPath, getEnactedLaw } from '../../victoria-2026/enacted-law-areas';
 
 type MemberPageProps = { params: Promise<{ memberId: string }> };
+
+const { precedingTerm } = elections['victoria-2026'];
+const voteElection = getLegislativeVoteElection(precedingTerm.jurisdiction, precedingTerm.electionOn);
+const enactedLaws = enactedLawIds.map(id => ({ id, ...getEnactedLaw(id) }))
+  .sort((left, right) => right.enactedOn.localeCompare(left.enactedOn));
 
 export const dynamicParams = false;
 export const generateStaticParams = () => australianMemberIds.map(memberId => ({ memberId }));
@@ -11,7 +20,7 @@ async function loadMember(params: MemberPageProps['params']) {
   const { memberId } = await params;
   const member = getAustralianMember(memberId);
   if (!member) notFound();
-  return member;
+  return { ...member, id: memberId };
 }
 
 export async function generateMetadata({ params }: MemberPageProps): Promise<Metadata> {
@@ -20,6 +29,9 @@ export async function generateMetadata({ params }: MemberPageProps): Promise<Met
 
 export default async function MemberPage({ params }: MemberPageProps) {
   const member = await loadMember(params);
+  const votes = voteElection ? getMemberLegislativeVotes(voteElection, member.id) : [];
+  const votedActIds = new Set(votes.map(({ actId }) => actId));
+  const laws = enactedLaws.filter(({ id }) => votedActIds.has(id));
 
   return (
     <main id="main" className="content-page" tabIndex={-1}>
@@ -28,6 +40,17 @@ export default async function MemberPage({ params }: MemberPageProps) {
         Last recorded party affiliation ·{' '}
         {member.source ? <a href={member.source}>{member.partyName}</a> : member.partyName ?? 'Unavailable'}
       </p>
+      <section className="surface-card" aria-labelledby="enacted-law-votes">
+        <h2 id="enacted-law-votes">Enacted laws voted on</h2>
+        <p>Recorded votes in Victoria’s 60th Parliament, including votes on amendments and passage.</p>
+        {laws.length ? (
+          <ul>
+            {laws.map(({ id, title }) => (
+              <li key={id}><Link href={enactedLawPath(id)} prefetch={false}>{title}</Link></li>
+            ))}
+          </ul>
+        ) : <p>No recorded votes on enacted laws for this member.</p>}
+      </section>
     </main>
   );
 }
