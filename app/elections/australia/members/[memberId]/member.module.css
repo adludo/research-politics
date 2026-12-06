@@ -4,8 +4,13 @@
   border-collapse: collapse;
 }
 
-.actColumn { width: 55%; }
-.emptyColumn { width: 1.75rem; }
+.actColumn { width: 42%; }
+.alignmentColumn { width: 34%; }
+
+@media (min-width: 48rem) {
+  .actColumn { width: 50%; }
+  .alignmentColumn { width: 28%; }
+}
 
 .votes th,
 .votes td {
@@ -48,3 +53,6 @@
 }
 
 .voteList abbr { text-decoration: none; }
+
+.alignment { font-size: .875rem; }
+.alignment .voteList { margin-block-start: .25rem; }
