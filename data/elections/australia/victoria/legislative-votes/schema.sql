@@ -27,6 +27,9 @@ CREATE TABLE legislative_votes.members (
     member_key integer NOT NULL CHECK (member_key > 0),
     name text NOT NULL,
     chamber text NOT NULL,
+    party_affiliations jsonb NOT NULL CHECK (
+        jsonb_typeof(party_affiliations) = 'array' AND party_affiliations <> '[]'::jsonb
+    ),
     PRIMARY KEY (term_id, member_id),
     UNIQUE (term_id, member_key)
 );
