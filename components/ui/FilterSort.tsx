@@ -97,6 +97,11 @@ export default function FilterSort<T>({ values, filters, sorts, itemLabel, child
             </select>
           </div>
         )}
+        {filters.length > 0 && (
+          <button type="button" className={styles.clearFilters} onClick={() => setSelections({})}>
+            Clear all filters
+          </button>
+        )}
       </div>
       {children(results)}
     </>
