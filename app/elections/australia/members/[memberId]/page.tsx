@@ -3,8 +3,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { elections } from '../../../../../data/elections';
 import { australianMemberIds, getAustralianMember } from '../../../../../data/elections/australia/members';
-import { getLegislativeVoteElection, getMemberLegislativeVotes } from '../../../../../data/legislative-votes';
+import { getLegislativeVoteElection, getLegislativeVoteSource, getMemberLegislativeVotes } from '../../../../../data/legislative-votes';
 import { enactedLawIds, enactedLawPath, getEnactedLaw } from '../../victoria-2026/enacted-law-areas';
+import styles from './member.module.css';
 
 type MemberPageProps = { params: Promise<{ memberId: string }> };
 
@@ -30,8 +31,8 @@ export async function generateMetadata({ params }: MemberPageProps): Promise<Met
 export default async function MemberPage({ params }: MemberPageProps) {
   const member = await loadMember(params);
   const votes = voteElection ? getMemberLegislativeVotes(voteElection, member.id) : [];
-  const votedActIds = new Set(votes.map(({ actId }) => actId));
-  const laws = enactedLaws.filter(({ id }) => votedActIds.has(id));
+  const votesByAct = Map.groupBy(votes, ({ actId }) => actId);
+  const laws = enactedLaws.filter(({ id }) => votesByAct.has(id));
 
   return (
     <main id="main" className="content-page" tabIndex={-1}>
@@ -44,11 +45,31 @@ export default async function MemberPage({ params }: MemberPageProps) {
         <h2 id="enacted-law-votes">Enacted laws voted on</h2>
         <p>Recorded votes in Victoria’s 60th Parliament, including votes on amendments and passage.</p>
         {laws.length ? (
-          <ul>
-            {laws.map(({ id, title }) => (
-              <li key={id}><Link href={enactedLawPath(id)} prefetch={false}>{title}</Link></li>
-            ))}
-          </ul>
+          <table className={styles.votes} aria-labelledby="enacted-law-votes">
+            <colgroup><col className={styles.actColumn} /><col /><col className={styles.emptyColumn} /></colgroup>
+            <thead>
+              <tr><th scope="col">Act</th><th scope="col">Vote</th><th scope="col" /></tr>
+            </thead>
+            <tbody>
+              {laws.map(({ id, title }) => (
+                <tr key={id}>
+                  <th scope="row">
+                    <Link className={styles.actTitle} href={enactedLawPath(id)} title={title} prefetch={false}>{title}</Link>
+                  </th>
+                  <td>
+                    <ul className={styles.voteList}>
+                      {votesByAct.get(id).map(({ divisionId, division, vote }) => {
+                        const source = getLegislativeVoteSource(voteElection, division.chamber, division.page);
+                        const label = `${vote === 'aye' ? 'Aye' : 'No'} · ${division.stage.replaceAll('-', ' ')}`;
+                        return <li key={divisionId}>{source ? <a href={source}>{label}</a> : label}</li>;
+                      })}
+                    </ul>
+                  </td>
+                  <td />
+                </tr>
+              ))}
+            </tbody>
+          </table>
         ) : <p>No recorded votes on enacted laws for this member.</p>}
       </section>
     </main>
