@@ -122,6 +122,12 @@ export default function MemberVoteTable({ rows, labelledBy, alignmentDescription
 
   const activeFilters = { act: Boolean(query || sort), vote: Boolean(vote), alignment: Boolean(alignment) };
 
+  function clearFilters() {
+    setSearch('');
+    setVote('');
+    setAlignment('');
+  }
+
   if (!rows.length) return <p>No recorded votes on enacted laws for this member.</p>;
 
   return (
@@ -131,6 +137,10 @@ export default function MemberVoteTable({ rows, labelledBy, alignmentDescription
         {Object.values(voteStages).map(({ code, label }) => <span key={code}>{code} · {label}</span>)}
       </p>
       <p id={alignmentKeyId}>{alignmentDescription}</p>
+      <div className={styles.filterBar}>
+        <p className={styles.filterCount} role="status">Showing {results.length} of {rows.length} Acts</p>
+        <button type="button" className={styles.clearFilters} onClick={clearFilters}>Clear all filters</button>
+      </div>
       <table className={styles.votes} aria-labelledby={labelledBy} aria-describedby={`${voteKeyId} ${alignmentKeyId}`}>
         <colgroup><col className={styles.actColumn} /><col /><col className={styles.alignmentColumn} /></colgroup>
         <thead>
@@ -198,7 +208,6 @@ export default function MemberVoteTable({ rows, labelledBy, alignmentDescription
                   </div>
                 )}
               </div>
-              <p className={styles.filterCount} role="status">Showing {results.length} of {rows.length} Acts</p>
             </td>
           </tr>
           {results.length
