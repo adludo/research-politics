@@ -1,12 +1,12 @@
 # Legislative votes
 
-The website reads seven JSON files through [legislative-votes.ts](../../../../legislative-votes.ts). Each shared roll call stores two compact lists of member keys. Import expands those lists into the individual rows defined by [schema.sql](schema.sql).
+The website reads the Australian member register and six term-specific vote files through [legislative-votes.ts](../../../../legislative-votes.ts). Each shared roll call stores two compact lists of member keys. Import expands those lists into the individual rows defined by [schema.sql](schema.sql).
 
 | Table | What one row represents |
 | --- | --- |
 | `terms` | A parliamentary term, identified by jurisdiction and election date |
 | `sources` | A parliamentary proceedings or roster source within the term |
-| `members` | A member in the term roster, with a stable numeric key for the roll-call lists |
+| `members` | A member in the term roster, with a stable numeric key and a dated party affiliation history |
 | `roll_calls` | A reusable roll-call ID. The JSON also holds its Aye and No key lists |
 | `votes` | An individual Aye or No keyed by member ID. Generated during import |
 | `divisions` | A particular motion and its referenced roll call |
@@ -15,9 +15,15 @@ The website reads seven JSON files through [legislative-votes.ts](../../../../le
 
 Use `term_id` in each join. Member keys are assigned within a term and stay fixed when roster rows are reordered. Act IDs join to the Act catalog in [legislation.json](../victoria-2026/legislation.json) under the term's jurisdiction. Store the vote tables for each election interval in the edition that lists the corresponding Acts. Use the preceding term’s election date in the key, such as `AU-VIC:2022-11-26` for the Acts listed with Victoria 2026. Reuse a roll call only if both sets of member keys match. A member outside both lists has no recorded vote. A chamber passage row can have zero named divisions.
 
+## Australian member register
+
+Add members from Australian jurisdictions to [members.json](../../members.json). Each row covers one member in one term. Use `term_id` and `member_id` to identify the row and `term_id` and `member_key` to resolve votes. The jurisdiction is part of `term_id`, so different jurisdictions and terms can use the same numeric keys.
+
+Record `party_affiliations` in ascending order by `effective_on`. Include the initial affiliation in the term and any subsequent changes, with a `party_id` and a `source_url` for each entry. The register currently contains Victoria’s 60th Parliament. Its affiliation dates and party IDs follow the [Victorian 2022 seat history](../victoria-2022/seat-history.json), which also records when members left office.
+
 ## Ministry records
 
-Store the term’s ministry roster in the edition’s [legislative-ministries.json](../victoria-2026/legislative-ministries.json) using its `term_id` from `terms.json`. List membership changes in ascending date order. The first record's `add` list establishes the initial roster. Each later record adds or removes IDs from `members.json` and includes a source for the change. The Act page uses the roster in effect on the sitting date.
+Store the term’s ministry roster in the edition’s [legislative-ministries.json](../victoria-2026/legislative-ministries.json) using its `term_id` from `terms.json`. List membership changes in ascending date order. The first record's `add` list establishes the initial roster. Each later record adds or removes IDs from the Australian member register for that term and includes a source for the change. The Act page uses the roster in effect on the sitting date.
 
 ## Import into PostgreSQL or Supabase
 
@@ -25,18 +31,25 @@ Run from the repository root using a connection with permission to create the `l
 
 ```sh
 python3 - <<'PY'
+import json
 import os
 import subprocess
 from pathlib import Path
 
 directory = Path('data/elections/australia/victoria/victoria-2026/legislative-votes')
+member_path = Path('data/elections/australia/members.json')
 schema_path = Path('data/elections/australia/victoria/legislative-votes/schema.sql')
 tables = ('terms', 'sources', 'members', 'roll_calls', 'divisions',
           'act_passages', 'act_divisions')
 delimiter = '$vote_data$'
+term_ids = {term['term_id'] for term in json.loads((directory / 'terms.json').read_text())}
 
 def json_literal(table):
-    rows = (directory / f'{table}.json').read_text()
+    if table == 'members':
+        members = json.loads(member_path.read_text())
+        rows = json.dumps([member for member in members if member['term_id'] in term_ids])
+    else:
+        rows = (directory / f'{table}.json').read_text()
     if delimiter in rows:
         raise ValueError(f'Unexpected SQL delimiter in {table}.json')
     return f'{delimiter}{rows}{delimiter}::jsonb'
