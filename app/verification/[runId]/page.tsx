@@ -1,5 +1,4 @@
 import MemberNames from '../../../components/ui/MemberNames';
-import { victoria2022TermId } from '../../../data/elections/australia/members';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -56,9 +55,9 @@ function Finding({ finding, party, id }: FindingEntry) {
         <strong>Status:</strong>{' '}
         <VerificationBadge status={finding.status} />
       </p>
-      <p><strong>Statement:</strong> <MemberNames text={finding.statement} termId={victoria2022TermId} /></p>
-      <p><MemberNames text={finding.explanation.replace(/^HTTP 200[.;]\s*/i, '')} termId={victoria2022TermId} /></p>
-      {finding.suggestedCorrection && <p><strong>Suggested correction:</strong> <MemberNames text={finding.suggestedCorrection} termId={victoria2022TermId} /></p>}
+      <p><strong>Statement:</strong> <MemberNames text={finding.statement} /></p>
+      <p><MemberNames text={finding.explanation.replace(/^HTTP 200[.;]\s*/i, '')} /></p>
+      {finding.suggestedCorrection && <p><strong>Suggested correction:</strong> <MemberNames text={finding.suggestedCorrection} /></p>}
       <ul>{finding.sourceIds.map(id => {
         const source = getVerificationSource(id);
         return <li key={id}><a href={source.url}>{source.url}</a></li>;
@@ -72,7 +71,7 @@ function Finding({ finding, party, id }: FindingEntry) {
             <p><a href={source.url}>{source.title ?? source.url}</a> — {source.publisher ?? 'Publisher not established'}</p>
             <p>Retrieved: <time dateTime={evidence.retrievedAt}>{evidence.retrievedAt}</time></p>
             <p>Published: {source.publicationDate ?? 'Not shown'} · Updated: {source.updateDate ?? 'Not shown'}</p>
-            {evidence.quote && <blockquote><MemberNames text={evidence.quote} termId={victoria2022TermId} /></blockquote>}
+            {evidence.quote && <blockquote><MemberNames text={evidence.quote} /></blockquote>}
             {httpStatus && httpStatus !== '200' && <p>{evidence.accessNote}</p>}
           </div>
         );
@@ -109,7 +108,7 @@ function StatementContents({ runId, areas }: FindingAreaProps) {
                     <code>{finding.claimId}</code>{party && ` · ${party}`}
                   </a>
                   {issueKinds[finding.status] && <VerificationBadge status={finding.status} />}
-                  <span id={`contents-${id}`} className={styles.statement}><MemberNames text={finding.statement} termId={victoria2022TermId} /></span>
+                  <span id={`contents-${id}`} className={styles.statement}><MemberNames text={finding.statement} /></span>
                 </li>
               ))}
             </ul>
@@ -150,7 +149,7 @@ export default async function VerificationRunPage({ params }: { params: Promise<
       <Link href="/verification/" className="back-link">Back to the verification log</Link>
       <h1>Verification run</h1>
       <p id={run.id}>{run.target} · {timestamp(run.completedAt)} Melbourne · {run.status} · {conflict} conflicts · {gap} gaps</p>
-      <p><MemberNames text={run.summary} termId={victoria2022TermId} /></p>
+      <p><MemberNames text={run.summary} /></p>
       <StatementContents runId={run.id} areas={areas} />
       <dl className={styles.metadata}>
         <dt>Run</dt><dd>{run.id}</dd>

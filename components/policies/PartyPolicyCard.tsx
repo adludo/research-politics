@@ -15,14 +15,13 @@ const policyDateFormat = new Intl.DateTimeFormat('en-AU', {
 export interface PartyPolicyCardProps {
   id: string;
   party: PartyPolicies;
-  memberTermId?: string;
   headingLevel?: 3 | 4 | 5;
   sources: PolicySources;
   referenceStatus?: string;
   verification?: readonly (PolicyVerification | undefined)[];
 }
 
-export default function PartyPolicyCard({ id, party, memberTermId, sources, referenceStatus, verification, headingLevel = 3 }: PartyPolicyCardProps) {
+export default function PartyPolicyCard({ id, party, sources, referenceStatus, verification, headingLevel = 3 }: PartyPolicyCardProps) {
   return (
     <article>
       <ExpandableSection
@@ -49,7 +48,7 @@ export default function PartyPolicyCard({ id, party, memberTermId, sources, refe
                     </div>
                   )}
                   <p>
-                    {memberTermId ? <MemberNames text={claim.text} termId={memberTermId} /> : claim.text}
+                    <MemberNames text={claim.text} />
                     {verification && <VerificationBadge status={finding?.status ?? 'pending'} href={finding?.href} />}
                   </p>
                   <SourceReference source={source} statusLabel={referenceStatus} />

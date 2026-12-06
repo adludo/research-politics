@@ -4,7 +4,6 @@ import EnactedLaws from './EnactedLaws';
 import VictorianElectionMaps from './VictorianElectionMaps';
 import { enactedLawAreas } from './enacted-law-areas';
 import comparison from '../../../../data/elections/australia/victoria/victoria-2026/comparison.json';
-import { victoria2022TermId } from '../../../../data/elections/australia/members';
 import MemberNames from '../../../../components/ui/MemberNames';
 import { australianParties } from '../../../../data/elections/australia/parties';
 import { elections } from '../../../../data/elections';
@@ -60,7 +59,6 @@ function ProposedPolicies() {
   return (
     <PolicyComparison
       headingLevel={4}
-      memberTermId={victoria2022TermId}
       sections={comparison.sections}
       sources={comparison.sources}
       verificationNotice="Status badges link to the recorded findings for each policy."
@@ -131,7 +129,7 @@ function Calendar() {
         (announcementsByDate[claim.date.value] ??= []).push({
           party: party.name,
           area: section.title,
-          text: <MemberNames text={claim.text} termId={victoria2022TermId} />,
+          text: <MemberNames text={claim.text} />,
           sourceUrl: claim.date.url,
         });
       }

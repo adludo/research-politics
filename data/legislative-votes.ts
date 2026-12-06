@@ -1,4 +1,4 @@
-import memberRows from './elections/australia/members.json';
+import memberRegister from './elections/australia/members.json';
 import actDivisionRows from './elections/australia/victoria/victoria-2026/legislative-votes/act_divisions.json';
 import passageRows from './elections/australia/victoria/victoria-2026/legislative-votes/act_passages.json';
 import divisionRows from './elections/australia/victoria/victoria-2026/legislative-votes/divisions.json';
@@ -71,7 +71,9 @@ function joinElection(term: (typeof termRows)[number]): LegislativeVoteElection 
   const sources = Object.fromEntries(sourceRows.filter(belongsToTerm).map(({ term_id, source_id, ...source }) => [
     source_id, source,
   ]));
-  const termMembers = memberRows.filter(belongsToTerm);
+  const termMembers = memberRegister.flatMap(({ member_id, name, terms: memberTerms }) =>
+    memberTerms.filter(belongsToTerm).map(({ chamber, member_key }) => ({ member_id, name, chamber, member_key })),
+  );
   const members = termMembers.map(({ member_id, name, chamber }) => ({
     id: member_id, name, chamber,
   }));

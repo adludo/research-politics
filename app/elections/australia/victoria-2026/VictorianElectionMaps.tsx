@@ -2,7 +2,7 @@ import { buildDistrictSeatMap } from '../../../../data/district-seat-map';
 import { victorianSeatPalette } from '../../../../data/elections/australia/victoria/victorian-seat-palette';
 import victoria2022SeatHistory from '../../../../data/elections/australia/victoria/victoria-2022/seat-history.json';
 import provisional from '../../../../data/elections/australia/victoria/victoria-2026/district-results.json';
-import { memberPathByName, victoria2022TermId } from '../../../../data/elections/australia/members';
+import { memberPathByName } from '../../../../data/elections/australia/members';
 import DistrictMapSnapshots from './DistrictMapSnapshots';
 
 const lastParliamentDay = new Date(victoria2022SeatHistory.parliamentExpiredOn);
@@ -16,7 +16,7 @@ const beforeElection = buildDistrictSeatMap({
 });
 
 const beforeSeats = Object.fromEntries(Object.entries(beforeElection.seats).map(([district, seat]) => [
-  district, { ...seat, memberHref: seat.member ? memberPathByName(victoria2022TermId, seat.member, 'assembly') : undefined },
+  district, { ...seat, memberHref: seat.member ? memberPathByName(seat.member) : undefined },
 ]));
 
 const provisionalSnapshot = buildDistrictSeatMap({
@@ -37,7 +37,7 @@ const provisionalSeats = Object.fromEntries(Object.values(provisional.seats).map
 
   return [seat.electorate, {
     ...mapped, member, detail,
-    memberHref: member ? memberPathByName(victoria2022TermId, member, 'assembly') : undefined,
+    memberHref: member ? memberPathByName(member) : undefined,
   }];
 }));
 

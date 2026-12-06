@@ -5,7 +5,6 @@ import styles from './PolicyComparison.module.css';
 
 export interface PolicyComparisonProps {
   sections: readonly PolicyArea[];
-  memberTermId?: string;
   headingLevel?: 2 | 3 | 4;
   sources: PolicySources;
   verificationNotice: string;
@@ -14,7 +13,7 @@ export interface PolicyComparisonProps {
 }
 
 export default function PolicyComparison({
-  sections, memberTermId, sources, verificationNotice, referenceStatus, policyVerification, headingLevel = 2,
+  sections, sources, verificationNotice, referenceStatus, policyVerification, headingLevel = 2,
 }: PolicyComparisonProps) {
   const partyHeadingLevel = (headingLevel + 1) as 3 | 4 | 5;
 
@@ -37,7 +36,6 @@ export default function PolicyComparison({
             {section.parties.map((party, partyIndex) => (
               <PartyPolicyCard key={party.name} id={`${section.id}-party-${partyIndex + 1}`} party={party} sources={sources} referenceStatus={referenceStatus}
                 headingLevel={partyHeadingLevel}
-                memberTermId={memberTermId}
                 verification={policyVerification && party.claims.map((_, claimIndex) =>
                   policyVerification.get(`/sections/${index}/parties/${partyIndex}/claims/${claimIndex}`)
                 )} />

@@ -63,7 +63,7 @@ export default function MemberRollCall({ election, division, seats }: {
       return {
         id,
         name,
-        memberHref: australianMemberPath(election.termId, id),
+        memberHref: australianMemberPath(id),
         vote: ayeIds.has(id) ? 'Aye' : 'No',
         district: code ? { code, name: electorate, href: `#${districtCodeAnchor(code)}` } : undefined,
         partyId: partyId && partyCodes[partyId] ? partyId : undefined,
