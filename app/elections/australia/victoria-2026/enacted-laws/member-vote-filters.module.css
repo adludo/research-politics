@@ -1,0 +1,19 @@
+.filterBar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-block-start: .4rem; }
+.filterToggle {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.75rem;
+  min-height: 2.75rem;
+  padding: .4rem;
+  border: 1px solid var(--border-strong);
+  border-radius: .35rem;
+  background: var(--surface);
+  color: var(--accent);
+  cursor: pointer;
+}
+.filterToggle:hover { background: var(--surface-soft); }
+.filterToggle[aria-expanded="true"] { background: var(--accent); color: var(--surface); }
+.controls:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .5rem .75rem; margin-block: .4rem .75rem; }
+.controls > div { display: grid; min-width: 0; gap: .25rem; font-size: .875rem; font-weight: 600; }
+.controls :is(input, select) { width: 100%; min-width: 0; min-height: 2.5rem; padding: .3rem .5rem; border: 1px solid var(--border-strong); border-radius: .35rem; background: var(--surface); color: inherit; font: inherit; font-weight: 400; }
+.filterBar .resultCount { margin-block: .4rem; color: var(--muted); font-size: .875rem; }
