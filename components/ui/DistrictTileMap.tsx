@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
-import type { DistrictTile } from '../../data/victorian-district-tiles';
+import type { DistrictTile } from '../../data/elections/australia/victoria/victorian-district-tiles';
 import type { DistrictSeat } from '../../data/district-seat-map';
 import AnchoredDetailPanel from './AnchoredDetailPanel';
 import DistrictCodeKey from './DistrictCodeKey';

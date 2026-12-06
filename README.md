@@ -37,9 +37,13 @@ Start with `app/page.tsx` for the homepage and `app/globals.css` for styling. Ad
 
 The former sample articles and voting model have been removed, including their topic URLs. The project uses system fonts and has no external font requests, analytics or tracking scripts.
 
-## Victorian election comparison draft
+## Election pages
 
-`/elections/victoria-2026/` organises the contributor's 18 November 2026 summary into nine policy areas. `data/victoria-2026.json` stores the claims, supplied citations and verification metadata separately from presentation. The draft is marked `noindex` and prominently labelled as unverified; citations and current-election relevance could not be checked because all 34 source requests returned proxy 403 errors. Source labels derived from URLs are not authenticated document titles. Null publication and verification dates are intentional.
+`/elections/` lists countries and owns the styling shared by election indexes and edition pages. `/elections/australia/` lists national and state elections at the same level. Australian editions share the palette in `data/elections/australia/parties.ts`. Each election edition has its own route. Victorian data lives under `data/elections/australia/victoria/`. Shared district layouts and seat styling sit at the Victoria level. Election results, policy comparisons, enacted Acts and related parliamentary votes sit in the edition folder, such as `victoria-2026/`.
+
+`/elections/australia/victoria-2026/` organises the contributor's 18 November 2026 summary into nine policy areas. `data/elections/australia/victoria/victoria-2026/comparison.json` stores the claims, supplied citations and verification metadata separately from presentation. The edition also lists Acts that received Royal Assent during the 2022–26 election cycle.
+
+The draft is marked `noindex`. All 34 source requests in the initial check returned proxy 403 errors. Source labels derived from URLs are not authenticated document titles. Null publication and verification dates are intentional.
 
 Before marking claims verified, read the exact source, record authentic document metadata and a successful access date, confirm eligibility, amounts, timelines and election relevance, distinguish new commitments from existing programs, and corroborate consequential or disputed claims. Do not treat a successful URL request alone as factual verification. See `AGENTS.md` for the full editorial rules.
 

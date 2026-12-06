@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getVerificationEvidence, getVerificationRun, getVerificationSource, verificationRunIds } from '../../../data/verification-log';
 import { countIssues, timestamp } from '../run-summary';
-import comparison from '../../../data/victoria-2026.json';
+import comparison from '../../../data/elections/australia/victoria/victoria-2026/comparison.json';
+import { getVictoria2026PolicyLocation } from '../../../data/elections/australia/victoria/victoria-2026/policy-location';
 import type { VerificationRun, VerificationFinding } from '../../../data/verification-types';
 import { findingAnchor, issueKinds, verificationRunHref } from '../../../data/verification-status';
 import BackToTop from '../../../components/ui/BackToTop';
@@ -34,12 +35,12 @@ interface FindingArea {
 function groupFindings(run: VerificationRun) {
   const areas = new Map<string, FindingArea>();
   for (const finding of run.findings) {
-    const location = /^data\/victoria-2026\.json#\/sections\/\d+\/parties\/\d+\/claims\/\d+ \(assertion \d+; (.+)\)$/.exec(finding.location);
-    const policyId = location && /^(.+)-\d+-\d+-\d+$/.exec(finding.claimId)?.[1];
+    const party = getVictoria2026PolicyLocation(finding.location)?.party;
+    const policyId = party && /^(.+)-\d+-\d+-\d+$/.exec(finding.claimId)?.[1];
     const areaId = policyId || (finding.claimId.startsWith('page-') ? 'page-context' : 'other');
     const title = policyAreas.get(areaId) ?? (policyId || (areaId === 'page-context' ? 'Page context' : 'Other statements'));
     const area = areas.get(areaId) ?? { id: areaId, title, entries: [] };
-    area.entries.push({ finding, party: location?.[1], id: findingAnchor(run.id, finding.claimId) });
+    area.entries.push({ finding, party, id: findingAnchor(run.id, finding.claimId) });
     areas.set(areaId, area);
   }
   return [...areas.values()];

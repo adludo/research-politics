@@ -1,5 +1,3 @@
-import victoria2022 from './seat-history/victoria-2022.json';
-
 export interface SeatHolder {
   member: string;
   partyId: string;
@@ -35,8 +33,6 @@ export interface SeatHolding {
   holder: SeatHolder | null;
   status: 'occupied' | 'pending' | 'vacant';
 }
-
-export const victoria2022SeatHistory = victoria2022 satisfies SeatHistory;
 
 /** Reconstructs holdings using known results and changes effective by an ISO date, inclusive. */
 export function getSeatHoldings(history: SeatHistory, on: string): SeatHolding[] {

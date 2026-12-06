@@ -1,3 +1,6 @@
+import type { ElectionParty } from '../components/elections/types';
+import { australianParties } from './elections/australia/parties';
+
 export interface ElectionTerm {
   jurisdiction: string;
   electionOn: string;
@@ -8,7 +11,9 @@ interface ElectionDescriptor {
   title: string;
   description: string;
   date: string;
-  winner?: { name: string; shortName: string; colour: string };
+  country: string;
+  level: 'national' | 'state';
+  winner?: ElectionParty;
   precedingTerm?: ElectionTerm;
 }
 
@@ -19,11 +24,13 @@ export const elections: Readonly<Record<string, ElectionDescriptor>> = {
     title: '2026 Victorian state election',
     description: 'Enacted Victorian laws, party policies, verification findings and state budget figures for the 2026 state election.',
     date: '2026-11-28',
-    winner: { name: 'Liberal—National Party Coalition', shortName: 'LNP Coalition', colour: '#2364b3' },
+    country: 'australia',
+    level: 'state',
+    winner: australianParties.coalition,
     precedingTerm: { jurisdiction: 'AU-VIC', electionOn: '2022-11-26' },
   },
 };
 
 export function electionPath(slug: string) {
-  return `/elections/${slug}/`;
+  return `/elections/${elections[slug].country}/${slug}/`;
 }

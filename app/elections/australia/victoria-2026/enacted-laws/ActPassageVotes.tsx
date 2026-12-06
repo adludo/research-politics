@@ -1,8 +1,9 @@
-import type { ElectionTerm } from '../../../../data/elections';
-import { getLegislativeVoteElection, getLegislativeVoteSource } from '../../../../data/legislative-votes';
-import { getSeatHoldings, victoria2022SeatHistory } from '../../../../data/seat-history';
-import DistrictCodeKey from '../../../../components/ui/DistrictCodeKey';
-import { victorianDistrictTiles } from '../../../../data/victorian-district-tiles';
+import victoria2022SeatHistory from '../../../../../data/elections/australia/victoria/victoria-2022/seat-history.json';
+import type { ElectionTerm } from '../../../../../data/elections';
+import { getLegislativeVoteElection, getLegislativeVoteSource } from '../../../../../data/legislative-votes';
+import { getSeatHoldings } from '../../../../../data/seat-history';
+import DistrictCodeKey from '../../../../../components/ui/DistrictCodeKey';
+import { victorianDistrictTiles } from '../../../../../data/elections/australia/victoria/victorian-district-tiles';
 import MemberRollCall from './MemberRollCall';
 import styles from './enacted-laws.module.css';
 

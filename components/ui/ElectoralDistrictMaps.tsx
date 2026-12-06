@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
-import { boundaryAsset, districtTargets, melbourneView, victoriaView } from '../../data/victorian-district-map';
+import { boundaryAsset, districtTargets, melbourneView, victoriaView } from '../../data/elections/australia/victoria/victorian-district-map';
 import type { DistrictSeat } from '../../data/district-seat-map';
 import AnchoredDetailPanel from './AnchoredDetailPanel';
 import DistrictSeatDetails from './DistrictSeatDetails';

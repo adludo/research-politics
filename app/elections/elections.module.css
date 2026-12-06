@@ -1,0 +1,53 @@
+.directory { padding-block: clamp(2.5rem, 6vw, 5rem) 4rem; }
+
+.directory h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.3rem, 5.6vw, 4.5rem);
+  line-height: 1.09;
+}
+
+.elections {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  align-items: end;
+  gap: .65rem 1rem;
+  height: 100%;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: linear-gradient(to right, var(--surface-accent) 62%, var(--tile-end-colour, #626b70) 93%);
+  text-decoration: none;
+}
+
+.tile:hover { border-color: var(--border-strong); }
+.tile:hover .name { text-decoration: underline; }
+.tileMeta { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; font-size: .85rem; font-weight: 600; }
+.tileMeta time { color: var(--muted); }
+.winner { padding: .125rem .4rem; border-radius: .3rem; background: var(--surface); color: var(--ink); text-align: end; overflow-wrap: anywhere; }
+.name { max-inline-size: 70%; font-size: clamp(1.35rem, 2.5vw, 1.75rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.15; }
+.arrow { color: var(--surface); font-size: 1.2rem; line-height: 1; }
+.electionGroups { display: grid; gap: 1.5rem; }
+.electionGroups h2 { margin: 0 0 .75rem; }
+.electionGroups p { margin: 0; color: var(--muted); }
+
+.context { margin-top: 1.5rem; }
+.result { margin: -.4rem 0 0; font-size: 1.1rem; }
+.sectionLinks { margin: 0; padding-inline-start: 1.5rem; }
+.sectionLinks > li::marker, .sectionLinks > li > a { font-weight: 700; color: var(--accent); }
+.sectionLinks li + li { margin-top: .45rem; }
+.topics { margin: .4rem 0 0 1rem; font-size: .9rem; }
+.topics summary { cursor: pointer; color: var(--muted); }
+.topics ul { margin: .4rem 0 0; padding-inline-start: 1.25rem; }
+.detailSection { scroll-margin-top: 1.5rem; padding-block-start: 1.25rem; border-block-start: 2px solid var(--border-strong); }
+.sectionHeading { margin-block: 0 1rem; font-size: clamp(1.65rem, 4vw, 2.2rem); font-weight: 750; }

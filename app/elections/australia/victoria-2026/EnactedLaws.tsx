@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import ExpandableSection from '../../../components/ui/ExpandableSection';
+import ExpandableSection from '../../../../components/ui/ExpandableSection';
 import { enactedLawAreas, enactedLawPath, formatAssentDate } from './enacted-law-areas';
 import styles from './election.module.css';
 

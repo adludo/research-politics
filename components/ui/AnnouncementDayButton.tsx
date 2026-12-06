@@ -1,20 +1,19 @@
 import type { MouseEventHandler } from 'react';
+import type { ElectionParty } from '../elections/types';
 import styles from './ElectionCalendar.module.css';
 
 const dateFormat = new Intl.DateTimeFormat('en-AU', { dateStyle: 'long', timeZone: 'UTC' });
-const calendarParties = [
-  { name: 'Labor', label: 'Labor', marker: styles.labor },
-  { name: 'Liberal—National Party Coalition', label: 'LNP Coalition', marker: styles.coalition },
-  { name: 'Greens', label: 'Greens', marker: styles.greens },
-  { name: 'One Nation', label: 'One Nation', marker: styles.oneNation },
-];
 
-export function CalendarPartyLegend() {
+function PartyDot({ colour }: { colour: string }) {
+  return <span className={styles.partyDot} style={{ backgroundColor: colour }} aria-hidden="true" />;
+}
+
+export function CalendarPartyLegend({ parties }: { parties: readonly ElectionParty[] }) {
   return (
     <ul className={styles.partyLegend} aria-label="Party colours">
-      {calendarParties.map(party => (
+      {parties.map(party => (
         <li key={party.name}>
-          <span className={`${styles.partyDot} ${party.marker}`} aria-hidden="true" />
+          <PartyDot colour={party.colour} />
           {party.label}
         </li>
       ))}
@@ -22,17 +21,18 @@ export function CalendarPartyLegend() {
   );
 }
 
-export default function AnnouncementDayButton({ date, parties, milestone, expanded, panelId, onClick }: {
+export default function AnnouncementDayButton({ date, announcementParties, parties, milestone, expanded, panelId, onClick }: {
   date: string;
-  parties: readonly string[];
+  announcementParties: readonly string[];
+  parties: readonly ElectionParty[];
   milestone?: string;
   expanded: boolean;
   panelId: string;
   onClick: MouseEventHandler<HTMLButtonElement>;
 }) {
   const day = new Date(date);
-  const partyNames = [...new Set(parties)];
-  const markers = calendarParties.filter(party => partyNames.includes(party.name));
+  const partyNames = [...new Set(announcementParties)];
+  const markers = parties.filter(party => partyNames.includes(party.name));
   const label = `${dateFormat.format(day)}, policy announcements from ${partyNames.join(', ')}${milestone ? `, ${milestone}` : ''}`;
 
   return (
@@ -49,7 +49,7 @@ export default function AnnouncementDayButton({ date, parties, milestone, expand
       </time>
       {markers.length > 0 && (
         <span className={styles.partyDots} aria-hidden="true">
-          {markers.map(party => <span key={party.name} className={`${styles.partyDot} ${party.marker}`} />)}
+          {markers.map(party => <PartyDot key={party.name} colour={party.colour} />)}
         </span>
       )}
     </button>

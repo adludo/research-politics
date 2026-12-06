@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { electionPath, elections } from '../../../../../data/elections';
+import { electionPath, elections } from '../../../../../../data/elections';
 import { enactedLawIds, formatAssentDate, getEnactedLaw } from '../../enacted-law-areas';
 import ActPassageVotes from '../ActPassageVotes';
 import styles from '../enacted-laws.module.css';

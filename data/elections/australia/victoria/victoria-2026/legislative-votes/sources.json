@@ -1,5 +1,5 @@
 [
   {"term_id": "AU-VIC:2022-11-26", "source_id": "assembly", "title": "Legislative Assembly of Victoria, consolidated Votes and Proceedings, 60th Parliament", "url": "https://www.parliament.vic.gov.au/4abda0/globalassets/sections-shared/parliamentary-activity/assembly-historical-records/consolidated-votes/consolidated-votes-2022-26.pdf"},
   {"term_id": "AU-VIC:2022-11-26", "source_id": "council", "title": "Legislative Council of Victoria, Minutes of the Proceedings, 60th Parliament", "url": "https://www.parliament.vic.gov.au/4ab17e/contentassets/635868360aec45c5bf528398c25d91c6/combined-60th-parliament-minutes.pdf"},
-  {"term_id": "AU-VIC:2022-11-26", "source_id": "roster", "title": "Victorian 2022 seat history and recorded membership changes", "path": "data/seat-history/victoria-2022.json"}
+  {"term_id": "AU-VIC:2022-11-26", "source_id": "roster", "title": "Victorian 2022 seat history and recorded membership changes", "path": "data/elections/australia/victoria/victoria-2022/seat-history.json"}
 ]

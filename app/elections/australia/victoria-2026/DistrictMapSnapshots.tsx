@@ -1,11 +1,11 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import { victorianDistrictTiles } from '../../../data/victorian-district-tiles';
-import { DistrictMapSelectionProvider } from '../../../components/ui/DistrictMapSelection';
-import DistrictTileMap from '../../../components/ui/DistrictTileMap';
-import ElectoralDistrictMaps from '../../../components/ui/ElectoralDistrictMaps';
-import type { DistrictSeatMap } from '../../../data/district-seat-map';
+import { victorianDistrictTiles } from '../../../../data/elections/australia/victoria/victorian-district-tiles';
+import { DistrictMapSelectionProvider } from '../../../../components/ui/DistrictMapSelection';
+import DistrictTileMap from '../../../../components/ui/DistrictTileMap';
+import ElectoralDistrictMaps from '../../../../components/ui/ElectoralDistrictMaps';
+import type { DistrictSeatMap } from '../../../../data/district-seat-map';
 import styles from './election.module.css';
 
 function SnapshotToggle({ mapName, showProvisional, onChange }: {

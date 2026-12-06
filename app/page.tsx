@@ -1,37 +1,16 @@
 import Link from 'next/link';
-import type { CSSProperties } from 'react';
+import ElectionTiles from '../components/elections/ElectionTiles';
 import { electionPath, elections } from '../data/elections';
+import electionStyles from './elections/elections.module.css';
 import styles from './page.module.css';
 
-const electionDate = new Intl.DateTimeFormat('en-AU', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
+const entries = Object.entries(elections).map(([slug, election]) => ({ ...election, href: electionPath(slug) }));
 
 export default function Home() {
   return (
-    <main id="main" className={styles.home}>
+    <main id="main" className={electionStyles.directory} tabIndex={-1}>
       <h1>Elections</h1>
-      <ul className={styles.elections}>
-        {Object.entries(elections).map(([slug, { name, date, winner }]) => (
-          <li key={slug}>
-            <Link
-              className={styles.tile}
-              href={electionPath(slug)}
-              style={winner ? { '--tile-end-colour': winner.colour } as CSSProperties : undefined}
-            >
-              <div className={styles.tileMeta}>
-                <time dateTime={date}>{electionDate.format(new Date(date))}</time>
-                {winner && <span className={styles.winner}>{winner.shortName}</span>}
-              </div>
-              <span className={styles.name}>{name}</span>
-              <span className={styles.arrow} aria-hidden="true">→</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <ElectionTiles items={entries} />
       <Link href="/budgets/victoria/" className={styles.budgetLink}>Victorian state budget</Link>
     </main>
   );

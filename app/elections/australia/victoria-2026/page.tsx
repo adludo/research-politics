@@ -3,20 +3,22 @@ import Link from 'next/link';
 import EnactedLaws from './EnactedLaws';
 import VictorianElectionMaps from './VictorianElectionMaps';
 import { enactedLawAreas } from './enacted-law-areas';
-import comparison from '../../../data/victoria-2026.json';
-import { elections } from '../../../data/elections';
-import VictorianBudgetChart from '../../../components/budgets/VictorianBudgetChart';
-import PolicyComparison from '../../../components/policies/PolicyComparison';
-import SourceReference from '../../../components/policies/SourceReference';
-import BackToTop from '../../../components/ui/BackToTop';
-import ElectionCalendar from '../../../components/ui/ElectionCalendar';
-import { CalendarPartyLegend } from '../../../components/ui/AnnouncementDayButton';
-import type { CalendarAnnouncement } from '../../../components/ui/CalendarAnnouncementPanel';
-import ExpandableSection from '../../../components/ui/ExpandableSection';
+import comparison from '../../../../data/elections/australia/victoria/victoria-2026/comparison.json';
+import { australianParties } from '../../../../data/elections/australia/parties';
+import { elections } from '../../../../data/elections';
+import VictorianBudgetChart from '../../../../components/budgets/VictorianBudgetChart';
+import PolicyComparison from '../../../../components/policies/PolicyComparison';
+import SourceReference from '../../../../components/policies/SourceReference';
+import BackToTop from '../../../../components/ui/BackToTop';
+import ElectionCalendar from '../../../../components/ui/ElectionCalendar';
+import { CalendarPartyLegend } from '../../../../components/ui/AnnouncementDayButton';
+import type { CalendarAnnouncement } from '../../../../components/ui/CalendarAnnouncementPanel';
+import ExpandableSection from '../../../../components/ui/ExpandableSection';
 
 import { getPolicyVerification } from './policy-verification';
 import styles from './election.module.css';
 
+const calendarParties = Object.values(australianParties);
 const election = elections['victoria-2026'];
 
 export const metadata: Metadata = {
@@ -136,11 +138,12 @@ function Calendar() {
   return (
     <>
       <p>Outlined dates mark policy announcements.</p>
-      <CalendarPartyLegend />
+      <CalendarPartyLegend parties={calendarParties} />
       <ElectionCalendar
         electionDate={election.date}
         earlyVotingDate={comparison.earlyVoting.opens}
         announcementsByDate={announcementsByDate}
+        parties={calendarParties}
       />
       <p><a href={comparison.earlyVoting.sourceUrl}>Victorian Electoral Commission election timetable</a></p>
     </>
@@ -159,7 +162,7 @@ const sections = [
 export default function VictorianElection() {
   return (
     <main id="main" className="content-page" tabIndex={-1}>
-      <Link href="/" className="back-link">Back to the wiki</Link>
+      <Link href="/elections/australia/" className="back-link">Australian elections</Link>
       <h1>{election.title}</h1>
       {election.winner && <p className={styles.result}><strong>Winner</strong> · {election.winner.name}</p>}
       <ScopeAndContext />

@@ -1,11 +1,11 @@
-import actDivisionRows from './legislative-votes/act_divisions.json';
-import passageRows from './legislative-votes/act_passages.json';
-import divisionRows from './legislative-votes/divisions.json';
-import memberRows from './legislative-votes/members.json';
-import rollCallRows from './legislative-votes/roll_calls.json';
-import sourceRows from './legislative-votes/sources.json';
-import termRows from './legislative-votes/terms.json';
-import ministryData from './legislative-ministries.json';
+import actDivisionRows from './elections/australia/victoria/victoria-2026/legislative-votes/act_divisions.json';
+import passageRows from './elections/australia/victoria/victoria-2026/legislative-votes/act_passages.json';
+import divisionRows from './elections/australia/victoria/victoria-2026/legislative-votes/divisions.json';
+import memberRows from './elections/australia/victoria/victoria-2026/legislative-votes/members.json';
+import rollCallRows from './elections/australia/victoria/victoria-2026/legislative-votes/roll_calls.json';
+import sourceRows from './elections/australia/victoria/victoria-2026/legislative-votes/sources.json';
+import termRows from './elections/australia/victoria/victoria-2026/legislative-votes/terms.json';
+import ministryData from './elections/australia/victoria/victoria-2026/legislative-ministries.json';
 
 type ChamberId = string;
 type Vote = 'aye' | 'no';
